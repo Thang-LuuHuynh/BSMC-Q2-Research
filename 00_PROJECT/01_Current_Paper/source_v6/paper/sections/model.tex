@@ -1,0 +1,97 @@
+\section{Numerical Robot and Payload Model}
+\subsection{Geometry and kinematics}
+This section defines only the plant used in the numerical study. The physical apparatus and its recorded controller profiles are described later in the experimental section. Let $O$ denote the midpoint of the drive axle. The body axes $x_b$, $y_b$, and $z_b$ point forward, leftward, and upward. The pose $q=[x,y,\theta]^\top$ and forward speed $v$ are defined at $O$. Assuming planar rolling without lateral slip at $O$, the standard DDWMR model~\cite{campion1996} is
+\begin{equation}
+\dot x=v\cos\theta,\qquad \dot y=v\sin\theta,\qquad \dot\theta=\omega.
+\label{eq:kin}
+\end{equation}
+The wheel rim speeds satisfy
+\begin{equation}
+v=\frac{v_R+v_L}{2},\qquad \omega=\frac{v_R-v_L}{L},
+\label{eq:wheel}
+\end{equation}
+where $L$ is the separation between the drive wheels. Its numerical value is specified with the hardware parameters, not embedded in the kinematic relation.
+
+\subsection{Mass and inertia of centered and eccentric payloads}
+The unloaded mass is $m_0=1.55$\,kg. In the model, its center of mass coincides with $O$, and its yaw inertia is $J_0$. A rigid payload of mass $\Delta m$, centroid $(d_x,d_y)$, and intrinsic centroidal yaw inertia $J_p$ is mounted before motion begins. With $d^2=d_x^2+d_y^2$, the combined mass and center of mass $G=(a,b)$ are
+\begin{equation}
+m=m_0+\Delta m,\qquad a=\frac{\Delta m\,d_x}{m},\qquad b=\frac{\Delta m\,d_y}{m}.
+\label{eq:com}
+\end{equation}
+The parallel-axis theorem~\cite{parallelaxis} gives
+\begin{align}
+J_O&=J_0+J_p+\Delta m\,d^2,\label{eq:jo}\\
+J_G&=J_O-m(a^2+b^2)\notag\\
+&=J_0+J_p+\frac{m_0\Delta m}{m}\,d^2.\label{eq:jg}
+\end{align}
+A centered finite-size payload therefore still increases yaw inertia through $J_p$. For the eccentric cases, $d_x=0.05$\,m and $d_y=0$, as illustrated in Fig.~\ref{fig:payload}. The extra parallel-axis contribution relative to the same centered payload is 0.00125, 0.00250, or 0.00375\,kg\,m$^2$. The 5-cm offset describes the \emph{payload centroid}; the combined center of mass shifts only 1.22, 1.96, or 2.46\,cm.
+
+\begin{figure*}[t]\centering
+\includegraphics[width=.87\textwidth]{payload_schematic.pdf}
+\caption{Centered and forward-offset payload placement (not to scale).}
+\label{fig:payload}
+\end{figure*}
+
+The numerical model uses uniform equivalent rectangles. Hence,
+\begin{equation}
+J_0=\frac{m_0(L_0^2+W_0^2)}{12},\quad
+J_p=\frac{\Delta m(L_p^2+W_p^2)}{12}.
+\label{eq:assumed_inertia}
+\end{equation}
+Table~\ref{tab:modelparams} collects the prescribed numerical values and identifies their status. They are not experimentally identified inertias or actuator coefficients.
+
+\begin{table}[t]
+\caption{Nominal numerical-model parameters and assumptions}
+\label{tab:modelparams}\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrrl}\toprule
+Symbol & Value & Unit & Status\\\midrule
+$m_0$ & 1.55 & kg & measured mass\\
+$L_0,W_0$ & 0.22, 0.17 & m & assumed rectangle\\
+$L_p,W_p$ & 0.16, 0.12 & m & assumed rectangle\\
+$J_0$ & 0.009985 & kg\,m$^2$ & derived\\
+$d$ & 0 or 0.05 & m & prescribed offset\\
+$k_{v0}$ & 3.38 & s$^{-1}$ & prescribed\\
+$k_{\omega0}$ & 1.56 & s$^{-1}$ & prescribed\\
+$g_v,g_\omega$ & 0.98, 0.96 & -- & prescribed\\
+$\mu$ & 0.01 & -- & assumed\\\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:cases} lists the seven simulated load cases. The numerical inertias in this section are not assigned to the physical platform.
+
+\begin{table}[t]
+\caption{Seven load conditions and assumed simulation inertia}
+\label{tab:cases}\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrrrrr}\toprule
+Case & $\Delta m$ & $d_x$ & $m$ & $J_O$ & $a$\\
+ & kg & cm & kg & $10^{-3}$ kg\,m$^2$ & cm\\\midrule
+N    & 0   & 0 & 1.55 & 9.985 & 0\\
+C0.5 & 0.5 & 0 & 2.05 & 11.651 & 0\\
+C1.0 & 1.0 & 0 & 2.55 & 13.318 & 0\\
+C1.5 & 1.5 & 0 & 3.05 & 14.985 & 0\\
+E0.5 & 0.5 & 5 & 2.05 & 12.901 & 1.220\\
+E1.0 & 1.0 & 5 & 2.55 & 15.818 & 1.961\\
+E1.5 & 1.5 & 5 & 3.05 & 18.735 & 2.459\\\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Dynamics at the axle midpoint}
+With $\nu=[v,\omega]^\top$, the no-lateral-slip model at $O$ is
+\begin{equation}
+\underbrace{\begin{bmatrix}m&-mb\\-mb&J_O\end{bmatrix}}_{M}\dot\nu+
+\begin{bmatrix}-ma\omega^2\\ma v\omega\end{bmatrix}
+=\begin{bmatrix}F\\\tau_O\end{bmatrix}.
+\label{eq:dynamic}
+\end{equation}
+This form follows rigid-body wheeled-robot dynamics with the reference point displaced from the center of mass~\cite{campion1996,fierro1997}.
+For the forward-offset cases $b=0$, but the $ma\omega^2$ and $ma v\omega$ terms remain. Merely substituting larger $m$ and $J_O$ into two uncoupled first-order equations would omit these terms. When $a=b=0$, the wheel-force relations reduce to $F=F_R+F_L$ and $\tau_O=L(F_R-F_L)/2$. The matrix $M$ is positive definite for positive physical inertias; the velocity-dependent terms exchange energy without net power because their inner product with $\nu$ is zero.
+
+The numerical plant uses the following prescribed equivalent force/torque servo:
+\begin{align}
+F&=m_0 k_{v0}(g_v v_{\rm cmd}-v)-F_r,\label{eq:servo_v}\\
+\tau_O&=J_0 k_{\omega0}(g_\omega\omega_{\rm cmd}-\omega),\label{eq:servo_w}\\
+F_r&=\mu\Delta m g\tanh(v/0.01),\label{eq:drag}
+\end{align}
+The numerical values are listed in Table~\ref{tab:modelparams}; $g=9.81$\,m/s$^2$. Incremental rolling resistance is an assumed model term, and no archived step-response record is used to claim actuator identification. Prescribed acceleration disturbances are added after solving \eqref{eq:dynamic}. With a centered payload, the diagonal bandwidths scale as $k_v=k_{v0}m_0/m$ and $k_\omega=k_{\omega0}J_0/J_O$.
+
+Payload is fixed throughout each run. There is no load-attachment step during motion and no yaw torque of the form $\Delta m g d$: vertical gravity does not directly generate such a torque about $z_b$. Wheel-load redistribution, tire slip, motor-current limits, and force saturation are outside this equivalent servo model.

@@ -1,0 +1,389 @@
+{
+  "verified_interval_certificates": [
+    {
+      "name": "MATLAB_Circle_Scenario_0p01_0p02",
+      "Dv": 0.01,
+      "Dw": 0.02,
+      "h_max": 0.009724296738859849,
+      "Delta_over_alpha": 0.004247139939763945,
+      "alpha": 0.03753012511104578,
+      "Delta": 0.0001593956933034603,
+      "a2_ok": true,
+      "verified_pass": false,
+      "best_verified": null,
+      "closest_fail_with_witness": {
+        "h": 0.004332082738559224,
+        "enclosure": {
+          "vc_lo_enclosure": 0.027465028313108125,
+          "vc_hi_enclosure": 0.18853394559252062,
+          "wc_hi_enclosure": 0.41790295090602975,
+          "vc_lo_loose": 0.012636489099854889,
+          "vc_hi_loose": 0.19057852468954067,
+          "wc_hi_loose": 0.6498001223275494,
+          "witness_vc_max": {
+            "ex": 0.08716363238436421,
+            "ey": -0.0,
+            "eth": 0.0,
+            "Kh1": 0.05,
+            "Kh2": 0.02,
+            "W": 0.004332082738551626,
+            "h": 0.004332082738559224,
+            "vc": 0.1885072713345275
+          },
+          "grid_cells": {
+            "n_th_cells": 400,
+            "n_k_cells": 200
+          }
+        },
+        "w_bar": 0.43790295090602976,
+        "r5_lhs": 0.11475193690887324,
+        "r5_rhs": 0.18242391710231515,
+        "r5_ok": true,
+        "a3v_ok": false,
+        "a3w_ok": true,
+        "a3_margin": -0.008533945592520631,
+        "safety_ratio_h_over_res": 1.02
+      }
+    },
+    {
+      "name": "MATLAB_Square_Scenario_0p01_0p02",
+      "Dv": 0.01,
+      "Dw": 0.02,
+      "h_max": 0.0036854674646932223,
+      "Delta_over_alpha": 0.008914880938940606,
+      "alpha": 0.015988627131669424,
+      "Delta": 0.00014253670725594835,
+      "a2_ok": true,
+      "verified_pass": false,
+      "reason": "R9_infeasible_Delta_over_alpha_ge_h_max"
+    },
+    {
+      "name": "MATLAB_Eight_Scenario_0p01_0p02",
+      "Dv": 0.01,
+      "Dw": 0.02,
+      "h_max": 0.006176499654116021,
+      "Delta_over_alpha": 0.006208763656082096,
+      "alpha": 0.028620854075306693,
+      "Delta": 0.00017770011858879334,
+      "a2_ok": true,
+      "verified_pass": false,
+      "reason": "R9_infeasible_Delta_over_alpha_ge_h_max"
+    },
+    {
+      "name": "Circle_Commissioning_Scenario_0p01_0p02",
+      "Dv": 0.01,
+      "Dw": 0.02,
+      "h_max": 0.009724296738859849,
+      "Delta_over_alpha": 0.0016268898904423421,
+      "alpha": 0.03753012511104578,
+      "Delta": 6.105738113019667e-05,
+      "a2_ok": true,
+      "verified_pass": true,
+      "best_verified": {
+        "h": 0.008846408265484754,
+        "enclosure": {
+          "vc_lo_enclosure": 0.036588945997411984,
+          "vc_hi_enclosure": 0.17940923944122025,
+          "wc_hi_enclosure": 0.4835198412822529,
+          "vc_lo_loose": 0.008185183835650561,
+          "vc_hi_loose": 0.179555021480435,
+          "wc_hi_loose": 0.8107563845367624,
+          "witness_vc_max": {
+            "ex": 0.13259078599561264,
+            "ey": -0.0,
+            "eth": 0.0,
+            "Kh1": 0.025,
+            "Kh2": 0.02,
+            "W": 0.008846408265467174,
+            "h": 0.008846408265484754,
+            "vc": 0.17940677509846442
+          },
+          "grid_cells": {
+            "n_th_cells": 400,
+            "n_k_cells": 200
+          }
+        },
+        "w_bar": 0.5035198412822529,
+        "r5_lhs": 0.11743913675000328,
+        "r5_rhs": 0.18242391710231515,
+        "r5_ok": true,
+        "a3v_ok": true,
+        "a3w_ok": true,
+        "a3_margin": 0.0005907605587797404,
+        "safety_ratio_h_over_res": 5.437619544786442
+      },
+      "closest_fail_with_witness": null
+    },
+    {
+      "name": "Circle_Commissioning_Scenario_N_P95_0p008_0p033",
+      "Dv": 0.008,
+      "Dw": 0.033,
+      "h_max": 0.009724296738859849,
+      "Delta_over_alpha": 0.0015068967491497602,
+      "alpha": 0.03753012511104578,
+      "Delta": 5.655402352501867e-05,
+      "a2_ok": true,
+      "verified_pass": true,
+      "best_verified": {
+        "h": 0.008833746920231124,
+        "enclosure": {
+          "vc_lo_enclosure": 0.03666433310268458,
+          "vc_hi_enclosure": 0.17933385480321462,
+          "wc_hi_enclosure": 0.48389153952167774,
+          "vc_lo_loose": 0.008266110981473784,
+          "vc_hi_loose": 0.17952169381543007,
+          "wc_hi_loose": 0.8103248851576489,
+          "witness_vc_max": {
+            "ex": 0.13237444557174624,
+            "ey": -0.0,
+            "eth": 0.0,
+            "Kh1": 0.025,
+            "Kh2": 0.033,
+            "W": 0.008833746920213603,
+            "h": 0.008833746920231124,
+            "vc": 0.17933105595011117
+          },
+          "grid_cells": {
+            "n_th_cells": 400,
+            "n_k_cells": 200
+          }
+        },
+        "w_bar": 0.5168915395216778,
+        "r5_lhs": 0.11803269243990953,
+        "r5_rhs": 0.18242391710231515,
+        "r5_ok": true,
+        "a3v_ok": true,
+        "a3w_ok": true,
+        "a3_margin": 0.0006661451967853727,
+        "safety_ratio_h_over_res": 5.862211146991597
+      },
+      "closest_fail_with_witness": null
+    },
+    {
+      "name": "Circle_Commissioning_Scenario_N_Peak_0p014_0p054",
+      "Dv": 0.014,
+      "Dw": 0.054,
+      "h_max": 0.009724296738859849,
+      "Delta_over_alpha": 0.0027065108499770177,
+      "alpha": 0.03753012511104578,
+      "Delta": 0.00010157569081404033,
+      "a2_ok": true,
+      "verified_pass": true,
+      "best_verified": {
+        "h": 0.008960326890870137,
+        "enclosure": {
+          "vc_lo_enclosure": 0.03622172306218489,
+          "vc_hi_enclosure": 0.17977645047170565,
+          "wc_hi_enclosure": 0.48652699802455235,
+          "vc_lo_loose": 0.007456834895389612,
+          "vc_hi_loose": 0.17985381615475074,
+          "wc_hi_loose": 0.8146249338764957,
+          "witness_vc_max": {
+            "ex": 0.13364188632949084,
+            "ey": -0.0,
+            "eth": 0.0,
+            "Kh1": 0.025,
+            "Kh2": 0.054,
+            "W": 0.008960326890852277,
+            "h": 0.008960326890870137,
+            "vc": 0.1797746602153218
+          },
+          "grid_cells": {
+            "n_th_cells": 400,
+            "n_k_cells": 200
+          }
+        },
+        "w_bar": 0.5405269980245524,
+        "r5_lhs": 0.11911989524155658,
+        "r5_rhs": 0.18242391710231515,
+        "r5_ok": true,
+        "a3v_ok": true,
+        "a3w_ok": true,
+        "a3_margin": 0.00022354952829434227,
+        "safety_ratio_h_over_res": 3.310656187077995
+      },
+      "closest_fail_with_witness": null
+    },
+    {
+      "name": "Circle_Commissioning_Scenario_E1p5_P95_0p011_0p067",
+      "Dv": 0.011,
+      "Dw": 0.067,
+      "h_max": 0.009724296738859849,
+      "Delta_over_alpha": 0.0024731222876998933,
+      "alpha": 0.03753012511104578,
+      "Delta": 9.281658887229275e-05,
+      "a2_ok": true,
+      "verified_pass": true,
+      "best_verified": {
+        "h": 0.008935700373609173,
+        "enclosure": {
+          "vc_lo_enclosure": 0.036334968878139924,
+          "vc_hi_enclosure": 0.1796632083070056,
+          "wc_hi_enclosure": 0.48645272727714706,
+          "vc_lo_loose": 0.0076143219588092545,
+          "vc_hi_loose": 0.17978938545796735,
+          "wc_hi_loose": 0.8137907378518483,
+          "witness_vc_max": {
+            "ex": 0.1333169184581717,
+            "ey": -0.0,
+            "eth": 0.0,
+            "Kh1": 0.025,
+            "Kh2": 0.067,
+            "W": 0.008935700373591402,
+            "h": 0.008935700373609173,
+            "vc": 0.17966092146036008
+          },
+          "grid_cells": {
+            "n_th_cells": 400,
+            "n_k_cells": 200
+          }
+        },
+        "w_bar": 0.553452727277147,
+        "r5_lhs": 0.11973502103701028,
+        "r5_rhs": 0.18242391710231515,
+        "r5_ok": true,
+        "a3v_ok": true,
+        "a3w_ok": true,
+        "a3_margin": 0.00033679169299438705,
+        "safety_ratio_h_over_res": 3.6131251649184506
+      },
+      "closest_fail_with_witness": null
+    },
+    {
+      "name": "Circle_Commissioning_Scenario_E1p5_Peak_0p031_0p201",
+      "Dv": 0.031,
+      "Dw": 0.201,
+      "h_max": 0.009724296738859849,
+      "Delta_over_alpha": 0.008947015425507913,
+      "alpha": 0.03753012511104578,
+      "Delta": 0.00033578260828976845,
+      "a2_ok": false,
+      "verified_pass": false,
+      "best_verified": null,
+      "closest_fail_with_witness": {
+        "h": 0.009125955734018072,
+        "enclosure": {
+          "vc_lo_enclosure": 0.035736607599668055,
+          "vc_hi_enclosure": 0.18026155049122305,
+          "wc_hi_enclosure": 0.48664042082928227,
+          "vc_lo_loose": 0.0063970567809891535,
+          "vc_hi_loose": 0.1802848723677502,
+          "wc_hi_loose": 0.8202058975667142,
+          "witness_vc_max": null,
+          "grid_cells": {
+            "n_th_cells": 400,
+            "n_k_cells": 200
+          }
+        },
+        "w_bar": 0.6876404208292823,
+        "r5_lhs": 0.12697965884009793,
+        "r5_rhs": 0.18242391710231515,
+        "r5_ok": true,
+        "a3v_ok": false,
+        "a3w_ok": true,
+        "a3_margin": -0.0002615504912230615,
+        "safety_ratio_h_over_res": 1.02
+      }
+    }
+  ],
+  "empirical_ekf_scenario_coverage": {
+    "N_scenario_0p008_0p033": {
+      "file": "load/set01/nominal/20261010_091705_circle_BSMC_set01_nominal_bsmc_r01.csv",
+      "steady_n": 4261,
+      "scenario_Dv": 0.008,
+      "scenario_Dw": 0.033,
+      "pct_v_within_Dv": 95.84604552921849,
+      "pct_w_within_Dw": 95.37667214268951,
+      "pct_joint_within": 91.66862238911054,
+      "observed_steady_peak_ev": 0.013780018472176053,
+      "observed_steady_peak_ew": 0.054232900290279024,
+      "observed_moving_peak_ev": 0.14418316481200508,
+      "observed_moving_peak_ew": 0.1597249826820909
+    },
+    "N_scenario_0p014_0p054": {
+      "file": "load/set01/nominal/20261010_091705_circle_BSMC_set01_nominal_bsmc_r01.csv",
+      "steady_n": 4261,
+      "scenario_Dv": 0.014,
+      "scenario_Dw": 0.054,
+      "pct_v_within_Dv": 100.0,
+      "pct_w_within_Dw": 99.97653133067355,
+      "pct_joint_within": 99.97653133067355,
+      "observed_steady_peak_ev": 0.013780018472176053,
+      "observed_steady_peak_ew": 0.054232900290279024,
+      "observed_moving_peak_ev": 0.14418316481200508,
+      "observed_moving_peak_ew": 0.1597249826820909
+    },
+    "E1p5_scenario_0p011_0p067": {
+      "file": "load/set01/m1p5_offset_5cm/20261010_114825_circle_BSMC_set01_m1p5_offset_5cm_bsmc_r01.csv",
+      "steady_n": 4262,
+      "scenario_Dv": 0.011,
+      "scenario_Dw": 0.067,
+      "pct_v_within_Dv": 95.65931487564524,
+      "pct_w_within_Dw": 95.04927264195213,
+      "pct_joint_within": 91.08399812294698,
+      "observed_steady_peak_ev": 0.030727568475224884,
+      "observed_steady_peak_ew": 0.20124694514263225,
+      "observed_moving_peak_ev": 0.06298879154777318,
+      "observed_moving_peak_ew": 0.20124694514263225
+    },
+    "E1p5_scenario_0p031_0p201": {
+      "file": "load/set01/m1p5_offset_5cm/20261010_114825_circle_BSMC_set01_m1p5_offset_5cm_bsmc_r01.csv",
+      "steady_n": 4262,
+      "scenario_Dv": 0.031,
+      "scenario_Dw": 0.201,
+      "pct_v_within_Dv": 100.0,
+      "pct_w_within_Dw": 99.97653683716565,
+      "pct_joint_within": 99.97653683716565,
+      "observed_steady_peak_ev": 0.030727568475224884,
+      "observed_steady_peak_ew": 0.20124694514263225,
+      "observed_moving_peak_ev": 0.06298879154777318,
+      "observed_moving_peak_ew": 0.20124694514263225
+    }
+  },
+  "offline_smoke_comparison": {
+    "N": {
+      "MATLAB_Circle_Published": {
+        "steady_rmse_pos_cm": 0.43953396230244507,
+        "steady_max_pos_cm": 1.0547548470450345,
+        "steady_rmse_eth_deg": 0.7540049050014773,
+        "steady_sat_pct": 0.0,
+        "steady_max_ev_phys_mps": 0.004560562205943516,
+        "steady_max_ew_phys_rads": 0.029073815621933258,
+        "Kh1_final": 0.0026532771175318236,
+        "Kh2_final": 0.04401983563837789
+      },
+      "Circle_Commissioning": {
+        "steady_rmse_pos_cm": 0.5162709089820317,
+        "steady_max_pos_cm": 1.433988237648486,
+        "steady_rmse_eth_deg": 0.416563070637899,
+        "steady_sat_pct": 0.0,
+        "steady_max_ev_phys_mps": 0.004614786963116943,
+        "steady_max_ew_phys_rads": 0.027323959357668556,
+        "Kh1_final": 0.004181814962085712,
+        "Kh2_final": 0.040135087094244994
+      }
+    },
+    "E1.5": {
+      "MATLAB_Circle_Published": {
+        "steady_rmse_pos_cm": 2.1506208520612353,
+        "steady_max_pos_cm": 2.6447287769720917,
+        "steady_rmse_eth_deg": 1.6336750981400796,
+        "steady_sat_pct": 0.0,
+        "steady_max_ev_phys_mps": 0.03709975429334604,
+        "steady_max_ew_phys_rads": 0.10494844788424004,
+        "Kh1_final": 0.05,
+        "Kh2_final": 0.12
+      },
+      "Circle_Commissioning": {
+        "steady_rmse_pos_cm": 2.121173758543727,
+        "steady_max_pos_cm": 3.8392201475866043,
+        "steady_rmse_eth_deg": 1.2146280435951544,
+        "steady_sat_pct": 0.0,
+        "steady_max_ev_phys_mps": 0.03795688945307299,
+        "steady_max_ew_phys_rads": 0.10303662347614637,
+        "Kh1_final": 0.025,
+        "Kh2_final": 0.09948073395385376
+      }
+    }
+  }
+}

@@ -1,0 +1,35 @@
+
+\section{Startup Transients Under Fixed Payloads}
+\label{sec:startup}
+The payload is installed before each run and remains fixed during motion. Accordingly, Fig.~\ref{fig:startup} and Table~\ref{tab:startup} quantify startup under different loads, not recovery after an in-motion mass change. A comparison between separately loaded trials cannot identify a load-step response time. No load-switch instant or load-step settling claim is assigned to these records.
+
+\begin{figure*}[t]\centering
+\includegraphics[width=.98\textwidth]{startup_comparison.pdf}
+\caption{First 10\,s under fixed payloads for N, C1.0, C1.5, and E1.5. Top: simulation; bottom: physical records. Dashed horizontal line: 5-cm evaluation band; shaded region: initial 2\,s. Physical time is measured from the first moving-command sample. The physical SMC legend means \smch. Vertical scales differ to preserve visible transients.}
+\label{fig:startup}
+\end{figure*}
+
+\begin{table*}[t]\centering\footnotesize\setlength{\tabcolsep}{9pt}\renewcommand{\arraystretch}{.95}
+\caption{Fixed-load startup metrics over the first 10 seconds: all seven cases and three controllers}
+\label{tab:startup}
+\begin{tabular}{llrrrrrr}\toprule
+&&\multicolumn{3}{c}{Simulation}&\multicolumn{3}{c}{Physical experiment}\\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+Case&Controller&$E_{\mathrm{pk},10}$&IAE$_{10}$&$T_{5,10}$&$E_{\mathrm{pk},10}$&IAE$_{10}$&$T_{5,10}$\\
+&&cm&m\,s&s&cm&m\,s&s\\\midrule
+\inputtable{tables/startup_combined_rows.tex}
+\bottomrule\end{tabular}\\[1mm]
+\parbox{.95\textwidth}{\footnotesize Physical SMC means \smch. NR: no final 5-cm band maintained by 9\,s within the 10-s window. ND: insufficient continuous coverage for this indicator (E1.0 BSMC, 9.88\,s observed); all other records cover 10.00\,s. Integrals do not bridge gaps. The time criterion applies only within this window, after the initial 2\,s, and does not prove permanent settling.}
+\end{table*}
+
+\subsection{Numerical startup with matched initial conditions}
+All numerical cases start with the same 3.606-cm position-error magnitude. On the nominal circle, BSMC has a startup peak of 4.269\,cm and IAE$_{10}=0.242$\,m\,s, compared with 4.419\,cm and 0.252\,m\,s for Backstepping. With the centered 1.5-kg load, these become 9.438\,cm and 0.704\,m\,s for BSMC, versus 10.649\,cm and 0.822\,m\,s for Backstepping. For the eccentric 1.5-kg load, BSMC reduces peak error from 10.509 to 9.259\,cm and accumulated error from 0.816 to 0.693\,m\,s.
+
+The matched initial state and noise support attributing these numerical changes to the modeled load and controller. Across all six loaded cases, BSMC reduces IAE$_{10}$ relative to Backstepping. However, SMC has a smaller peak than BSMC in each loaded case; a lower peak and a lower integrated error need not select the same controller. At C1.0, BSMC maintains the final 5-cm band from 6.64\,s, compared with 7.84\,s for Backstepping and 7.09\,s for SMC. At both 1.5-kg placements, no controller meets the defined final-band criterion within 10\,s. The increasing effective mass and inertia slow the equivalent servo response, while the bounded corrections mitigate but do not eliminate the resulting lag.
+
+\subsection{Physical startup and non-monotonic trial behavior}
+The first retained physical position errors are only 0.01--0.04\,cm, but the subsequent peaks differ markedly. Near-zero positional error at the reference start does not imply matched wheel speeds, heading, estimator state, or actuator response. The physical E1.5 case has a 27.92-cm Backstepping peak and 1.259\,m\,s integrated error, versus 3.92\,cm and 0.232\,m\,s for BSMC. Its $P_5$ is 25.4\% for Backstepping and 100\% for BSMC. Thus full-run RMSE alone would hide a substantial startup excursion in this selected Backstepping trial.
+
+Conversely, at C1.0 BSMC has a 21.20-cm peak and IAE$_{10}=1.037$\,m\,s, while Backstepping has 4.17\,cm and 0.206\,m\,s. BSMC maintains the final band only from 8.32\,s, compared with 2.04\,s for Backstepping. At C0.5, BSMC also has a larger peak than Backstepping. These counterexamples are retained; the physical startup behavior is not monotonic in payload mass and cannot be attributed to payload alone from one run per cell.
+
+The \smch\ profile does not maintain the final 5-cm band in any of the seven startup windows. This observation is specific to the logged hardware profile, not to numerical SMC or all possible SMC tuning. Future load-change tests would require a documented change instant, pre-change baseline, identical change mechanism, and a post-change observation window. Those measurements are absent here, so load-step overshoot and settling time remain unassessed.

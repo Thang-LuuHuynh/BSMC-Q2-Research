@@ -1,0 +1,44 @@
+# Enforce LF line endings for cross-platform (Windows <-> Ubuntu 22.04 ROS2) portability
+* text=auto eol=lf
+
+*.py text eol=lf
+*.sh text eol=lf
+*.bash text eol=lf
+*.m text eol=lf
+*.c text eol=lf
+*.cpp text eol=lf
+*.h text eol=lf
+*.hpp text eol=lf
+*.ino text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.json text eol=lf
+*.xml text eol=lf
+*.launch text eol=lf
+*.md text eol=lf
+*.tex text eol=lf
+*.bib text eol=lf
+*.csv text eol=lf
+*.txt text eol=lf
+*.cfg text eol=lf
+*.ini text eol=lf
+*.toml text eol=lf
+*.ps1 text eol=crlf
+
+# Binary files
+*.pdf binary
+*.docx binary
+*.pptx binary
+*.xlsx binary
+*.mat binary
+*.slx binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.svg binary
+*.blend binary
+*.zip binary
+*.rar binary
+*.7z binary
+*.mp4 binary

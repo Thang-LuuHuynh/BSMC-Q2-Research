@@ -1,0 +1,11 @@
+Stage,New_Sim_Executions,Reused_Histories,Runtime_s
+"Sim-0 (Numerical consistency + GT audit + 28 v6 check runs)",29,0,14.3028776
+"Sim-1 (3 paths x 7 loads x 4 ctrls x 20 seeds)",1680,0,478.3501064
+"Sim-1 Startup Traces (4 Circle loads x 4 ctrls x 20 seeds, 0-10 s)",320,0,46.1880073
+"Sim-2 (Perturbations: 2 paths x 2 scenarios x 4 ctrls x 20 seeds)",320,0,72.2906409
+"Sim-3 (In-Motion Step Load + per-seed traces & recovery)",80,0,18.1452235
+"Sim-4 (Pose-Jump Recovery)",80,0,39.7954207
+"Sim-5 (FFT Analysis on E1.5, reused from Sim-1)",0,80,0.1799494
+"Ablation (MatchedFixed & MatchedCap on Sim-1/3/4, 20 seeds)",440,0,109.291506
+"Figure Export (5 standalone PDF/PNG)",0,0,21.2321548
+"TOTAL",2949,80,799.7758866

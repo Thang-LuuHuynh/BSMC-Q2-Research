@@ -1,0 +1,72 @@
+\section{Tracking Controllers}
+\subsection{Nominal Backstepping and error dynamics}
+The body-frame errors are defined as:
+\begin{equation}\begin{aligned}
+e_x&=(x_d-x)\cos\theta+(y_d-y)\sin\theta,\\
+e_y&=-(x_d-x)\sin\theta+(y_d-y)\cos\theta,\\
+e_\theta&=\operatorname{atan2}\!\left(\sin(\theta_d-\theta),\cos(\theta_d-\theta)\right),
+\end{aligned}\label{eq:body_errors}\end{equation}
+so the angular error is explicitly mapped to $[-\pi,\pi]$. Away from the branch point at $\pm\pi$, the ideal kinematic error dynamics are
+\begin{equation}\begin{aligned}
+\dot e_x&=\omega e_y-v+v_d\cos e_\theta,\\
+\dot e_y&=-\omega e_x+v_d\sin e_\theta,\\
+\dot e_\theta&=\omega_d-\omega.
+\end{aligned}\label{eq:error_dynamics}\end{equation}
+The nominal feedback follows established kinematic tracking designs~\cite{kanayama1990,jiang1997}:
+\begin{align}
+v_c^{\rm BS}&=v_d\cos e_\theta+k_1e_x,\\
+\omega_c^{\rm BS}&=\omega_d+v_d(k_2e_y+k_3\sin e_\theta).
+\end{align}
+For $k_1,k_2,k_3>0$ and $v_d>0$, consider
+\begin{equation}
+V=\tfrac12(e_x^2+e_y^2)+\frac{1-\cos e_\theta}{k_2}.
+\end{equation}
+Substitution of the nominal commands into \eqref{eq:error_dynamics} gives
+\begin{equation}
+\dot V=-k_1e_x^2-\frac{v_dk_3}{k_2}\sin^2e_\theta\le0.
+\label{eq:nominal_vdot}
+\end{equation}
+Under a continuously differentiable reference with forward speed bounded away from zero, the largest invariant set satisfying $\dot V=0$ has $e_x=e_y=e_\theta=0$ locally about the zero-angle branch. LaSalle's invariance principle therefore establishes asymptotic convergence for the ideal continuous-time kinematic loop. This statement does not include sampling, estimation, command clipping, communication delay, or wheel-speed dynamics.
+
+\subsection{Bounded sliding-mode-inspired compensation}
+The compensation uses the boundary-layer idea of replacing discontinuous sign switching with continuous saturation~\cite{utkin2009}. Bounded corrections based on longitudinal error and a combined lateral-heading variable are added to the nominal commands:
+\begin{align}
+v_c&=v_d\cos e_\theta+k_1e_x+K_{s1}\sat(e_x/\phi_1),\label{eq:bsmc_v}\\
+\omega_c&=\omega_d+v_d(k_2e_y+k_3\sin e_\theta)\notag\\
+&\quad+K_{s2}\sat(\sigma_2/\phi_2),\quad \sigma_2=e_\theta+c e_y,
+\label{eq:bsmc_w}
+\end{align}
+with $\sat(z)=\max(-1,\min(1,z))$ and $c$ expressed in m$^{-1}$ when radians are treated as dimensionless. Nominal Backstepping sets $K_{s1}=K_{s2}=0$. The implemented combined variable is evaluated as
+\begin{equation}
+\bar\sigma_2=\operatorname{atan2}(\sin\sigma_2,\cos\sigma_2)
+\end{equation}
+before saturation. The correction amplitudes are bounded by $K_{s1}$ and $K_{s2}$, and circular and figure-eight commands obey $0\le v_{\rm cmd}\le0.18$\,m/s and $|\omega_{\rm cmd}|\le0.85$\,rad/s.
+
+The nominal terms provide the main tracking action. For the same $V$, the compensated law satisfies the conservative bound
+\begin{align}
+\dot V &\le -k_1e_x^2-\frac{v_dk_3}{k_2}\sin^2e_\theta
++\frac{K_{s2}}{k_2}|\sin e_\theta|.
+\end{align}
+The longitudinal compensation contributes the nonpositive term $-K_{s1}e_x\sat(e_x/\phi_1)$. Because $\sin e_\theta$ and $\bar\sigma_2$ need not have the same sign, the angular term does not preserve the strict nominal derivative globally. If $v_d\ge v_{\min}>0$, completing the square yields
+\begin{equation}
+\dot V\le-k_1e_x^2-\frac{v_{\min}k_3}{2k_2}\sin^2e_\theta
++\frac{K_{s2}^2}{2k_2v_{\min}k_3},
+\end{equation}
+which supports a practical boundedness interpretation rather than an unsupported global asymptotic-stability claim for the compensated sampled robot. Performance is therefore evaluated numerically and experimentally through tracking errors and command variation.
+
+\subsection{Numerical SMC benchmark}
+The archived numerical benchmark uses $s_1=e_x$ and
+\begin{equation}
+s_2=\operatorname{atan2}\!\left(\sin(e_\theta+\lambda_2e_y),\cos(e_\theta+\lambda_2e_y)\right),
+\end{equation}
+where $\lambda_2$ has units m$^{-1}$. Its unsaturated commands are
+\begin{align}
+\omega_c^{\rm SMC}
+&=\frac{\omega_d+\lambda_2v_d\sin e_\theta+K_{s2}\sat(s_2/\phi_2)}{D},\label{eq:smc_w}\\
+v_c^{\rm SMC}
+&=v_d\cos e_\theta+\omega_c^{\rm SMC}e_y+\lambda_1e_x\notag\\
+&\quad+K_{s1}\sat(e_x/\phi_1),\label{eq:smc_v}
+\end{align}
+where $D=1+\lambda_2e_x$ is limited to a minimum absolute value of 0.25 while preserving its sign (positive at zero). Before limiting and wrapping, these expressions follow by imposing $\dot s_1=-\lambda_1s_1-K_{s1}\sat(s_1/\phi_1)$ and $\dot s_2=-K_{s2}\sat(s_2/\phi_2)$. The same final velocity bounds are applied to all controllers. For the square, the lower forward-command bound is 0.02\,m/s. These equations reproduce the SMC commands stored in all seven numerical histories to floating-point precision.
+
+

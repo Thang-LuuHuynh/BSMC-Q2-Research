@@ -1,0 +1,65 @@
+\section{Numerical Simulation Results}
+\input{sections/nominal_simulation.tex}
+
+\subsection{Payload sensitivity and command activity}
+Table~\ref{tab:simresults} reports all seven numerical payload cases. On the unloaded circle, SMC has the lowest position RMSE (1.115\,cm), whereas BSMC and Backstepping obtain 1.177 and 1.155\,cm. Backstepping has the lowest angular-command activity in every case.
+
+\begin{table*}[!t]\centering
+\caption{Numerical payload comparison: position RMSE and angular-command activity}
+\label{tab:simresults}\small\setlength{\tabcolsep}{10pt}
+\begin{tabular}{lrrrrrr}\toprule
+&\multicolumn{3}{c}{Position RMSE (cm)}&\multicolumn{3}{c}{$A_\omega$ (rad/s$^2$)}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Case&Backstepping&SMC&BSMC&Backstepping&SMC&BSMC\\\midrule
+\inputtable{tables/simulation_rows.tex}
+\bottomrule
+\end{tabular}\\[1mm]
+\parbox{.92\textwidth}{\footnotesize One common seed, one simulated lap, fixed gains, and a five-second metric exclusion. Numerical SMC is defined by \eqref{eq:smc_w}--\eqref{eq:smc_v}.}
+\end{table*}
+
+Across the six loaded cases, BSMC reduces position RMSE by approximately 16.5--20.4\% relative to Backstepping. Numerical SMC has the lowest RMSE in six of seven cases; BSMC is lowest in C1.5. BSMC reduces $A_\omega$ by approximately 55.3--62.1\% relative to SMC, while increasing it by approximately 12--14\% relative to Backstepping. The result is an accuracy--activity compromise rather than a uniformly superior controller.
+
+\begin{figure*}[!t]\centering
+\includegraphics[width=.98\textwidth]{simulation_examples.pdf}
+\caption{Numerical histories for unloaded case N and eccentric case E1.5. Top: complete position errors. Bottom: the common 20--25\,s angular-command interval.}
+\label{fig:simexamples}
+\end{figure*}
+
+Eccentricity does not impose a monotonic RMSE ordering. At 0.5\,kg, every numerical controller has slightly lower RMSE with the forward offset than with centered loading. The combined effects of inertia, coupling, equivalent-servo lag, and feedback determine the response.
+
+\begin{figure*}[!t]\centering
+\includegraphics[width=.92\textwidth]{payload_rmse_sim.pdf}
+\caption{Numerical position RMSE versus added mass for centered and 5-cm forward-offset payloads. Lines connect simulated conditions only.}
+\label{fig:sim_mass}
+\end{figure*}
+
+\subsection{Additional numerical disturbances and pose displacement}
+Separate archived scenarios apply a longitudinal force of $-0.12$\,N and yaw torque of $+0.003$\,N\,m over 20--30\,s, or reduce both actuator bandwidths by 30\% and both command gains by 10\%. These scenarios are not factors in the seven-case payload matrix. Controller ranking depends on both path and disturbance type.
+
+\input{sections/simulation_recovery.tex}
+
+\subsection{Numerical startup under fixed payloads}
+All numerical cases start with the same 3.606-cm position-error magnitude. The payload is present before reference initiation and remains fixed, so the following results describe startup rather than an in-motion load change.
+
+\begin{table}[!t]\centering\scriptsize\setlength{\tabcolsep}{2pt}
+\caption{Numerical fixed-load startup metrics over the first 10 seconds}
+\label{tab:startup_sim}
+\begin{tabular}{llrrrrr}\toprule
+Case&Controller&$E_0$ (cm)&$E_{\mathrm{pk},10}$ (cm)&IAE$_{10}$ (m\,s)&$P_5$ (\%)&$T_{5,10}$ (s)\\\midrule
+\inputtable{tables/startup_simulation_rows.tex}
+\bottomrule\end{tabular}
+\end{table}
+
+\begin{figure}[!t]\centering
+\includegraphics[width=\columnwidth]{startup_simulation_nc.pdf}
+\caption{First 10\,s of numerical startup for N and C1.0. The dashed line is the 5-cm evaluation band and the shaded region is the initial 2-s ramp.}
+\label{fig:startup_sim_nc}
+\end{figure}
+
+\begin{figure}[!t]\centering
+\includegraphics[width=\columnwidth]{startup_simulation_loaded.pdf}
+\caption{First 10\,s of numerical startup for C1.5 and E1.5, using the same conventions as Fig.~\ref{fig:startup_sim_nc}.}
+\label{fig:startup_sim_loaded}
+\end{figure}
+
+Across all six loaded numerical cases, BSMC reduces IAE$_{10}$ relative to Backstepping. Numerical SMC has a smaller peak than BSMC in each loaded case, illustrating that peak and integrated error need not select the same controller. At both 1.5-kg placements, no controller reaches the defined final-band criterion within the 10-s window.

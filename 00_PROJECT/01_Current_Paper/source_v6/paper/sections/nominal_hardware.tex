@@ -1,0 +1,39 @@
+
+\subsection{Circle, square, and figure-eight physical trajectories}
+Figures~\ref{fig:nominalhw} and \ref{fig:nominalhwerrors} present the original physical path and error comparisons for all three controllers. Table~\ref{tab:nominalhw} retains their selected-run metrics. The older circle has the lowest position RMSE with Backstepping (2.12\,cm), followed by BSMC (2.27\,cm) and SMC (2.53\,cm). On the figure-eight, SMC and BSMC have similar position RMSE (2.66 and 2.68\,cm), while BSMC has the smallest heading RMSE ($3.33^\circ$). These results are consistent with a trajectory-dependent tradeoff rather than a single controller ranking.
+
+\begin{figure*}[t]\centering
+\begin{minipage}{.32\textwidth}\centering\includegraphics[width=\linewidth]{legacy/circle_trajectory.pdf}\\{\footnotesize (a) Circle: five selected laps}\end{minipage}\hfill
+\begin{minipage}{.32\textwidth}\centering\includegraphics[width=\linewidth]{legacy/square_trajectory.pdf}\\{\footnotesize (b) Square: unequal lap counts}\end{minipage}\hfill
+\begin{minipage}{.32\textwidth}\centering\includegraphics[width=\linewidth]{legacy/eight_trajectory.pdf}\\{\footnotesize (c) Figure-eight: selected pilots}\end{minipage}
+\caption{Original physical trajectories of Backstepping, SMC, and BSMC, expressed in each run's rigidly aligned local reference frame. The square SMC trace is a tuning pilot. Original figure colors are retained and identified in each legend; they differ from the regenerated simulation/payload figures.}
+\label{fig:nominalhw}
+\end{figure*}
+
+\begin{table}[t]\centering\footnotesize\setlength{\tabcolsep}{5pt}
+\caption{Selected physical tracking runs for the three paths}\label{tab:nominalhw}
+\begin{tabular}{llrr}\toprule
+Path&Controller&$E_p$ (cm)&$E_\theta$ (deg)\\\midrule
+\inputtable{tables/legacy_hardware_rows.tex}
+\bottomrule\end{tabular}\\[1mm]
+\parbox{.96\columnwidth}{\footnotesize $^\dagger$SMC square is a tuning pilot. Unequal run lengths and selected pilots do not establish a final repeated-trial ranking. These SMC labels refer to the original profiles, not necessarily the payload profile \smch.}
+\end{table}
+
+\begin{figure*}[t]\centering
+\begin{minipage}{.32\textwidth}\centering\includegraphics[width=\linewidth]{legacy/circle_errors.pdf}\\{\footnotesize (a) Circle}\end{minipage}\hfill
+\begin{minipage}{.32\textwidth}\centering\includegraphics[width=\linewidth]{legacy/square_errors.pdf}\\{\footnotesize (b) Square}\end{minipage}\hfill
+\begin{minipage}{.32\textwidth}\centering\includegraphics[width=\linewidth]{legacy/eight_errors.pdf}\\{\footnotesize (c) Figure-eight}\end{minipage}
+\caption{Original physical error histories for the three controllers and three trajectories. Each column contains $e_x$, $e_y$ (m), and $e_\theta$ (rad). Time origins are motion onset; no run is stretched to match another run's duration. Square heading peaks correspond to the reference-heading changes at vertices.}
+\label{fig:nominalhwerrors}
+\end{figure*}
+
+The selected square gives BSMC and Backstepping position RMSE of 3.04 and 3.22\,cm, compared with 8.95\,cm for the SMC tuning pilot. Its overall heading RMSE of roughly $22$--$24^\circ$ is dominated by corner transitions. In the original exported straight-edge summaries, lateral RMSE is 3.44/8.94/3.26\,cm and heading RMSE is $2.11^\circ/7.90^\circ/2.24^\circ$ for Backstepping/SMC/BSMC. Those summaries use the original detected straight segments, not the full-run mask; they contextualize the corner peaks and are not pooled with the whole-run metrics.
+
+\begin{figure*}[t]\centering
+\begin{minipage}{.32\textwidth}\centering\includegraphics[width=\linewidth]{legacy/circle_commands.pdf}\\{\footnotesize (a) Circle}\end{minipage}\hfill
+\begin{minipage}{.32\textwidth}\centering\includegraphics[width=\linewidth]{legacy/square_commands.pdf}\\{\footnotesize (b) Square}\end{minipage}\hfill
+\begin{minipage}{.32\textwidth}\centering\includegraphics[width=\linewidth]{legacy/eight_commands.pdf}\\{\footnotesize (c) Figure-eight}\end{minipage}
+\caption{Original physical velocity-command histories for the selected three-controller trajectory runs. The different recording horizons and square corner actions are preserved. These commands are not direct motor torque or electrical-energy measurements.}
+\label{fig:nominalhwcommands}
+\end{figure*}
+Figure~\ref{fig:nominalhwcommands} completes the trajectory comparisons with the logged command histories. The larger square transients and the curvature reversals of the figure-eight require different angular corrections, which is why trajectory geometry and inner wheel-speed behavior must be considered alongside position RMSE.

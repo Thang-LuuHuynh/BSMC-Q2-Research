@@ -1,0 +1,60 @@
+\section{Physical Experimental Results}
+\input{sections/nominal_hardware.tex}
+
+\subsection{Fixed-payload tracking campaign}
+Table~\ref{tab:hwresults} reports the physical payload campaign. BSMC position RMSE ranges from 2.46 to 3.54\,cm; Backstepping ranges from 2.54 to 4.14\,cm. BSMC is lower in N, C0.5, C1.5, E0.5, and E1.5. The largest observed reductions relative to Backstepping occur in E0.5 and E1.5. These are single-run observations, not repeated-sample estimates.
+
+\begin{table*}[!t]\centering
+\caption{Physical fixed-payload comparison: one three-lap run per controller and case}
+\label{tab:hwresults}\small\setlength{\tabcolsep}{10pt}
+\begin{tabular}{lrrrrrr}\toprule
+&\multicolumn{3}{c}{Position RMSE (cm)}&\multicolumn{3}{c}{Heading RMSE (deg)}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Case&Backstepping&\smch&BSMC&Backstepping&\smch&BSMC\\\midrule
+\inputtable{tables/hardware_rows.tex}
+\bottomrule
+\end{tabular}\\[1mm]
+\parbox{.92\textwidth}{\footnotesize Camera-derived errors use the recorded freshness and startup masks. \smch\ is the hardware profile in Table~\ref{tab:hwgains}; it is not numerical SMC. Consecutive laps are not independent repeats.}
+\end{table*}
+
+Backstepping is lower than BSMC in C1.0 and E1.0. These cases are retained without exclusion, so the physical trend is not monotonic in added mass. One observation per condition cannot distinguish repeatable load effects from trial-to-trial variation.
+
+\begin{figure*}[!t]\centering
+\includegraphics[width=.92\textwidth]{payload_rmse_hardware.pdf}
+\caption{Physical position RMSE versus installed mass for centered and 5-cm forward-offset payloads. Each point is one recorded run; lines connect tested conditions only. SMC denotes \smch.}
+\label{fig:hw_mass}
+\end{figure*}
+
+\subsection{Time-indexed error in representative payload trials}
+Figure~\ref{fig:hwexamples} presents N, C1.5, and E1.5. A trajectory can appear close to a circle while accumulating large time-indexed error because geometric proximity does not establish reference-phase synchronization.
+
+\begin{figure*}[!t]\centering
+\includegraphics[width=.98\textwidth]{hardware_examples.pdf}
+\caption{Physical trajectories and position-error histories for N, C1.5, and E1.5. Each trajectory is rigidly aligned at its reference start. No phase correction, geometric scaling, or smoothing is applied. SMC denotes \smch.}
+\label{fig:hwexamples}
+\end{figure*}
+
+The \smch\ position RMSE ranges from 15.91 to 22.95\,cm. This observation is specific to its recorded gains and implementation; it is not evidence about the separately defined numerical SMC benchmark or all possible SMC tuning.
+
+\input{sections/manual_recovery.tex}
+
+\subsection{Physical startup under fixed payloads}
+The installed payload remains unchanged during each run. Figure~\ref{fig:startup_hw} and Table~\ref{tab:startup_hw} therefore describe startup under separately prepared fixed loads, not recovery from an in-motion load step.
+
+\begin{figure*}[!t]\centering
+\includegraphics[width=.96\textwidth]{startup_hardware.pdf}
+\caption{First 10\,s of physical startup for N, C1.0, C1.5, and E1.5. Time starts at the first moving-command sample. The dashed line is the 5-cm evaluation band and the shaded region is the initial 2\,s. SMC denotes \smch.}
+\label{fig:startup_hw}
+\end{figure*}
+
+\begin{table*}[!t]\centering\footnotesize\setlength{\tabcolsep}{9pt}
+\caption{Physical fixed-load startup metrics over the first 10 seconds}
+\label{tab:startup_hw}
+\begin{tabular}{llrrrrr}\toprule
+Case&Controller&$E_0$ (cm)&$E_{\mathrm{pk},10}$ (cm)&IAE$_{10}$ (m\,s)&$P_5$ (\%)&$T_{5,10}$ (s)\\\midrule
+\inputtable{tables/startup_hardware_rows.tex}
+\bottomrule\end{tabular}\\[1mm]
+\parbox{.94\textwidth}{\footnotesize NR: no final 5-cm band maintained by 9\,s. ND: insufficient continuous coverage. The criterion applies only to this recorded 10-s window and does not imply permanent settling.}
+\end{table*}
+
+The physical startup behavior is non-monotonic. In E1.5, the selected Backstepping run has a 27.92-cm peak whereas BSMC has 3.92\,cm; in C1.0, BSMC has a 21.20-cm peak whereas Backstepping has 4.17\,cm. These counterexamples are retained and cannot be attributed to payload alone from one run per cell. The \smch\ profile does not maintain the final 5-cm band in any of the seven recorded startup windows.

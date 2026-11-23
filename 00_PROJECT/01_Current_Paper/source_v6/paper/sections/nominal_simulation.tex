@@ -1,0 +1,30 @@
+
+\subsection{Circular, square, and figure-eight tracking}
+Figure~\ref{fig:nominalsim} compares all three controllers on the three trajectories. Table~\ref{tab:nominalsim} reports position RMSE, maximum position error, heading RMSE, integrated errors, and angular-command activity. Each trajectory has one archived run per controller. The unloaded circle is the same numerical baseline used in the payload study, not an additional independent trial.
+
+\begin{figure*}[t]\centering
+\includegraphics[width=.98\textwidth]{legacy_sim_tracking.pdf}
+\caption{Nominal numerical trajectory tracking for Backstepping, SMC, and BSMC. Columns: circle, square, and figure-eight. Rows: planar trajectory, longitudinal error, lateral error, and heading error. Full histories include startup; the archived metrics exclude the first 5\,s. All traces were regenerated from saved states without smoothing.}
+\label{fig:nominalsim}
+\end{figure*}
+
+\begin{table*}[t]\centering\small\setlength{\tabcolsep}{7pt}
+\caption{Nominal numerical tracking and activity metrics for the three trajectories}
+\label{tab:nominalsim}
+\begin{tabular}{llrrrrrr}\toprule
+Path&Controller&$E_p$&$E_{\max}$&$E_\theta$&IAE&ISE&$A_\omega$\\
+&&cm&cm&deg&m\,s&m$^2$\,s&rad/s$^2$\\\midrule
+\inputtable{tables/legacy_simulation_rows.tex}
+\bottomrule\end{tabular}\\[1mm]
+\parbox{.94\textwidth}{\footnotesize One seed (20260721) and one traversal per path. IAE/ISE comparisons are within a path; path durations and gain profiles differ. Values rounded from the saved result tables and checked against archived state histories.}
+\end{table*}
+
+On the circle, SMC has the smallest RMSE, 1.115\,cm, while BSMC gives the smallest maximum error, 2.584\,cm. On the square, BSMC lowers RMSE from 3.046\,cm for Backstepping and 3.683\,cm for SMC to 2.876\,cm. The heading peaks approach $90^\circ$ at the ideal sharp vertices, so the overall heading RMSE largely describes corner transitions. These peaks should not be interpreted as constant straight-edge orientation error.
+
+On the figure-eight, BSMC gives the lowest position and heading RMSE, 1.222\,cm and $1.929^\circ$. Its angular-command activity is nevertheless the highest of the three profiles (1.191\,rad/s$^2$, compared with 0.903 for Backstepping and 1.107 for SMC). Figure~\ref{fig:nominalcommands} shows the corresponding bounded commands. BSMC therefore improves the selected square and figure-eight tracking measures, but it does not always minimize control variation. The curvature reversals of the figure-eight and heading discontinuities of the square expose different feedback demands from steady circular motion.
+
+\begin{figure*}[t]\centering
+\includegraphics[width=.98\textwidth]{legacy_sim_commands.pdf}
+\caption{Nominal numerical commands on circle, square, and figure-eight references. Top: forward velocity; bottom: yaw rate. The square uses a nonzero minimum forward command and sharp reference-heading changes. All plotted command samples are retained.}
+\label{fig:nominalcommands}
+\end{figure*}

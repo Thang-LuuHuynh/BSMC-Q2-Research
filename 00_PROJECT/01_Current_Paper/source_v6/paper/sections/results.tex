@@ -1,0 +1,72 @@
+\section{Simulation Results}
+\input{sections/nominal_simulation.tex}
+\subsection{Payload sensitivity and control activity}
+Table~\ref{tab:simresults} presents all seven numerical cases. On the unloaded circle, SMC has the lowest position RMSE (1.115\,cm), whereas BSMC and Backstepping obtain 1.177 and 1.155\,cm. Backstepping has the lowest angular-command activity in every case. Compensation therefore does not improve nominal circular RMSE unconditionally.
+
+\begin{table*}[t]\centering
+\caption{Simulation payload comparison: position RMSE and angular-command activity}
+\label{tab:simresults}\small\setlength{\tabcolsep}{10pt}
+\begin{tabular}{lrrrrrr}\toprule
+&\multicolumn{3}{c}{Position RMSE (cm)}&\multicolumn{3}{c}{$A_\omega$ (rad/s$^2$)}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Case&Backstepping&SMC&BSMC&Backstepping&SMC&BSMC\\\midrule
+\inputtable{tables/simulation_rows.tex}
+\bottomrule
+\end{tabular}\\[1mm]
+\parbox{.92\textwidth}{\footnotesize One common noise seed, one simulated lap, and fixed gains. Metrics exclude the first 5\,s. Bold indicates the smallest value within each case and metric group. Numerical SMC is defined by \eqref{eq:smc_w}--\eqref{eq:smc_v}.}
+\end{table*}
+
+With centered payloads, BSMC RMSE is 2.381, 4.291, and 6.296\,cm as added mass rises from 0.5 to 1.5\,kg. Corresponding Backstepping values are 2.849, 5.253, and 7.734\,cm. With forward-offset payloads, BSMC obtains 2.286, 4.296, and 6.411\,cm, compared with 2.823, 5.398, and 8.051\,cm for Backstepping. These are reductions of approximately 16.5--20.4\% across the six loaded cases.
+
+SMC gives the lowest RMSE in six of seven numerical cases; BSMC is best in C1.5. BSMC reduces $A_\omega$ by approximately 55.3--62.1\% relative to SMC across all seven cases, while increasing it by about 12--14\% relative to Backstepping. Figure~\ref{fig:simexamples} shows the unloaded and heaviest eccentric responses, including an identical 20--25\,s command interval for all controllers. These results support an accuracy--activity compromise, rather than a uniformly superior controller.
+
+\begin{figure*}[t]\centering
+\includegraphics[width=.98\textwidth]{simulation_examples.pdf}
+\caption{Numerical histories for unloaded case N and heaviest eccentric case E1.5. Top: complete position errors. Bottom: the same 20--25\,s interval of angular commands, without smoothing. Startup remains visible in the curves but is excluded from summary metrics.}
+\label{fig:simexamples}
+\end{figure*}
+
+Eccentricity does not necessarily increase every error metric. At 0.5\,kg, all three simulated controllers have slightly lower RMSE with the forward offset than with centered loading. The combined effect of inertia, velocity coupling, servo lag, and compensation determines the response; $J_O$ alone does not imply a monotonic RMSE ordering. Figure~\ref{fig:masscomparison} makes this distinction visible.
+
+\subsection{Additional numerical disturbances and uncertainties}
+The archived supplementary study also applies a longitudinal force of $-0.12$\,N and yaw torque of $+0.003$\,N\,m over 20--30\,s, or reduces both actuator bandwidths by 30\% and both command gains by 10\%. These are separate scenarios, not extra factors in the seven-case payload matrix. On the circle, the respective Backstepping/SMC/BSMC RMSE values are 7.311/4.723/6.675\,cm for the force/torque disturbance and 3.357/2.553/2.730\,cm for the parameter change. On the figure-eight they are 2.207/10.748/2.052\,cm and 2.791/1.962/2.619\,cm. Ranking depends on both path and disturbance type. The complete nominal trajectory comparison and imposed-pose recovery results are included in this section.
+
+\input{sections/simulation_recovery.tex}
+\section{Physical Experimental Results}
+\input{sections/nominal_hardware.tex}
+\subsection{Tracking accuracy across the seven conditions}
+Table~\ref{tab:hwresults} reports the complete physical payload campaign. BSMC position RMSE ranges from 2.46 to 3.54\,cm; Backstepping ranges from 2.54 to 4.14\,cm. BSMC is lower in N, C0.5, C1.5, E0.5, and E1.5. Its largest observed improvements are E0.5 (3.691 to 2.523\,cm, 31.6\%) and E1.5 (4.136 to 3.233\,cm, 21.8\%). Heading RMSE also decreases substantially in these two cases.
+
+\begin{table*}[t]\centering
+\caption{Physical payload comparison: one three-lap run per controller and case}
+\label{tab:hwresults}\small\setlength{\tabcolsep}{10pt}
+\begin{tabular}{lrrrrrr}\toprule
+&\multicolumn{3}{c}{Position RMSE (cm)}&\multicolumn{3}{c}{Heading RMSE (deg)}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Case&Backstepping&\smch&BSMC&Backstepping&\smch&BSMC\\\midrule
+\inputtable{tables/hardware_rows.tex}
+\bottomrule
+\end{tabular}\\[1mm]
+\parbox{.92\textwidth}{\footnotesize Camera-derived errors with the original freshness and startup masks. Bold indicates the smallest value within each case and metric group. \smch\ is the SMC-labelled hardware profile in Table~\ref{tab:hwgains}, not numerical SMC. Consecutive laps are not independent repeats.}
+\end{table*}
+
+Two conditions favor Backstepping in position RMSE: C1.0, with 2.566\,cm against 3.542\,cm for BSMC, and E1.0, with 2.672\,cm against 2.874\,cm. These cases are retained without exclusion. In particular, the larger BSMC error at C1.0 prevents a monotonic experimental trend with added mass. One observation per condition does not establish whether this reflects repeatable controller behavior or trial-to-trial hardware variation.
+
+\begin{figure*}[t]\centering
+\includegraphics[width=.98\textwidth]{payload_rmse.pdf}
+\caption{Position RMSE versus added mass. Upper panels: fixed-gain simulation. Lower panels: one physical run per point. The zero-mass point is the same nominal case in each placement panel. Lines connect tested conditions only. In the lower panels, SMC denotes \smch; it is not the same benchmark as in the upper panels. Different vertical scales are used for simulation and hardware.}
+\label{fig:masscomparison}
+\end{figure*}
+
+\subsection{Trajectory geometry and time-indexed error}
+Figure~\ref{fig:hwexamples} presents N, C1.5, and E1.5 as representative endpoints of the load range. The trajectories and error histories preserve all measured variations. The \smch\ traces can appear close to a circular locus while accumulating much larger time-indexed tracking error. A path plot alone is therefore insufficient to judge synchronization with the reference.
+
+\begin{figure*}[t]\centering
+\includegraphics[width=.98\textwidth]{hardware_examples.pdf}
+\caption{Physical trajectories and position-error histories for N, C1.5, and E1.5. Each trajectory is rigidly aligned using its reference start pose. No phase correction, geometric scaling, or smoothing is applied. SMC denotes hardware profile \smch. Error histories include startup; Table~\ref{tab:hwresults} uses the stated evaluation mask.}
+\label{fig:hwexamples}
+\end{figure*}
+
+The \smch\ position RMSE ranges from 15.91 to 22.95\,cm, well above the profiles with nominal Backstepping feedback. This observation is specific to its logged gains and implementation. It is not evidence that a separately tuned SMC controller is intrinsically worse, particularly because numerical SMC performs well in the payload simulations. Low recorded angular-command activity of \smch\ likewise cannot be interpreted as good tracking: a smooth command can coexist with a large reference-phase error.
+
+\input{sections/manual_recovery.tex}

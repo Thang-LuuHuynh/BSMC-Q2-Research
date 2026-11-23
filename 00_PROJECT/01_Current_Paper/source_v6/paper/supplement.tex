@@ -1,0 +1,202 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=18mm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,array,longtable,url,float}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}\lhead{DDWMR payload study}\rhead{Supplementary material}\cfoot{\thepage}
+\setlength{\headheight}{13pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\graphicspath{{figures/}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\newcommand{\smch}{SMC\textsubscript{H}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Supplementary Material}\\[4pt]
+{\large Research on Trajectory Tracking of a Differential-Drive Wheeled Mobile Robot\\
+Using Backstepping Control with Sliding-Mode-Inspired Compensation}
+\end{center}
+\section*{S1. Data scope and audit}
+The primary payload study contains seven conditions and three controllers in each of two domains: 21 saved numerical histories and 21 physical CSV runs. The numerical seed is 20260721. Each physical run requests three consecutive circular laps; there is one run per condition and controller. The run sequence is recorded in the supplied experiment manifest. Consecutive laps are not treated as independent repetitions.
+
+All main-paper numerical metrics were recomputed from the saved MAT histories, and all physical RMSE values were recomputed from the raw CSVs using the original logger mask. The simulated SMC commands were also reconstructed from the stored estimated states and gains, with a maximum difference below $2\times10^{-16}$ in the command channels. These checks verify the saved outputs; they do not constitute a new simulation campaign or a rerun on hardware.
+
+Simulation metrics use the true simulated pose at $t\ge5$\,s. Physical metrics retain finite camera-derived errors with camera age at most 0.30\,s, commanded speed magnitude above 0.005\,m/s, and time at least 5\,s after the first moving sample. No smoothing, phase optimization, or geometric scaling is used. The physical camera is also part of feedback and is not an independent ground-truth system.
+
+The SMC-labelled hardware profile is denoted \smch\ in the main paper. Its logged nominal gains are zero, whereas the numerical SMC uses the reaching-law benchmark documented in the main paper. The label SMC in the physical figure legends follows the original logs and means \smch. Exact deployed \texttt{smc\_circle} source and some auxiliary parameters are absent from the supplied archive, so no full implementation-equivalence claim is made.
+
+\section*{S2. Complete primary metrics}
+Maximum position errors are evaluated with the same mask as RMSE. Angular-command activity is total variation per elapsed second. For physical data, activity uses adjacent moving command samples after startup, without bridging excluded intervals. These activity values depend on sampling and implementation and should not be compared directly with numerical values as a common mechanical effort measure.
+\begin{table}[H]\centering\small
+\caption{Complete numerical payload metrics. One seed; no repeat statistics.}
+\begin{tabular}{llrrrr}\toprule
+Case&Controller&Position RMSE&Maximum error&Heading RMSE&$A_\omega$\\
+&&cm&cm&deg&rad/s$^2$\\\midrule
+N & Backstepping & 1.155 & 2.897 & 1.531 & 0.338\\
+N & SMC & 1.115 & 2.703 & 1.625 & 1.018\\
+N & BSMC & 1.177 & 2.584 & 1.538 & 0.386\\
+\addlinespace[2pt]
+C0.5 & Backstepping & 2.849 & 5.434 & 2.020 & 0.346\\
+C0.5 & SMC & 2.201 & 4.696 & 1.875 & 0.992\\
+C0.5 & BSMC & 2.381 & 4.759 & 1.873 & 0.393\\
+\addlinespace[2pt]
+C1.0 & Backstepping & 5.253 & 7.993 & 3.035 & 0.354\\
+C1.0 & SMC & 4.264 & 6.785 & 2.616 & 0.967\\
+C1.0 & BSMC & 4.291 & 6.969 & 2.626 & 0.400\\
+\addlinespace[2pt]
+C1.5 & Backstepping & 7.734 & 10.566 & 4.206 & 0.362\\
+C1.5 & SMC & 6.596 & 9.031 & 3.621 & 0.941\\
+C1.5 & BSMC & 6.296 & 9.215 & 3.535 & 0.407\\
+\addlinespace[2pt]
+E0.5 & Backstepping & 2.823 & 5.327 & 2.178 & 0.347\\
+E0.5 & SMC & 1.970 & 4.608 & 1.814 & 0.990\\
+E0.5 & BSMC & 2.286 & 4.622 & 1.958 & 0.394\\
+\addlinespace[2pt]
+E1.0 & Backstepping & 5.398 & 7.860 & 3.491 & 0.356\\
+E1.0 & SMC & 3.888 & 6.700 & 2.622 & 0.956\\
+E1.0 & BSMC & 4.296 & 6.794 & 2.931 & 0.402\\
+\addlinespace[2pt]
+E1.5 & Backstepping & 8.051 & 10.422 & 4.965 & 0.366\\
+E1.5 & SMC & 6.150 & 8.987 & 3.750 & 0.918\\
+E1.5 & BSMC & 6.411 & 9.023 & 4.085 & 0.410\\
+\addlinespace[2pt]
+\bottomrule\end{tabular}\end{table}
+\clearpage
+\begin{table}[H]\centering\small
+\caption{Complete physical payload metrics. One three-lap run per cell.}
+\begin{tabular}{llrrrrr}\toprule
+Case&Controller&Retained samples&Position RMSE&Maximum error&Heading RMSE&$A_\omega$\\
+&&&cm&cm&deg&rad/s$^2$\\\midrule
+N & Backstepping & 4262 & 2.542 & 3.385 & 1.360 & 0.0249\\
+N & \smch & 4262 & 22.953 & 30.084 & 12.248 & 0.0012\\
+N & BSMC & 4253 & 2.484 & 3.208 & 1.341 & 0.0266\\
+\addlinespace[2pt]
+C0.5 & Backstepping & 4262 & 2.544 & 3.303 & 1.405 & 0.0262\\
+C0.5 & \smch & 4241 & 18.740 & 23.774 & 9.586 & 0.0013\\
+C0.5 & BSMC & 4263 & 2.464 & 3.206 & 1.361 & 0.0278\\
+\addlinespace[2pt]
+C1.0 & Backstepping & 4261 & 2.566 & 3.293 & 1.449 & 0.0268\\
+C1.0 & \smch & 4262 & 19.773 & 25.066 & 10.843 & 0.0012\\
+C1.0 & BSMC & 4262 & 3.542 & 20.897 & 3.859 & 0.0356\\
+\addlinespace[2pt]
+C1.5 & Backstepping & 4262 & 2.890 & 9.957 & 2.274 & 0.0292\\
+C1.5 & \smch & 4260 & 19.478 & 24.740 & 10.975 & 0.0012\\
+C1.5 & BSMC & 4262 & 2.772 & 3.503 & 1.778 & 0.0281\\
+\addlinespace[2pt]
+E0.5 & Backstepping & 4263 & 3.691 & 26.830 & 3.632 & 0.0293\\
+E0.5 & \smch & 4263 & 21.619 & 27.631 & 12.167 & 0.0012\\
+E0.5 & BSMC & 4262 & 2.523 & 3.337 & 1.449 & 0.0262\\
+\addlinespace[2pt]
+E1.0 & Backstepping & 4257 & 2.672 & 4.723 & 1.966 & 0.0320\\
+E1.0 & \smch & 4262 & 17.758 & 24.922 & 9.300 & 0.0013\\
+E1.0 & BSMC & 4262 & 2.874 & 3.778 & 1.965 & 0.0295\\
+\addlinespace[2pt]
+E1.5 & Backstepping & 4258 & 4.136 & 27.918 & 5.431 & 0.0356\\
+E1.5 & \smch & 4261 & 15.913 & 23.949 & 6.165 & 0.0015\\
+E1.5 & BSMC & 4262 & 3.233 & 5.543 & 2.349 & 0.0369\\
+\addlinespace[2pt]
+\bottomrule\end{tabular}\end{table}
+\subsection*{Inertia interpretation}
+The numerical rectangle assumptions give a nonzero payload centroidal inertia even for centered loading. Physical metadata instead record a point-mass offset contribution and leave absolute robot inertia unknown. The additional $\Delta m d^2$ terms are 0.00125, 0.00250, and 0.00375\,kg\,m$^2$ for the three 5-cm offset loads. They must not be interpreted as measured total inertia. The combined center-of-mass offset is smaller than 5\,cm. The 3D robot rendering is structural illustration only; its estimated dimensions are not a calibrated mass-property model.
+
+\subsection*{Evidence needed for a stronger hardware comparison}
+Archive the exact deployed code and all auxiliary settings, identify real payload geometry and robot inertia, and collect independent repeated runs with randomized controller order and recorded battery and contact conditions. The observed unfavorable BSMC cases C1.0 and E1.0 remain part of the reported dataset. No run was discarded on the basis of controller ranking.
+\clearpage
+\section*{S3. Earlier numerical scenarios}
+The following single-seed results are retained from the earlier simulation archive. They are separate from the seven-case payload design. The square has 2-m sides and a nominal straight speed of 0.10\,m/s, reduced near corners. The figure-eight is a rotated Lissajous curve with amplitudes 1.0 and 0.5\,m, rotation $-45^\circ$, and nominal arc-length speed 0.10\,m/s. Unlike a constant phase-rate parameterization, its speed is scheduled by path distance. Controller gains are trajectory-specific.
+\begin{table}[H]\centering\small
+\caption{Earlier nominal trajectory results, seed 20260721.}
+\begin{tabular}{llrrrr}\toprule
+Path&Controller&Position RMSE&Maximum error&Heading RMSE&$A_\omega$\\
+&&cm&cm&deg&rad/s$^2$\\\midrule
+Circle & Backstepping & 1.155 & 2.897 & 1.531 & 0.338\\
+Circle & SMC & 1.115 & 2.703 & 1.625 & 1.018\\
+Circle & BSMC & 1.177 & 2.584 & 1.538 & 0.386\\
+\addlinespace
+Square & Backstepping & 3.046 & 10.438 & 19.350 & 0.801\\
+Square & SMC & 3.683 & 11.327 & 19.776 & 1.531\\
+Square & BSMC & 2.876 & 9.863 & 18.998 & 0.857\\
+\addlinespace
+Eight & Backstepping & 1.292 & 3.108 & 2.172 & 0.903\\
+Eight & SMC & 1.594 & 3.749 & 2.734 & 1.107\\
+Eight & BSMC & 1.222 & 3.052 & 1.929 & 1.191\\
+\addlinespace
+\bottomrule\end{tabular}\end{table}
+BSMC has the lowest square and figure-eight position RMSE in this archive, but the highest figure-eight angular-command activity. This contradicts a universal claim that BSMC always minimizes command variation and is retained explicitly.
+\begin{table}[H]\centering\small
+\caption{Additional force/torque and parameter-uncertainty simulations. Position RMSE in cm.}
+\begin{tabular}{llrrr}\toprule
+Path&Scenario&Backstepping&SMC&BSMC\\\midrule
+Circle & Force/torque & 7.311 & 4.723 & 6.675\\
+Circle & Parameter uncertainty & 3.357 & 2.553 & 2.730\\
+Eight & Force/torque & 2.207 & 10.748 & 2.052\\
+Eight & Parameter uncertainty & 2.791 & 1.962 & 2.619\\
+\bottomrule\end{tabular}\end{table}
+The force/torque scenario applies $-0.12$\,N longitudinally and $+0.003$\,N\,m in yaw over 20--30\,s. The uncertainty scenario reduces both servo bandwidths by 30\% and both command gains by 10\% relative to baseline. These archived results were checked against their saved MAT histories. The old single-load scenario is superseded by the explicit seven-case payload study and is not counted as an additional independent validation.
+
+The earlier prescribed 0.15-m inward pose jump is a recovery test, not a matched contact-force experiment. For the nominal-yaw case, the Backstepping/SMC/BSMC peak position errors are 13.702/13.821/13.606\,cm, 10-s integrated errors are 0.629/0.787/0.608\,m\,s, and position recovery times are 5.125/6.480/5.025\,s. The criterion is $e_p\le5$\,cm for 1\,s. Position recovery does not imply simultaneous heading recovery. Dataset names containing yaw labels should not be read as measured contact conditions.
+\clearpage
+\section*{S4. Earlier physical pilots}
+The earlier physical archive uses different run selections and protocols from the new payload campaign. These values are retained as context from the supplied exported metric tables; they are not pooled with the new nominal case, and no shared tuning or repeatability claim is made. The nominal circle contains five selected laps in each run. Figure-eight data are selected pilots. The square has unequal lap counts (Backstepping 2, BSMC 3, SMC 1), and the SMC square trace is a tuning pilot.
+\begin{table}[H]\centering\small
+\caption{Earlier selected physical trajectory runs.}
+\begin{tabular}{llrr}\toprule
+Path&Controller&Position RMSE (cm)&Heading RMSE (deg)\\\midrule
+Circle & Backstepping & 2.12 & 1.28\\
+Circle & SMC & 2.53 & 2.00\\
+Circle & BSMC & 2.27 & 1.52\\
+\addlinespace
+Figure-eight & Backstepping & 3.16 & 4.69\\
+Figure-eight & SMC & 2.66 & 5.32\\
+Figure-eight & BSMC & 2.68 & 3.33\\
+\addlinespace
+Square & Backstepping & 3.22 & 22.26\\
+Square & SMC$^\dagger$ & 8.95 & 24.12\\
+Square & BSMC & 3.04 & 22.59\\
+\addlinespace
+\bottomrule\end{tabular}\\[2pt]
+{\footnotesize $^\dagger$Tuning pilot; not a final ranking baseline.}
+\end{table}
+\begin{table}[H]\centering\small
+\caption{Earlier manually applied pose-disturbance pilots.}
+\begin{tabular}{llrrr}\toprule
+Yaw condition&Controller&Peak increment (cm)&IAE$_{10}$ (m\,s)&Recovery (s)\\\midrule
+Nominal yaw & Backstepping & 30.17 & 1.339 & 6.88\\
+Nominal yaw & SMC & 19.24 & 1.366 & NR\\
+Nominal yaw & BSMC & 28.37 & 1.279 & 7.24\\
+Approx. 90 deg & Backstepping & 52.66 & 3.451 & NR\\
+Approx. 90 deg & SMC & 74.40 & 3.516 & NR\\
+Approx. 90 deg & BSMC & 54.19 & 3.778 & NR\\
+\bottomrule\end{tabular}\end{table}
+NR means the stated recovery criterion was not reached. Manual perturbations were not force matched; magnitudes differ. The approximately 90-degree SMC run was safety-censored. These pilots illustrate relocalization difficulty and are not evidence for a controlled disturbance-rejection ranking.
+
+The earlier manuscript also reported median ESP-NOW inter-arrival intervals near 50\,ms, jitter of 22.7--36.6\,ms, and loss estimates of 2.36--5.88\%. Inter-arrival regularity is not one-way network latency. These legacy communication summaries are not used to explain controller differences in the payload campaign, which lacks a matched network experiment and complete sequence-based loss records.
+\clearpage
+\section*{S5.1. N --- Unloaded nominal case}
+Left: one simulated lap. Right: one physical run with three requested laps. Simulation and hardware use different gains and pose sources; the physical SMC label means \smch. Full time histories include startup. No smoothing or phase correction is applied.
+\begin{figure}[H]\centering\includegraphics[width=.98\textwidth]{detail_N.pdf}\caption{Unloaded nominal case. Top: path. Middle: position error. Bottom: angular command. Axis limits follow each dataset; numerical and physical time horizons differ.}\end{figure}
+\clearpage
+\section*{S5.2. C0.5 --- Added mass 0.5 kg, centered}
+Left: one simulated lap. Right: one physical run with three requested laps. Simulation and hardware use different gains and pose sources; the physical SMC label means \smch. Full time histories include startup. No smoothing or phase correction is applied.
+\begin{figure}[H]\centering\includegraphics[width=.98\textwidth]{detail_C0p5.pdf}\caption{Added mass 0.5 kg, centered. Top: path. Middle: position error. Bottom: angular command. Axis limits follow each dataset; numerical and physical time horizons differ.}\end{figure}
+\clearpage
+\section*{S5.3. C1.0 --- Added mass 1.0 kg, centered}
+Left: one simulated lap. Right: one physical run with three requested laps. Simulation and hardware use different gains and pose sources; the physical SMC label means \smch. Full time histories include startup. No smoothing or phase correction is applied.
+\begin{figure}[H]\centering\includegraphics[width=.98\textwidth]{detail_C1p0.pdf}\caption{Added mass 1.0 kg, centered. Top: path. Middle: position error. Bottom: angular command. Axis limits follow each dataset; numerical and physical time horizons differ.}\end{figure}
+\clearpage
+\section*{S5.4. C1.5 --- Added mass 1.5 kg, centered}
+Left: one simulated lap. Right: one physical run with three requested laps. Simulation and hardware use different gains and pose sources; the physical SMC label means \smch. Full time histories include startup. No smoothing or phase correction is applied.
+\begin{figure}[H]\centering\includegraphics[width=.98\textwidth]{detail_C1p5.pdf}\caption{Added mass 1.5 kg, centered. Top: path. Middle: position error. Bottom: angular command. Axis limits follow each dataset; numerical and physical time horizons differ.}\end{figure}
+\clearpage
+\section*{S5.5. E0.5 --- Added mass 0.5 kg, 5 cm forward offset}
+Left: one simulated lap. Right: one physical run with three requested laps. Simulation and hardware use different gains and pose sources; the physical SMC label means \smch. Full time histories include startup. No smoothing or phase correction is applied.
+\begin{figure}[H]\centering\includegraphics[width=.98\textwidth]{detail_E0p5.pdf}\caption{Added mass 0.5 kg, 5 cm forward offset. Top: path. Middle: position error. Bottom: angular command. Axis limits follow each dataset; numerical and physical time horizons differ.}\end{figure}
+\clearpage
+\section*{S5.6. E1.0 --- Added mass 1.0 kg, 5 cm forward offset}
+Left: one simulated lap. Right: one physical run with three requested laps. Simulation and hardware use different gains and pose sources; the physical SMC label means \smch. Full time histories include startup. No smoothing or phase correction is applied.
+\begin{figure}[H]\centering\includegraphics[width=.98\textwidth]{detail_E1p0.pdf}\caption{Added mass 1.0 kg, 5 cm forward offset. Top: path. Middle: position error. Bottom: angular command. Axis limits follow each dataset; numerical and physical time horizons differ.}\end{figure}
+\clearpage
+\section*{S5.7. E1.5 --- Added mass 1.5 kg, 5 cm forward offset}
+Left: one simulated lap. Right: one physical run with three requested laps. Simulation and hardware use different gains and pose sources; the physical SMC label means \smch. Full time histories include startup. No smoothing or phase correction is applied.
+\begin{figure}[H]\centering\includegraphics[width=.98\textwidth]{detail_E1p5.pdf}\caption{Added mass 1.5 kg, 5 cm forward offset. Top: path. Middle: position error. Bottom: angular command. Axis limits follow each dataset; numerical and physical time horizons differ.}\end{figure}
+\end{document}

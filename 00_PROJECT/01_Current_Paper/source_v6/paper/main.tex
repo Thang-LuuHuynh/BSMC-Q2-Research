@@ -1,0 +1,102 @@
+\documentclass[conference,a4paper]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage[T1]{fontenc}
+\usepackage{cite,amsmath,amssymb,graphicx,booktabs,array,multirow,url}
+\usepackage[hidelinks]{hyperref}
+\usepackage{balance}
+\usepackage{placeins}
+\usepackage{dblfloatfix}
+\usepackage{capt-of}
+\graphicspath{{figures/}}
+\setlength{\textfloatsep}{9pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{10pt plus 2pt minus 2pt}
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\dbltopfraction}{0.95}
+\renewcommand{\textfraction}{0.05}
+\setcounter{topnumber}{4}
+\setcounter{dbltopnumber}{4}
+\newcommand{\sat}{\operatorname{sat}}
+\newcommand{\wrap}{\operatorname{wrap}}
+\newcommand{\smch}{SMC\textsubscript{H}}
+\makeatletter
+\newcommand{\inputtable}[1]{\@@input #1 }
+\makeatother
+\begin{document}
+\title{Research on Trajectory Tracking of a Differential-Drive Wheeled Mobile Robot Using Backstepping Control with Sliding-Mode-Inspired Compensation}
+
+\newcommand{\AuthorCell}[1]{%
+  \begin{minipage}[t]{0.30\textwidth}
+    \centering
+    \small
+    #1
+  \end{minipage}%
+}
+
+\author{%
+\makebox[\textwidth][c]{%
+\begin{tabular}{@{}c@{\hspace{0.035\textwidth}}c@{\hspace{0.035\textwidth}}c@{}}
+
+\AuthorCell{
+Trong Tai, Nguyen\textsuperscript{1,2,*}\\
+\textit{Faculty of Electrical \& Electronics}\\
+\textit{Engineering, Graduate School}\\
+\textit{(1) Ho Chi Minh City University of}\\
+\textit{Technology (HCMUT)}\\
+\textit{(2) Vietnam National University}\\
+Ho Chi Minh City, VietNam\\
+nttai@hcmut.edu.vn
+}
+&
+\AuthorCell{
+Hoang Huy, Vu\textsuperscript{1,2}\\
+\textit{Faculty of Electrical \& Electronics}\\
+\textit{Engineering}\\
+\textit{(1) Ho Chi Minh City University of}\\
+\textit{Technology (HCMUT)}\\
+\textit{(2) Vietnam National University}\\
+Ho Chi Minh City, VietNam\\
+hoang.vucheori@hcmut.edu.vn
+}
+&
+\AuthorCell{
+Huynh Thang, Luu\textsuperscript{1,2}\\
+\textit{Faculty of Electrical \& Electronics}\\
+\textit{Engineering}\\
+\textit{(1) Ho Chi Minh City University of}\\
+\textit{Technology (HCMUT)}\\
+\textit{(2) Vietnam National University}\\
+Ho Chi Minh City, VietNam\\
+thang.luublank@hcmut.edu.vn
+}
+
+\\[1.2em]
+
+\multicolumn{3}{@{}l@{}}{\hspace{0.055\textwidth}\rule{1.45in}{0.4pt}}\\[-0.15em]
+\multicolumn{3}{@{}l@{}}{\hspace{0.055\textwidth}\small\textsuperscript{*}\textit{Corresponding author}}
+
+\end{tabular}%
+}%
+}
+
+\maketitle
+\begin{abstract}
+Differential-drive wheeled mobile robots (DDWMRs) are widely used in service robotics, industrial automation, and indoor transportation. Their tracking performance is affected by nonholonomic motion, actuator limitations, sensing, localization, and payload-dependent dynamics. This paper studies a velocity-level Backstepping controller with bounded sliding-mode-inspired compensation. In the numerical study, Backstepping, a separate Sliding Mode Control (SMC) benchmark, and the compensated controller are evaluated on circular, square, and figure-eight trajectories and under seven prescribed payload conditions. A distinct physical campaign evaluates the recorded hardware profiles on a low-cost robot; the SMC-labelled hardware profile is not treated as equivalent to the numerical SMC benchmark. The experimental platform uses a ROS~2 host for trajectory generation, control, and state estimation, and a microcontroller for wheel-speed PID control. An Extended Kalman Filter combines wheel odometry with AprilTag-based absolute pose measurements. Numerical results quantify tracking accuracy and command activity under controlled model variations, whereas physical observations demonstrate tracking under the recorded apparatus and fixed-load conditions. The two domains are reported separately because their controller profiles, horizons, initial states, and measurement processes differ.
+\end{abstract}
+\begin{IEEEkeywords}
+Backstepping control, sliding-mode-inspired compensation,
+differential-drive wheeled mobile robot, trajectory tracking,
+ESP-NOW wireless communication, AprilTag localization,
+Extended Kalman Filter.
+\end{IEEEkeywords}
+\input{sections/introduction.tex}
+\input{sections/model.tex}
+\input{sections/control.tex}
+\FloatBarrier
+\input{sections/simulation_protocol.tex}
+\input{sections/simulation_results.tex}
+\input{sections/experimental_protocol.tex}
+\input{sections/experimental_results.tex}
+\input{sections/discussion.tex}
+\input{references.tex}
+\end{document}

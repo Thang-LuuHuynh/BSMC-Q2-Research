@@ -1,0 +1,68 @@
+\section{Numerical Simulation Protocol}
+\subsection{Reference trajectories and payload matrix}
+The circular reference has radius $R=1.0$\,m and nominal angular speed $\Omega=0.108$\,rad/s. With a two-second ramp,
+\begin{equation}
+v_d(t)=R\Omega\min(t/2,1),\qquad \omega_d(t)=v_d(t)/R.
+\end{equation}
+In a local frame, $x_d=R\sin\psi$, $y_d=R(1-\cos\psi)$, and $\psi(t)=R^{-1}\int_0^t v_d(\tau)d\tau$. Every case in Table~\ref{tab:cases} is simulated with Backstepping, numerical SMC, and BSMC, giving 21 circular runs. Payload mass and offset remain fixed throughout each run.
+
+The nominal comparison also includes a four-edge $2$-m square and a rotated figure-eight,
+\begin{equation}
+\begin{bmatrix}x_d\\y_d\end{bmatrix}=
+\begin{bmatrix}\cos\alpha&-\sin\alpha\\\sin\alpha&\cos\alpha\end{bmatrix}
+\begin{bmatrix}\sin q\\0.5\sin2q\end{bmatrix},\qquad \alpha=-\pi/4.
+\end{equation}
+The square uses straight and corner speeds of 0.10 and 0.04\,m/s and a 2.5-s ramp. The figure-eight phase is scheduled by arc length with nominal speed 0.10\,m/s and a 12-s ramp. The square is a corner-negotiation stress test; its ideal heading is discontinuous at the vertices.
+
+\subsection{Integration, estimation, and disturbances}
+Each circular payload simulation covers one lap (approximately 59.18\,s). The integration, controller, actuator, and sensor periods are 0.005, 0.040, 0.050, and 0.050\,s. Initial body-frame errors are 0.03\,m, $-0.02$\,m, and $3^\circ$. All payload cases use seed 20260721, the same prescribed noise realization and sensor schedule, and no load-dependent retuning.
+
+The simulated five-state EKF estimates $[x,y,\theta,v,\omega]^\top$. Prescribed camera-noise standard deviations are 0.06\,m in each planar coordinate and $3^\circ$ in yaw; encoder-velocity noise is 0.010\,m/s and 0.030\,rad/s. Camera dropout and outlier probabilities are 0.005 and 0.002 per sample. Acceleration disturbances contain biases of 0.004\,m/s$^2$ and 0.012\,rad/s$^2$ and sinusoidal components of 0.010\,m/s$^2$ at 0.20\,Hz and 0.025\,rad/s$^2$ at 0.17\,Hz. These are numerical test conditions, not experimentally identified noise or floor properties.
+
+\begin{table}[t]
+\caption{Fixed circular-controller gains in simulation}
+\label{tab:simgains}\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrr}\toprule
+Parameter & Backstepping & SMC & BSMC\\\midrule
+$k_1$ & 0.3500 & -- & 0.3500\\
+$k_2$ & 12.8544 & -- & 12.8544\\
+$k_3$ & 4.6899 & -- & 4.6899\\
+$\lambda_1$ & -- & 0.3000 & --\\
+$\lambda_2$ & -- & 2.0011 & --\\
+$c$ & -- & -- & 2.0000\\
+$K_{s1}$ & 0 & 0.01086 & 0.01164\\
+$K_{s2}$ & 0 & 0.21125 & 0.01841\\
+$\phi_1$ & -- & 0.06138 & 0.12893\\
+$\phi_2$ & -- & 0.12002 & 0.21354\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table*}[t]\centering\small\setlength{\tabcolsep}{7pt}
+\caption{Additional numerical gain profiles for square and figure-eight references}
+\label{tab:pathgains}
+\begin{tabular}{llrrrrr}\toprule
+Path & Controller & $k_1,k_2,k_3$ & $\lambda_1,\lambda_2$ & $c$ & $K_{s1},K_{s2}$ & $\phi_1,\phi_2$\\\midrule
+Square & Backstepping & 0.708,33.917,16.433 & -- & -- & 0,0 & --\\
+Square & SMC & -- & 0.443,4.115 & -- & 0.01969,0.43821 & 0.03488,0.24559\\
+Square & BSMC & 0.708,33.917,16.433 & -- & 1.214 & 0.00850,0.05184 & 0.06378,0.35000\\
+Eight & Backstepping & 0.457,20.238,21.478 & -- & -- & 0,0 & --\\
+Eight & SMC & -- & 0.795,1.880 & -- & 0.01699,0.15147 & 0.09105,0.02584\\
+Eight & BSMC & 0.457,20.238,21.478 & -- & 0.617 & 0.00500,0.13701 & 0.25000,0.19086\\\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Numerical evaluation criteria}
+For retained simulated samples, $e_p=\sqrt{(x_d-x)^2+(y_d-y)^2}$ and
+\begin{align}
+E_p&=\sqrt{N_s^{-1}\sum_{k=1}^{N_s}e_p(k)^2},\\
+E_\theta&=\frac{180}{\pi}\sqrt{N_s^{-1}\sum_{k=1}^{N_s}e_\theta(k)^2},\\
+A_\omega&=\frac{\sum_{k=2}^{N_s}|\omega_{\rm cmd}(k)-\omega_{\rm cmd}(k-1)|}{t_{N_s}-t_1}.
+\end{align}
+Maximum error, IAE, and ISE are $E_{\max}=\max e_p$, $\int e_pdt$, and $\int e_p^2dt$. Nominal metrics discard the first 5\,s and use true simulated pose. $A_\omega$ is sampled command activity, not motor energy.
+
+Startup is evaluated separately over 0--10\,s. The reported criteria are peak error $E_{\mathrm{pk},10}$, $\mathrm{IAE}_{10}$, and
+\begin{equation}
+T_{5,10}=\min\{t\in[2,9]:e_p(\tau)\le0.05\ \forall\tau\in[t,10]\}.
+\label{eq:startup_band}
+\end{equation}
+This finite-window criterion excludes the two-second ramp and does not represent a load-step settling time.

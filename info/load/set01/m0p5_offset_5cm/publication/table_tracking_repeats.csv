@@ -1,0 +1,3 @@
+trajectory,controller,n,position_rmse_mean_cm,position_rmse_std_cm,heading_rmse_mean_deg,heading_rmse_std_deg
+circle,BSMC,1,2.52,--,1.45,--
+circle,Backstepping,1,3.69,--,3.63,--

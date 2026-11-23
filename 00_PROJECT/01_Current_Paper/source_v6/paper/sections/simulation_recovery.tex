@@ -1,0 +1,9 @@
+
+\subsection{Prescribed pose-displacement recovery}
+The earlier circular recovery simulation imposes a 0.15-m inward position jump. This tests response to a state displacement; it is neither a calibrated contact-force experiment nor a payload step. Figure~\ref{fig:simrecovery} preserves the nominal-yaw recovery comparison. For Backstepping, SMC, and BSMC, respectively, the peak position errors are 13.702, 13.821, and 13.606\,cm, and the following 10-s integrated errors are 0.629, 0.787, and 0.608\,m\,s. Position recovery to a 5-cm band held for 1\,s takes 5.125, 6.480, and 5.025\,s. This event-based recovery definition differs from the startup indicator in \eqref{eq:startup_band}; position recovery alone does not establish heading recovery.
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{legacy/simulation_recovery.pdf}
+\caption{Archived numerical response to the prescribed inward position jump, nominal-yaw case. The original figure's controller colors are retained; its legend applies locally.}
+\label{fig:simrecovery}
+\end{figure}

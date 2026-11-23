@@ -1,0 +1,4 @@
+trajectory,controller,run_id,position_rmse_m,heading_rmse_deg,disturbance_peak_incremental_m,disturbance_iae10_m_s,disturbance_recovery_s,csv
+circle,Backstepping,set01_m1p0_center_backstepping_r01,0.02565837470704384,1.4489806510270027,nan,nan,nan,/home/hoang/Paper1/Paper1-main/paper_runs/payload_circle/set01/m1p0_center/20261010_103944_circle_Backstepping_set01_m1p0_center_backstepping_r01.csv
+circle,BSMC,set01_m1p0_center_bsmc_r01,0.03541956735760678,3.858564457077224,nan,nan,nan,/home/hoang/Paper1/Paper1-main/paper_runs/payload_circle/set01/m1p0_center/20261010_094558_circle_BSMC_set01_m1p0_center_bsmc_r01.csv
+circle,SMC,set01_m1p0_center_smc_r01,0.19773069789281655,10.842877789258338,nan,nan,nan,/home/hoang/Paper1/Paper1-main/paper_runs/payload_circle/set01/m1p0_center/20261010_104454_circle_SMC_set01_m1p0_center_smc_r01.csv

@@ -1,0 +1,15 @@
+
+\subsection{Manual displacement and relocalization pilots}
+Figure~\ref{fig:manual} restores the earlier circular displacement pilots. The nominal-yaw records give peak incremental errors of 30.17/19.24/28.37\,cm and 10-s integrated incremental errors of 1.339/1.366/1.279\,m\,s for Backstepping/SMC/BSMC. The exported recovery times are 6.88/NR/7.24\,s. For the approximately $90^\circ$ yaw-displacement pilots, peak increments are 52.66/74.40/54.19\,cm and integrals are 3.451/3.516/3.778\,m\,s; none is marked recovered. The SMC yaw-$90^\circ$ trial was safety-censored.
+
+\begin{figure*}[t]\centering
+\begin{minipage}{.32\textwidth}\centering\includegraphics[width=\linewidth]{legacy/yaw0_disturbance_trajectory.pdf}\\{\footnotesize (a) Nominal-yaw displaced paths}\end{minipage}\hfill
+\begin{minipage}{.32\textwidth}\centering\includegraphics[width=\linewidth]{legacy/yaw0_disturbance_recovery.pdf}\\{\footnotesize (b) Nominal-yaw recovery}\end{minipage}\hfill
+\begin{minipage}{.32\textwidth}\centering\includegraphics[width=\linewidth]{legacy/yaw90_disturbance_recovery.pdf}\\{\footnotesize (c) Approx. $90^\circ$ yaw recovery}\end{minipage}
+\caption{Earlier physical manual-displacement pilots, with original legends. Displacement magnitudes are not matched and the yaw-$90^\circ$ SMC run is safety-censored. These are pose-relocalization observations, not load-change experiments.}
+\label{fig:manual}
+\end{figure*}
+
+These incremental-error and recovery values are retained from the original exported pilot summaries, whose event-baseline and recovery implementation is not reconstructed here. They are therefore not combined numerically with the new absolute-error startup indicators. The unequal displacement magnitudes prevent a controlled disturbance-rejection ranking. They nevertheless show the relevance of global relocalization: wheel odometry alone cannot observe an externally imposed displacement, so accepting valid absolute camera updates is essential to restore pose consistency.
+
+The earlier communication summaries report median ESP-NOW inter-arrival intervals near 50\,ms, jitter of 22.7--36.6\,ms, and loss estimates of 2.36--5.88\%. Inter-arrival regularity is not one-way communication latency. These contextual figures do not establish the cause of tracking differences because the payload campaign does not contain a matched network-condition experiment.

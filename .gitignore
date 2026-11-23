@@ -1,0 +1,105 @@
+# ==============================================================================
+# BSMC-Q2-Research .gitignore (Cross-platform Windows <-> Ubuntu 22.04)
+# Preserves all original files locally; excludes archives, caches, videos,
+# build artifacts, nested .git tool repos, and credentialed originals.
+# ==============================================================================
+
+# --- OS / IDE / Python / LaTeX / MATLAB / ROS2 build caches ---
+.DS_Store
+Thumbs.db
+desktop.ini
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.venv/
+venv/
+node_modules/
+build/
+install/
+log/
+slprj/
+*.slxc
+*.autosave
+*.asv
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.bbl
+*.blg
+
+# --- Archives & Videos (too large / redundant for Git) ---
+*.zip
+*.rar
+*.7z
+*.tar
+*.tar.gz
+*.tgz
+*.mp4
+*.avi
+*.mov
+*.mkv
+
+# --- Local-only archives, third-party tool repos, old versions ---
+03_ARCHIVE/
+90_TOOLS/
+academic-research-skills/
+00_PROJECT/04_Old_Versions/
+00_PROJECT/01_Current_Paper/source_v6/build/
+
+# --- Secrets / Environment files ---
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+
+# ==============================================================================
+# Allowlist for info/ (3.70 GB total locally -> only curated raw data, firmware,
+# Simulink models, and clean ROS2 source are tracked; no nested .git or secrets)
+# ==============================================================================
+info/*
+!info/main.c
+!info/odom_compare.csv
+
+# Canonical raw experimental CSV datasets (BSMC + SMC + PID + nominal + Circle + Figure-8)
+!info/bsmc_load_set01/
+!info/load/
+info/load/*
+!info/load/set01/
+
+# Firmware & Simulink models
+!info/codeSTM/
+!info/simulink_bsmc/
+
+# Legacy MATLAB/Python code (excluding nested git repo AGV_demo_1/)
+!info/code/
+info/code/AGV_demo_1/
+
+# Curated ROS2 source & key raw trajectory logs from Paper1-main
+!info/Paper1-main/
+info/Paper1-main/*
+!info/Paper1-main/src/
+!info/Paper1-main/Test_hinh_tron/
+!info/Paper1-main/Final_hinh_so_8/
+!info/Paper1-main/Paper1-main/
+info/Paper1-main/Paper1-main/*
+!info/Paper1-main/Paper1-main/src/
+
+# ==============================================================================
+# Explicit exclusion of credential-bearing originals (preserved locally only;
+# sanitized templates live in 00_PROJECT/02_Q2_Development/absmc_hw_integration/templates/)
+# ==============================================================================
+info/camera.py
+info/Paper1-main/src/amr_control/amr_control/camera.py
+info/Paper1-main/src/camera_test/camera_test/test_camera.py
+info/Paper1-main/Paper1-main/src/amr_control/amr_control/camera.py
+info/Paper1-main/Paper1-main/src/camera_test/camera_test/test_camera.py
+info/Paper1-main/Paper1-cu/src/camera_test/camera_test/test_camera.py
+info/huhu/huhu/esp32_wifi_bridge/esp32_wifi_bridge.ino

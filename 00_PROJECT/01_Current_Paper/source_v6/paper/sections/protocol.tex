@@ -1,0 +1,150 @@
+\section{Platform and Evaluation Protocol}
+\subsection{Two-level implementation}
+The high-level PC host performs trajectory generation, tracking control, and EKF state estimation in ROS\,2. The low-level controller receives velocity commands from the host computer through the ESP32/ESP-NOW bridge. The STM32F411 converts these commands to wheel-speed references and closes the wheel-speed PID loops. Figure~\ref{fig:architecture} summarizes the two levels and their feedback signals. An overhead camera observes a 0.150-m AprilTag; image undistortion precedes the planar mapping to floor coordinates~\cite{opencvcalib}. The EKF combines these absolute measurements with wheel odometry.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\columnwidth]{architecture.pdf}
+\caption{Hardware Architecture.}
+\label{fig:architecture}
+\end{figure}
+
+The baseline platform parameters are a 0.063-m wheel diameter, $L=0.17$\,m, 937 encoder pulses per revolution, and a 1.55-kg unloaded mass. The nominal wheel-control and telemetry rate is 20\,Hz, while the outer circle-controller period is 0.04\,s. The implementation uses a wheel-speed filter, deadzone compensation, and a left--right wheel correction. These are inherited hardware settings rather than quantities identified from the payload campaign.
+
+\begin{table}[t]
+\caption{Logged hardware gain profiles for the payload campaign}
+\label{tab:hwgains}\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrr}\toprule
+Parameter & Backstepping & \smch & BSMC\\\midrule
+$k_1$ & 1.163 & 0 & 1.163\\
+$k_2$ & 4.499 & 0 & 4.499\\
+$k_3$ & 3.300 & 0 & 3.300\\
+$K_{s1}$ & 0 & 0.024 & 0.024\\
+$K_{s2}$ & 0 & 0.050 & 0.050\\
+$\phi_1$ & 1.0 & 1.0 & 1.0\\
+$\phi_2$ & 1.5 & 1.5 & 1.5\\
+$c$ & 1.0 & 1.0 & 1.0\\\bottomrule
+\end{tabular}
+\end{table}
+
+
+\subsection{Hardware components and signal roles}
+Figure~\ref{fig:robot} provides an uncluttered visual overview of the platform; component functions are described here and in Fig.~\ref{fig:architecture} rather than by numeric callouts. The two driven wheels generate forward and yaw motion, while the support casters carry the remaining support load. The top-mounted tag supplies a visual pose target; the electronics compartment carries the embedded control and interconnections. The rendering is a structural illustration, not a source of identified dimensions or inertia.
+
+\begin{table}[t]\centering\footnotesize
+\caption{Hardware components and their functions}\label{tab:components}
+\begin{tabular}{>{\raggedright\arraybackslash}p{.30\columnwidth}>{\raggedright\arraybackslash}p{.60\columnwidth}}\toprule
+Component & Function in the experiment\\\midrule
+PC host / ROS\,2 & Reference generation, tracking controller, EKF, and logging.\\
+Overhead camera / AprilTag & Absolute planar pose measurement; tag side 0.150\,m.\\
+ESP32 / ESP-NOW & Wireless command and telemetry bridge.\\
+STM32F411 & Conversion to wheel references and low-level wheel-speed PID.\\
+Drive motors / encoders & Wheel actuation and incremental speed/odometry feedback.\\
+Chassis / support casters & Support of electronics and mounted payload; passive support during motion.\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\columnwidth]{camera_overhead.png}
+\caption{Overhead-camera view of the test area. The visible tag is the robot's absolute pose target; the image is an apparatus illustration rather than a quantitative tracking result.}
+\label{fig:camera}
+\end{figure}
+\subsection{Circular reference and seven-case design}
+The primary reference has radius $R=1.0$\,m and nominal angular speed $\Omega=0.108$\,rad/s, so $V=R\Omega=0.108$\,m/s. With ramp duration $T_r=2$\,s,
+\begin{equation}
+v_d(t)=V\min(t/T_r,1),\quad \omega_d(t)=v_d(t)/R.
+\label{eq:reference_velocity}
+\end{equation}
+In a local frame starting at the reference origin,
+\begin{equation}
+x_d=R\sin\psi,\quad y_d=R(1-\cos\psi),\quad
+\psi(t)=\frac{1}{R}\int_0^t v_d(\tau)\,d\tau.
+\end{equation}
+This integrated ramp applies during startup; speed is constant thereafter. Local-frame changes in figures are rigid rotations and translations and do not rescale measured trajectories.
+
+Each case in Table~\ref{tab:cases} is evaluated with all three controllers, yielding 21 simulated runs and 21 physical runs. Added mass reaches 96.8\% of unloaded robot mass. The physical campaign requests three consecutive laps per run and contains one run per controller per case. These laps are correlated segments of one trial, not three independent repetitions. Payload is placed centrally or 5\,cm forward before each run; the campaign does not include load changes or manual disturbances during motion.
+
+\subsection{Numerical conditions}
+Each payload simulation covers one circular lap, approximately 59.18\,s including the ramp. The integration step is 0.005\,s; controller, actuator, and sensor periods are 0.040, 0.050, and 0.050\,s. Initial body-frame errors are 0.03\,m, $-0.02$\,m, and $3^\circ$. All 21 runs use seed 20260721 and the same prescribed noise realization, initial condition, sensor schedule, command limits, and gains. No gain is retuned for payload mass or offset.
+
+The five-state EKF estimates $[x,y,\theta,v,\omega]^\top$. Configured camera noise standard deviations are 0.06\,m in each planar coordinate and $3^\circ$ in yaw; encoder velocity noise is 0.010\,m/s and 0.030\,rad/s. Camera dropout and outlier probabilities are 0.005 and 0.002 per sample. The acceleration disturbance channels include biases 0.004\,m/s$^2$ and 0.012\,rad/s$^2$, sinusoidal amplitudes 0.010\,m/s$^2$ at 0.20\,Hz and 0.025\,rad/s$^2$ at 0.17\,Hz, and the stored process-noise sequence. These are prescribed numerical conditions, not estimates of payload-dependent sensor or floor effects.
+
+Table~\ref{tab:simgains} lists the fixed numerical gains for all seven load conditions.
+
+\begin{table}[t]
+\caption{Fixed circular-controller gains in simulation}
+\label{tab:simgains}\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrr}\toprule
+Parameter & Backstepping & SMC & BSMC\\\midrule
+$k_1$ & 0.3500 & -- & 0.3500\\
+$k_2$ & 12.8544 & -- & 12.8544\\
+$k_3$ & 4.6899 & -- & 4.6899\\
+$\lambda_1$ & -- & 0.3000 & --\\
+$\lambda_2$ & -- & 2.0011 & --\\
+$c$ & -- & -- & 2.0000\\
+$K_{s1}$ & 0 & 0.01086 & 0.01164\\
+$K_{s2}$ & 0 & 0.21125 & 0.01841\\
+$\phi_1$ & -- & 0.06138 & 0.12893\\
+$\phi_2$ & -- & 0.12002 & 0.21354\\\bottomrule
+\end{tabular}
+\end{table}
+
+
+\subsection{Square, figure-eight, and earlier pilot protocols}
+The nominal numerical comparison includes three path families, each with all three controllers. The square has four 2-m edges, straight-edge speed 0.10\,m/s, corner speed 0.04\,m/s, a 0.25-m deceleration region, and a 2.5-s startup ramp. Its ideal heading changes by $90^\circ$ at each vertex; the feedforward yaw rate is set to zero at the sharp transition rather than injecting an unbounded impulse. Consequently, the square is a corner-negotiation stress test, not a smooth reference for which asymptotic tracking at a discontinuity is expected.
+
+The figure-eight is a rotated Lissajous curve,
+\begin{equation}
+\begin{bmatrix}x_d\\y_d\end{bmatrix}=
+\begin{bmatrix}\cos\alpha&-\sin\alpha\\\sin\alpha&\cos\alpha\end{bmatrix}
+\begin{bmatrix}1.0\sin q\\0.5\sin 2q\end{bmatrix},\quad \alpha=-\pi/4.
+\end{equation}
+The phase $q$ is scheduled through path arc length, with nominal speed 0.10\,m/s and a 12-s startup ramp. Thus $q$ is not simply a constant multiple of time. All nominal numerical paths use seed 20260721. Gains are trajectory-specific (Tables~\ref{tab:simgains} and \ref{tab:pathgains}); they remain fixed across the seven circular payload cases. The five-second exclusion used for the archived nominal metrics does not remove the entire figure-eight ramp, which is visible in the histories.
+
+\begin{table*}[t]\centering\small\setlength{\tabcolsep}{7pt}
+\caption{Additional numerical gain profiles for square and figure-eight references}
+\label{tab:pathgains}
+\begin{tabular}{llrrrrr}\toprule
+Path & Controller & $k_1,k_2,k_3$ & $\lambda_1,\lambda_2$ & $c$ & $K_{s1},K_{s2}$ & $\phi_1,\phi_2$\\\midrule
+Square & Backstepping & 0.708,33.917,16.433 & -- & -- & 0,0 & --\\
+Square & SMC & -- & 0.443,4.115 & -- & 0.01969,0.43821 & 0.03488,0.24559\\
+Square & BSMC & 0.708,33.917,16.433 & -- & 1.214 & 0.00850,0.05184 & 0.06378,0.35000\\
+Eight & Backstepping & 0.457,20.238,21.478 & -- & -- & 0,0 & --\\
+Eight & SMC & -- & 0.795,1.880 & -- & 0.01699,0.15147 & 0.09105,0.02584\\
+Eight & BSMC & 0.457,20.238,21.478 & -- & 0.617 & 0.00500,0.13701 & 0.25000,0.19086\\\bottomrule
+\end{tabular}\\[1mm]
+\parbox{.94\textwidth}{\footnotesize Values rounded for display; exact stored settings accompany the source package. All profiles have $v_{\max}=0.18$\,m/s and $|\omega|_{\max}=0.85$\,rad/s. The square has $v_{\min}=0.02$\,m/s; the other paths use zero.}
+\end{table*}
+
+Earlier physical circle runs contain five selected laps per controller. The figure-eight uses selected pilot runs; the square contains two Backstepping laps, three BSMC laps, and one SMC tuning lap. These earlier profiles are identified by their original controller labels. They are not assumed to match the new payload \smch\ profile. The circle data with three laps per fixed load form a separate campaign. Manual-displacement pilots also remain separate: the robot was paused, displaced, and released at the retained reference phase. These tests change robot pose, not payload mass.
+
+\subsection{Metrics and data processing}
+Define the time-indexed position error $e_p=\sqrt{(x_d-x)^2+(y_d-y)^2}$. For $N_s$ retained samples,
+\begin{align}
+E_p&=\sqrt{\frac{1}{N_s}\sum_{k=1}^{N_s}e_p(k)^2},\label{eq:rmse}\\
+E_\theta&=\frac{180}{\pi}\sqrt{\frac{1}{N_s}\sum_{k=1}^{N_s}e_\theta(k)^2},\\
+A_\omega&=\frac{\sum_{k=2}^{N_s}|\omega_{\rm cmd}(k)-\omega_{\rm cmd}(k-1)|}{t_{N_s}-t_1}.
+\label{eq:tv}
+\end{align}
+$E_p$, $E_\theta$, and $A_\omega$ are reported in cm, degrees, and rad/s$^2$. $A_\omega$ measures sampled command activity; it is neither motor energy nor a direct mechanical chattering measurement.
+
+Numerical metrics use the simulated true pose after discarding the first 5\,s. Physical metrics reproduce the original logger's rule: finite camera-derived errors, camera age no greater than 0.30\,s, $|v_{\rm cmd}|>0.005$\,m/s, and at least 5\,s after the first moving sample. The physical evaluation contains 4241--4263 retained samples per run at approximately 25\,Hz. It does not time-warp trajectories or shift their reference phase to minimize error. Full error histories retain startup for visibility. RMSE values were recomputed from all 21 raw CSVs and matched the supplied summaries; numerical metrics were independently recomputed from all 21 saved state histories.
+
+The camera participates in EKF feedback and also supplies the evaluation pose. It is not an independent ground-truth system. A robot can remain near the geometric circle yet have substantial time-indexed error if it lags the reference phase. Single-run values are reported without confidence intervals, error bars, or claims of statistical significance.
+
+\subsection{Additional evaluation criteria}
+RMSE measures typical error, while maximum error $E_{\max}=\max e_p$ exposes short excursions. Integrated absolute and squared position errors are
+\begin{equation}
+\mathrm{IAE}=\int_{\mathcal V}e_p(t)\,dt,\qquad
+\mathrm{ISE}=\int_{\mathcal V}e_p^2(t)\,dt,
+\label{eq:integrals}
+\end{equation}
+where $\mathcal V$ is the valid evaluation interval. Their units are m\,s and m$^2$\,s. They are computed by trapezoidal integration and compared within the same path and horizon. Raw integrals from different-duration paths or unequal lap counts must not be ranked as if their exposure times were equal. Heading RMSE and $A_\omega$ complete the accuracy--activity assessment; squared mixed-unit command sums are not reported as physical energy.
+
+Startup is assessed separately over 0--10\,s, without the five-second exclusion. Simulation time starts at reference initiation; physical time starts at the first sample with $|v_{\rm cmd}|>0.005$\,m/s. The startup peak $E_{\mathrm{pk},10}$ and $\mathrm{IAE}_{10}$ measure the largest excursion and accumulated error. The 5-cm occupancy $P_5$ is the percentage of valid elapsed time for which $e_p\le0.05$\,m. We also define an in-window band-maintenance time
+\begin{equation}
+T_{5,10}=\min\{t\in[2,9]: e_p(\tau)\le0.05\ \forall\tau\in[t,10]\}.
+\label{eq:startup_band}
+\end{equation}
+The lower limit excludes the two-second circular ramp, and the upper limit requires at least one final second in the band. This is a finite-window indicator, not a claim of permanent settling. NR means the band was not maintained by 9\,s; ND means data gaps prevent assigning this indicator. The 5-cm threshold is an explicit study criterion, not a certified application tolerance.
+
+For physical startup, finite camera errors and camera age at most 0.30\,s are required, but low-command samples within the window are retained. Integrals use adjacent valid samples separated by at most 0.10\,s, with linear interpolation at the window boundaries. Excluded gaps are not bridged. Coverage is 10.00\,s except for E1.0 BSMC (9.88\,s); its integral is over observed intervals and $T_{5,10}$ is ND. The raw metrics file includes coverage, initial error, ISE, and $P_5$ for all 42 records.

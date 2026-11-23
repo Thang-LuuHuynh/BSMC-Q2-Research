@@ -1,0 +1,11 @@
+{
+  "trajectory": "circle",
+  "selection": "latest completed run for each controller",
+  "backstepping_run_id": "set01_m1p5_offset_5cm_backstepping_r01",
+  "bsmc_run_id": "set01_m1p5_offset_5cm_bsmc_r01",
+  "backstepping_csv": "/home/hoang/Paper1/Paper1-main/paper_runs/payload_circle/set01/m1p5_offset_5cm/20261010_114410_circle_Backstepping_set01_m1p5_offset_5cm_backstepping_r01.csv",
+  "bsmc_csv": "/home/hoang/Paper1/Paper1-main/paper_runs/payload_circle/set01/m1p5_offset_5cm/20261010_114825_circle_BSMC_set01_m1p5_offset_5cm_bsmc_r01.csv",
+  "camera_freshness_limit_s": 0.3,
+  "figure_frame": "trajectory-aligned for figure-eight; local start frame otherwise",
+  "edits": "declared rigid coordinate translation/rotation only; no smoothing"
+}

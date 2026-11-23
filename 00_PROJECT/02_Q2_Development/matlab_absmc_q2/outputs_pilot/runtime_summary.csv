@@ -1,0 +1,9 @@
+Stage,Unique_Runs,Runtime_s
+Sim-0 (Validation + 28 v6 check runs),29,18.0609158
+Sim-1 (3 paths x 7 loads x 4 ctrls x seeds),168,89.0429982
+Sim-2 (Perturbations),32,15.128612
+Sim-3 (In-Motion Step Load),8,3.601612
+Sim-4 (Pose-Jump Recovery),8,3.5762606
+Sim-5 (FFT Analysis on E1.5),8,0.6366333
+Figure Export,4,8.95e-05
+TOTAL,245,131.947274

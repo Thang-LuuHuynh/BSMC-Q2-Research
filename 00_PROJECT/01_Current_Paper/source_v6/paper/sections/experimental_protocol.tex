@@ -1,0 +1,75 @@
+\section{Experimental Platform and Protocol}
+\subsection{Physical apparatus and signal architecture}
+Figure~\ref{fig:robot} shows the structural rendering and assembled robot. External wiring is omitted only from the rendering; no dimensions or inertia are inferred from it.
+
+\begin{figure*}[t]\centering
+\begin{minipage}[b]{.48\textwidth}\centering
+\includegraphics[width=.90\linewidth]{robot_3d_clean.png}\\[-1mm]
+{\footnotesize (a) Three-dimensional structural rendering}
+\end{minipage}\hfill
+\begin{minipage}[b]{.48\textwidth}\centering
+\vspace{1.2cm}\includegraphics[width=\linewidth]{hardware_real_updated.png}\\[-1mm]
+{\footnotesize (b) Physical WMR platform with AprilTag}\\[6mm]
+\end{minipage}
+\caption{Robot structure and physical apparatus. The platform includes the AprilTag, chassis plates, embedded electronics, driven wheels, and support casters.}
+\label{fig:robot}
+\end{figure*}
+
+The high-level ROS~2 host performs trajectory generation, tracking control, EKF estimation, and logging. Commands and telemetry pass through the ESP32/ESP-NOW bridge. The STM32F411 converts velocity commands to wheel references and closes the wheel-speed PID loops. An overhead camera observes a 0.150-m AprilTag; image undistortion precedes planar floor mapping~\cite{opencvcalib}. Figure~\ref{fig:architecture} shows this physical signal path.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\columnwidth]{architecture.pdf}
+\caption{Two-level architecture used in the physical experiments.}
+\label{fig:architecture}
+\end{figure}
+
+\begin{table}[t]\centering\footnotesize
+\caption{Hardware components and experimental functions}\label{tab:components}
+\begin{tabular}{>{\raggedright\arraybackslash}p{.30\columnwidth}>{\raggedright\arraybackslash}p{.60\columnwidth}}\toprule
+Component & Function\\\midrule
+PC host / ROS~2 & Reference generation, tracking, EKF, and logging\\
+Camera / AprilTag & Absolute planar pose measurement\\
+ESP32 / ESP-NOW & Wireless commands and telemetry\\
+STM32F411 & Wheel references and speed PID\\
+Motors / encoders & Actuation and odometry feedback\\
+Casters / chassis & Passive support and payload mounting\\\bottomrule
+\end{tabular}
+\end{table}
+
+The measured baseline values are a 1.55-kg unloaded mass, 0.063-m wheel diameter, $L=0.17$\,m wheel separation, and 937 encoder pulses per revolution. Wheel control and telemetry operate nominally at 20\,Hz; the outer circle-controller period is 0.04\,s. These hardware values are not the assumed rectangular dimensions or equivalent servo coefficients of the numerical model.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\columnwidth]{camera_overhead.png}
+\caption{Overhead-camera test area and the robot's absolute-pose tag.}
+\label{fig:camera}
+\end{figure}
+
+\subsection{Recorded hardware controller profiles}
+Table~\ref{tab:hwgains} reports only the parameters stored for the physical payload campaign. Backstepping and BSMC share nominal gains, with compensation enabled only for BSMC. The SMC-labelled hardware profile, denoted \smch, has $k_1=k_2=k_3=0$ and is not the numerical SMC benchmark of \eqref{eq:smc_w}--\eqref{eq:smc_v}.
+
+\begin{table}[t]
+\caption{Logged hardware gain profiles for the payload campaign}
+\label{tab:hwgains}\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrr}\toprule
+Parameter & Backstepping & \smch & BSMC\\\midrule
+$k_1$ & 1.163 & 0 & 1.163\\
+$k_2$ & 4.499 & 0 & 4.499\\
+$k_3$ & 3.300 & 0 & 3.300\\
+$K_{s1}$ & 0 & 0.024 & 0.024\\
+$K_{s2}$ & 0 & 0.050 & 0.050\\
+$\phi_1$ & 1.0 & 1.0 & 1.0\\
+$\phi_2$ & 1.5 & 1.5 & 1.5\\
+$c$ & 1.0 & 1.0 & 1.0\\\bottomrule
+\end{tabular}
+\end{table}
+
+The available controller source also contains integral, radial-position, and velocity-based radius corrections. Their individual effects were not isolated. Some auxiliary settings and the exact deployed \texttt{smc\_circle} source are absent; consequently, the physical profiles are reported on their own terms and are not used to validate numerical-controller equivalence.
+
+\subsection{Physical campaigns and data processing}
+The fixed-load campaign uses the same installed masses and 5-cm forward placement labels as the numerical matrix, but does not assign the simulated inertias to the robot. Each controller--case cell contains one run requesting three consecutive laps. These laps are correlated segments, not independent repetitions. The payload is installed before motion and remains fixed; no in-motion load change occurs.
+
+Earlier circle, square, and figure-eight records form a separate trajectory campaign with unequal selected lap counts. The manual-displacement records form another pilot campaign in which the robot was paused, displaced, and released at the retained reference phase. These records change pose, not payload, and are not pooled with the fixed-load campaign.
+
+Physical errors use finite camera-derived samples with camera age at most 0.30\,s. Full-run payload metrics additionally require $|v_{\rm cmd}|>0.005$\,m/s and exclude the first 5\,s after motion onset. The camera participates in EKF feedback and is therefore not independent ground truth. One physical run is available per controller--load cell; no confidence interval or statistical-significance claim is made.
+
+Physical startup is evaluated over the first 10\,s after the first moving-command sample. Low-command samples inside that window are retained, gaps longer than 0.10\,s are not bridged, and the same $E_{\mathrm{pk},10}$, $\mathrm{IAE}_{10}$, and $T_{5,10}$ definitions are used only as finite-window descriptors. They are not load-step response metrics.
