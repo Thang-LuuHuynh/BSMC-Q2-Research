@@ -25,6 +25,7 @@ setup(
         'console_scripts': [
             'state_bridge = amr_control.state_bridge:main',
             'custom_ekf_node = amr_control.custom_ekf_node:main',
+            'absmc_circle = amr_control.absmc_circle:main',
             'bsmc_circle = amr_control.bsmc_paper_runner:circle_main',
             'bsmc_eight = amr_control.bsmc_paper_runner:eight_main',
             'bsmc_square = amr_control.bsmc_paper_runner:square_main',
