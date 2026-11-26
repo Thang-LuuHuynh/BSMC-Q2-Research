@@ -44,6 +44,7 @@ setup(
             'keyboard_teleop = amr_control.keyboard_teleop:main',
             'odom_logger = amr_control.odom_logger:main',
             'paper_dashboard = amr_control.paper_dashboard:main',
+            'q2_operator_gui = amr_control.q2_operator_gui:main',
             'paper_data_logger = amr_control.paper_data_logger:main',
             'paper_link_logger = amr_control.paper_link_logger:main',
             'paper_metrics = amr_control.paper_metrics:main',

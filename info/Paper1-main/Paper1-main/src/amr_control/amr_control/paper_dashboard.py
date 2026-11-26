@@ -43,7 +43,10 @@ class PaperDashboardNode(Node):
         self.declare_parameter("error_topic", "/tracking_error")
         self.declare_parameter("cmd_topic", "/cmd_vel")
         self.declare_parameter("espnow_link_topic", "/espnow_link")
-        self.declare_parameter("camera_topic", "/odom_camera_aligned")
+        self.declare_parameter("camera_topic", "/odom_camera")
+        # "raw" plots actual /desired_trajectory points (correct for Circle/Eight);
+        # "square_box" preserves legacy ideal-square bounding-box reconstruction.
+        self.declare_parameter("trajectory_mode", "raw")
         # side_length <= 0 means auto-detect from received desired points
         self.declare_parameter("square_side_length", 0.0)
 
@@ -53,6 +56,7 @@ class PaperDashboardNode(Node):
         cmd_topic = str(self.get_parameter("cmd_topic").value)
         espnow_topic = str(self.get_parameter("espnow_link_topic").value)
         camera_topic = str(self.get_parameter("camera_topic").value)
+        self._trajectory_mode = str(self.get_parameter("trajectory_mode").value).strip().lower()
         self._square_side = float(self.get_parameter("square_side_length").value)
 
         # ---- XY history ----
@@ -121,10 +125,14 @@ class PaperDashboardNode(Node):
         self.camera_y.append(msg.pose.pose.position.y)
 
     def _desired_cb(self, msg):
-        """Store raw desired points and rebuild the ideal square polygon."""
+        """Store raw desired points; only build square polygon in square_box mode."""
         self._desired_raw_x.append(float(msg.x))
         self._desired_raw_y.append(float(msg.y))
-        self._rebuild_ideal_square()
+        if self._trajectory_mode == "square_box":
+            self._rebuild_ideal_square()
+        else:
+            self.desired_x = list(self._desired_raw_x)
+            self.desired_y = list(self._desired_raw_y)
 
     def _rebuild_ideal_square(self):
         """Compute a perfect axis-aligned square from the desired data.

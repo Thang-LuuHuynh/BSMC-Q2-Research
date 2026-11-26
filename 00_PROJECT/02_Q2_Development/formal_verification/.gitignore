@@ -1,0 +1,3 @@
+# Isolated Lean 4 / Lake local toolchain and build caches
+.elan_isolated/
+.lake/

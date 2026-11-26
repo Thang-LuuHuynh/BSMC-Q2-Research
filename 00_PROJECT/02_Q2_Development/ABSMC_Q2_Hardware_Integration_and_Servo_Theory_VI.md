@@ -83,7 +83,7 @@ Tái lập từ [reconcile_csv_and_certificates.py](file:///D:/AA1-phanmeM/orca/
 
 | Hồ sơ & Kịch bản nhiễu có điều kiện `(D_v, D_w)` | Độ phủ EKF steady *(đỉnh steady / moving)* | Kết quả bao khoảng | Mức $h$ xác minh ($h/(\Delta/\alpha)$) | **Bao khoảng xác minh** `v_c` (`(0, 0.18)`) | **Bao khoảng xác minh** `\|\omega_c\|` (`< 0.85`) | Nhân chứng khả thi `W <= h` (khi FAIL) / Ghi chú |
 | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| **`MATLAB_Circle` (công bố)** `(0.01, 0.02)` | *Minh họa* | **FAIL** | `h = 0.004332` (`D/a = 0.004247`) | `[+0.0274, +0.1885]` | **`0.4159`** *(PASS)* | **Nhân chứng `W <= h`:** `(ex=0.0872, ey=0, eth=0, Kh1=0.05, Kh2=0.02)` có `W = 0.004332 <= h` nhưng **`vc = 0.18851 > 0.18`** |
+| **`MATLAB_Circle` (công bố)** `(0.01, 0.02)` | *Minh họa* | **FAIL** | `h = 0.00433208` (`D/a = 0.004247`) | `[+0.0275, +0.1885]` | **`0.4179`** *(PASS)* | **Nhân chứng `W < h`:** `(ex=0.08716, ey=0, eth=0, Kh1=0.05, Kh2=0.02)` cho `W = 0.00433177 < h = 0.00433208` nhưng **`vc = 0.188506 > 0.18`** *(JSON gốc: `ex = 0.0871636`, `vc = 0.188507`)* |
 | **`MATLAB_Square` (công bố)** `(0.01, 0.02)` | *Minh họa* | **FAIL** | `D/a = 0.00891 > h_max = 0.00369` | — | — | `(R9)` bất khả thi trên toàn miền |
 | **`MATLAB_Eight` (công bố)** `(0.01, 0.02)` | *Minh họa* | **FAIL** | `D/a = 0.00621 > h_max = 0.00618` | — | — | `(R9)` bất khả thi trên toàn miền |
 | **`Circle_Commissioning`** `(0.01, 0.02)` | *Minh họa* | **PASS** | **`h = 0.00885` (`5.44×`)** | `[+0.0366, +0.1794]` | **`0.4835`** | Bao khoảng đảm bảo (0 sai số giữa lưới) |
