@@ -11,7 +11,7 @@ from geometry_msgs.msg import Point, Twist
 from nav_msgs.msg import Odometry
 from rclpy.node import Node
 from rclpy.executors import ExternalShutdownException
-from std_msgs.msg import Float32MultiArray
+from std_msgs.msg import Float32MultiArray, Float64MultiArray
 
 
 def _yaw_from_quaternion(q):
@@ -47,6 +47,7 @@ class PaperDataLogger(Node):
         self.declare_parameter("robot_state_topic", "/robot_state")
         self.declare_parameter("espnow_link_topic", "/espnow_link")
         self.declare_parameter("bsmc_diagnostics_topic", "/bsmc_diagnostics")
+        self.declare_parameter("absmc_diagnostics_topic", "/absmc/diagnostics")
 
         self.controller = str(self.get_parameter("controller").value)
         self.trajectory = str(self.get_parameter("trajectory").value)
@@ -71,6 +72,7 @@ class PaperDataLogger(Node):
         self.robot_state = {}
         self.espnow_link = {}
         self.bsmc_diagnostics = {}
+        self.absmc_diagnostics = {}
         self.start_time = None
         self.row_count = 0
 
@@ -120,6 +122,12 @@ class PaperDataLogger(Node):
             Float32MultiArray,
             str(self.get_parameter("bsmc_diagnostics_topic").value),
             self._bsmc_diagnostics_cb,
+            20,
+        )
+        self.create_subscription(
+            Float64MultiArray,
+            str(self.get_parameter("absmc_diagnostics_topic").value),
+            self._absmc_diagnostics_cb,
             20,
         )
 
@@ -189,6 +197,13 @@ class PaperDataLogger(Node):
             "integral_learn_gate",
             "integral_output_gate",
             "integral_state",
+            "absmc_diag_stamp",
+            "absmc_Kh1_used",
+            "absmc_Kh2_used",
+            "absmc_eta_theta",
+            "absmc_v_raw",
+            "absmc_w_raw",
+            "absmc_controller_saturated",
         ]
 
     def _now_sec(self):
@@ -261,6 +276,20 @@ class PaperDataLogger(Node):
             "integral_state",
         )
         self.bsmc_diagnostics = {
+            "stamp": self._now_sec(),
+            **{
+                name: float(data[index]) if len(data) > index else float("nan")
+                for index, name in enumerate(names)
+            },
+        }
+
+    def _absmc_diagnostics_cb(self, msg):
+        data = list(msg.data)
+        names = (
+            "Kh1_used", "Kh2_used", "eta_theta", "v_raw", "w_raw",
+            "controller_saturated",
+        )
+        self.absmc_diagnostics = {
             "stamp": self._now_sec(),
             **{
                 name: float(data[index]) if len(data) > index else float("nan")
@@ -347,6 +376,15 @@ class PaperDataLogger(Node):
             ),
             "integral_state": self._get(
                 self.bsmc_diagnostics, "integral_state"
+            ),
+            "absmc_diag_stamp": self._get(self.absmc_diagnostics, "stamp"),
+            "absmc_Kh1_used": self._get(self.absmc_diagnostics, "Kh1_used"),
+            "absmc_Kh2_used": self._get(self.absmc_diagnostics, "Kh2_used"),
+            "absmc_eta_theta": self._get(self.absmc_diagnostics, "eta_theta"),
+            "absmc_v_raw": self._get(self.absmc_diagnostics, "v_raw"),
+            "absmc_w_raw": self._get(self.absmc_diagnostics, "w_raw"),
+            "absmc_controller_saturated": self._get(
+                self.absmc_diagnostics, "controller_saturated"
             ),
         }
 

@@ -2,10 +2,9 @@
 """Real-time dashboard for BSMC paper experiments.
 
 Panels:
-  1. XY trajectory  — actual (EKF filtered) vs desired
+  1. XY trajectory  — actual camera path vs desired, with EKF for comparison
   2. v_cmd & w_cmd  — command velocities over time
   3. Tracking errors — e_x, e_y, e_theta over time
-  4. ESP-NOW link    — inter-arrival jitter & packet loss indicator
 """
 
 import math
@@ -16,13 +15,11 @@ import rclpy
 from rclpy.node import Node
 from geometry_msgs.msg import Point, Twist
 from nav_msgs.msg import Odometry
-from std_msgs.msg import Float32MultiArray
 
 import matplotlib
 matplotlib.use("TkAgg")  # noqa: E402  — must be set before importing pyplot
 import matplotlib.pyplot as plt
 import matplotlib.animation as animation
-import numpy as np
 
 
 # ---------------------------------------------------------------------------
@@ -42,31 +39,37 @@ class PaperDashboardNode(Node):
         self.declare_parameter("desired_topic", "/desired_trajectory")
         self.declare_parameter("error_topic", "/tracking_error")
         self.declare_parameter("cmd_topic", "/cmd_vel")
-        self.declare_parameter("espnow_link_topic", "/espnow_link")
-        self.declare_parameter("camera_topic", "/odom_camera")
-        # "raw" plots actual /desired_trajectory points (correct for Circle/Eight);
-        # "square_box" preserves legacy ideal-square bounding-box reconstruction.
-        self.declare_parameter("trajectory_mode", "raw")
-        # side_length <= 0 means auto-detect from received desired points
-        self.declare_parameter("square_side_length", 0.0)
+        self.declare_parameter("camera_topic", "/odom_camera_aligned")
+        self.declare_parameter("camera_path_point", "tag")
+        self.declare_parameter("camera_tag_offset_x", 0.0557)
+        self.declare_parameter("camera_tag_offset_y", 0.0)
 
         odom_topic = str(self.get_parameter("odom_topic").value)
         desired_topic = str(self.get_parameter("desired_topic").value)
         error_topic = str(self.get_parameter("error_topic").value)
         cmd_topic = str(self.get_parameter("cmd_topic").value)
-        espnow_topic = str(self.get_parameter("espnow_link_topic").value)
         camera_topic = str(self.get_parameter("camera_topic").value)
-        self._trajectory_mode = str(self.get_parameter("trajectory_mode").value).strip().lower()
-        self._square_side = float(self.get_parameter("square_side_length").value)
+        self.camera_path_point = str(
+            self.get_parameter("camera_path_point").value
+        ).strip().lower()
+        if self.camera_path_point not in {"tag", "base_link"}:
+            self.get_logger().warn(
+                f"Unknown camera_path_point={self.camera_path_point!r}; using 'tag'."
+            )
+            self.camera_path_point = "tag"
+        self.camera_tag_offset_x = float(
+            self.get_parameter("camera_tag_offset_x").value
+        )
+        self.camera_tag_offset_y = float(
+            self.get_parameter("camera_tag_offset_y").value
+        )
 
         # ---- XY history ----
         self.filtered_x = deque(maxlen=self.MAXLEN_XY)
         self.filtered_y = deque(maxlen=self.MAXLEN_XY)
-        # ideal square corners (5 pts to close the polygon), updated live
-        self.desired_x: list = []
-        self.desired_y: list = []
-        self._desired_raw_x = deque(maxlen=self.MAXLEN_XY)  # raw for auto-detect
-        self._desired_raw_y = deque(maxlen=self.MAXLEN_XY)
+        # XY history
+        self.desired_x = deque(maxlen=self.MAXLEN_XY)
+        self.desired_y = deque(maxlen=self.MAXLEN_XY)
         self.camera_x = deque(maxlen=self.MAXLEN_XY)
         self.camera_y = deque(maxlen=self.MAXLEN_XY)
 
@@ -80,10 +83,6 @@ class PaperDashboardNode(Node):
         self.err_ey = deque(maxlen=self.MAXLEN_TS)
         self.err_eth = deque(maxlen=self.MAXLEN_TS)
 
-        self.link_t = deque(maxlen=self.MAXLEN_TS)
-        self.link_interarrival = deque(maxlen=self.MAXLEN_TS)
-        self.link_seq_gap = deque(maxlen=self.MAXLEN_TS)
-
         self.start_time = None
 
         # ---- subscriptions ----
@@ -91,13 +90,13 @@ class PaperDashboardNode(Node):
         self.create_subscription(Point, desired_topic, self._desired_cb, 20)
         self.create_subscription(Point, error_topic, self._error_cb, 20)
         self.create_subscription(Twist, cmd_topic, self._cmd_cb, 20)
-        self.create_subscription(Float32MultiArray, espnow_topic, self._link_cb, 50)
         self.create_subscription(Odometry, camera_topic, self._camera_cb, 20)
 
         self.get_logger().info(
             f"Paper dashboard started — odom={odom_topic}, "
             f"desired={desired_topic}, error={error_topic}, "
-            f"cmd={cmd_topic}, link={espnow_topic}, camera={camera_topic}"
+            f"cmd={cmd_topic}, camera={camera_topic}, "
+            f"camera_path_point={self.camera_path_point}"
         )
 
     # ---- helpers ----
@@ -121,55 +120,30 @@ class PaperDashboardNode(Node):
         self.filtered_y.append(msg.pose.pose.position.y)
 
     def _camera_cb(self, msg):
-        self.camera_x.append(msg.pose.pose.position.x)
-        self.camera_y.append(msg.pose.pose.position.y)
+        x = float(msg.pose.pose.position.x)
+        y = float(msg.pose.pose.position.y)
+
+        if self.camera_path_point == "tag":
+            # /odom_camera(_aligned) reports base_link after camera.py removes
+            # the measured tag-to-base offset.  Add that rotated offset back
+            # so the dashboard traces the same AprilTag center as the red
+            # pixel history drawn in the live camera window.
+            yaw = self._yaw(msg)
+            x += (
+                math.cos(yaw) * self.camera_tag_offset_x
+                - math.sin(yaw) * self.camera_tag_offset_y
+            )
+            y += (
+                math.sin(yaw) * self.camera_tag_offset_x
+                + math.cos(yaw) * self.camera_tag_offset_y
+            )
+
+        self.camera_x.append(x)
+        self.camera_y.append(y)
 
     def _desired_cb(self, msg):
-        """Store raw desired points; only build square polygon in square_box mode."""
-        self._desired_raw_x.append(float(msg.x))
-        self._desired_raw_y.append(float(msg.y))
-        if self._trajectory_mode == "square_box":
-            self._rebuild_ideal_square()
-        else:
-            self.desired_x = list(self._desired_raw_x)
-            self.desired_y = list(self._desired_raw_y)
-
-    def _rebuild_ideal_square(self):
-        """Compute a perfect axis-aligned square from the desired data.
-
-        Strategy:
-          - If square_side_length > 0, use that value directly.
-          - Otherwise auto-detect by taking the range (max-min) of X and Y
-            and using the larger one as the side length.
-          - The square is centered on the centroid of the bounding box of the
-            received desired points.
-        Stores 5 closed polygon points in self.desired_x / self.desired_y.
-        """
-        if len(self._desired_raw_x) < 4:
-            return
-
-        xs = list(self._desired_raw_x)
-        ys = list(self._desired_raw_y)
-        x_min, x_max = min(xs), max(xs)
-        y_min, y_max = min(ys), max(ys)
-
-        if self._square_side > 0.0:
-            side = self._square_side
-            cx = (x_min + x_max) / 2.0
-            cy = (y_min + y_max) / 2.0
-        else:
-            side = max(x_max - x_min, y_max - y_min)
-            if side < 0.05:          # not enough spread yet
-                return
-            cx = (x_min + x_max) / 2.0
-            cy = (y_min + y_max) / 2.0
-
-        h = side / 2.0
-        # corners: BL → BR → TR → TL → BL (closed)
-        corners_x = [cx - h, cx + h, cx + h, cx - h, cx - h]
-        corners_y = [cy - h, cy - h, cy + h, cy + h, cy - h]
-        self.desired_x = corners_x
-        self.desired_y = corners_y
+        self.desired_x.append(float(msg.x))
+        self.desired_y.append(float(msg.y))
 
     def _error_cb(self, msg):
         t = self._now()
@@ -184,13 +158,6 @@ class PaperDashboardNode(Node):
         self.cmd_v.append(msg.linear.x)
         self.cmd_w.append(msg.angular.z)
 
-    def _link_cb(self, msg):
-        t = self._now()
-        data = list(msg.data)
-        self.link_t.append(t)
-        self.link_interarrival.append(float(data[3]) if len(data) > 3 else float("nan"))
-        self.link_seq_gap.append(float(data[4]) if len(data) > 4 else float("nan"))
-
 
 # ---------------------------------------------------------------------------
 # Matplotlib dashboard
@@ -201,16 +168,13 @@ _COLORS = {
     "grid": "#cccccc",
     "text": "#222222",
     "desired": "#d32f2f",
-    "actual": "#1565c0",
-    "camera": "#2e7d32",
+    "actual": "#2e7d32",
+    "ekf": "#1565c0",
     "vcmd": "#e65100",
     "wcmd": "#6a1b9a",
     "ex": "#00838f",
     "ey": "#e65100",
     "eth": "#c62828",
-    "link_ok": "#2e7d32",
-    "link_bad": "#c62828",
-    "jitter": "#7b1fa2",
 }
 
 
@@ -232,19 +196,29 @@ def run_dashboard(node: PaperDashboardNode):
     fig = plt.figure(figsize=(14, 9), facecolor=_COLORS["bg"])
     fig.canvas.manager.set_window_title("BSMC Paper Dashboard")
 
-    # ----- layout: 2×2 grid, bottom row spans 2 cols for link -----
-    gs = fig.add_gridspec(3, 2, hspace=0.42, wspace=0.30,
+    gs = fig.add_gridspec(2, 2, hspace=0.42, wspace=0.30,
                           left=0.06, right=0.97, top=0.95, bottom=0.06)
 
     # Panel 1 — XY trajectory
     ax_xy = fig.add_subplot(gs[0, 0])
-    _style_ax(ax_xy, "Trajectory (X – Y)")
+    _style_ax(ax_xy, "Trajectory (X – Y) — Camera Actual")
     ax_xy.set_xlabel("x (m)")
     ax_xy.set_ylabel("y (m)")
     ax_xy.set_aspect("equal", adjustable="datalim")
-    ln_desired, = ax_xy.plot([], [], "--", color=_COLORS["desired"], lw=2, label="Desired")
-    ln_actual, = ax_xy.plot([], [], "-", color=_COLORS["actual"], lw=2, label="EKF Filtered")
-    ln_camera, = ax_xy.plot([], [], ".", color=_COLORS["camera"], ms=2.5, alpha=0.45, label="Camera")
+    ln_desired, = ax_xy.plot(
+        [], [], "--", color=_COLORS["desired"], lw=1.6, alpha=0.75,
+        zorder=1, label="Desired",
+    )
+    ln_ekf, = ax_xy.plot(
+        [], [], ":", color=_COLORS["ekf"], lw=1.3, alpha=0.70,
+        zorder=2, label="EKF (comparison)",
+    )
+    # The primary actual trajectory is the accepted, map-aligned camera pose.
+    # Connect raw samples directly; do not smooth or geometrically round them.
+    ln_actual, = ax_xy.plot(
+        [], [], "-", color=_COLORS["actual"], lw=2.4, alpha=0.95,
+        zorder=3, label="Actual (Camera AprilTag)",
+    )
     ax_xy.legend(loc="upper left", fontsize=7, facecolor=_COLORS["panel"],
                  edgecolor=_COLORS["grid"], labelcolor=_COLORS["text"])
 
@@ -271,20 +245,6 @@ def run_dashboard(node: PaperDashboardNode):
     ax_err.legend(loc="upper right", fontsize=7, ncol=3, facecolor=_COLORS["panel"],
                   edgecolor=_COLORS["grid"], labelcolor=_COLORS["text"])
 
-    # Panel 4 — ESP-NOW link quality
-    ax_link = fig.add_subplot(gs[2, :])
-    _style_ax(ax_link, "ESP-NOW Link Quality")
-    ax_link.set_xlabel("time (s)")
-    ax_link.set_ylabel("inter-arrival (ms)")
-    ln_jitter, = ax_link.plot([], [], "-", color=_COLORS["jitter"], lw=1.2, alpha=0.8,
-                              label="Inter-arrival (ms)")
-    # Scatter overlay for seq gaps (dropped packets)
-    sc_gap = ax_link.scatter([], [], c=_COLORS["link_bad"], s=18, marker="x",
-                             zorder=5, label="Seq gap (loss)")
-    ax_link.axhline(50, color=_COLORS["link_ok"], ls=":", alpha=0.5, label="Nominal 50 ms")
-    ax_link.legend(loc="upper right", fontsize=7, ncol=3, facecolor=_COLORS["panel"],
-                   edgecolor=_COLORS["grid"], labelcolor=_COLORS["text"])
-
     # ---- status text (top center) ----
     status_text = fig.text(
         0.50, 0.98, "", ha="center", va="top",
@@ -299,13 +259,17 @@ def run_dashboard(node: PaperDashboardNode):
         artists = []
 
         # ---- XY trajectory ----
-        if len(node.desired_x) > 1 or len(node.filtered_x) > 1:
-            ln_desired.set_data(node.desired_x, node.desired_y)  # ideal square polygon
-            ln_actual.set_data(list(node.filtered_x), list(node.filtered_y))
-            ln_camera.set_data(list(node.camera_x), list(node.camera_y))
+        if (
+            len(node.desired_x) > 1
+            or len(node.filtered_x) > 1
+            or len(node.camera_x) > 1
+        ):
+            ln_desired.set_data(list(node.desired_x), list(node.desired_y))
+            ln_ekf.set_data(list(node.filtered_x), list(node.filtered_y))
+            ln_actual.set_data(list(node.camera_x), list(node.camera_y))
             ax_xy.relim()
             ax_xy.autoscale_view()
-            artists += [ln_desired, ln_actual, ln_camera]
+            artists += [ln_desired, ln_ekf, ln_actual]
 
         # ---- Command velocities ----
         if len(node.cmd_t) > 1:
@@ -334,33 +298,8 @@ def run_dashboard(node: PaperDashboardNode):
                 ax_err.set_ylim(-bound, bound)
             artists += [ln_ex, ln_ey, ln_eth]
 
-        # ---- ESP-NOW link ----
-        if len(node.link_t) > 1:
-            t_arr = np.array(node.link_t)
-            ia_arr = np.array(node.link_interarrival)
-            gap_arr = np.array(node.link_seq_gap)
-
-            finite_mask = np.isfinite(ia_arr)
-            ln_jitter.set_data(t_arr[finite_mask], ia_arr[finite_mask])
-
-            # Mark seq gaps > 1 (= missing packets)
-            gap_mask = np.isfinite(gap_arr) & (gap_arr > 1.0)
-            if gap_mask.any():
-                sc_gap.set_offsets(np.column_stack([t_arr[gap_mask], ia_arr[gap_mask]]))
-            else:
-                sc_gap.set_offsets(np.empty((0, 2)))
-
-            ax_link.set_xlim(0, max(10, t_arr[-1] + 1))
-            if finite_mask.any():
-                ia_finite = ia_arr[finite_mask]
-                lo = max(0, float(np.nanmin(ia_finite)) - 10)
-                hi = float(np.nanmax(ia_finite)) + 15
-                ax_link.set_ylim(lo, hi)
-            artists += [ln_jitter, sc_gap]
-
         # ---- status bar ----
         n_err = len(node.err_t)
-        n_link = len(node.link_t)
         elapsed = f"{node.err_t[-1]:.1f}s" if n_err else "—"
 
         # Compute RMSE from last 50 error samples
@@ -375,24 +314,7 @@ def run_dashboard(node: PaperDashboardNode):
         else:
             err_str = "waiting…"
 
-        # Link loss rate
-        if n_link > 10:
-            gaps = np.array(node.link_seq_gap)
-            finite_gaps = gaps[np.isfinite(gaps)]
-            if finite_gaps.size > 0:
-                lost = int(np.sum(finite_gaps[finite_gaps > 1] - 1))
-                total = len(finite_gaps) + lost
-                loss_pct = 100.0 * lost / total if total > 0 else 0.0
-                link_str = f"Loss={loss_pct:.1f}%"
-            else:
-                link_str = "no seq"
-        else:
-            link_str = "no link data"
-
-        status_text.set_text(
-            f"  t={elapsed}  |  samples: err={n_err} link={n_link}  "
-            f"|  {err_str}  |  ESP-NOW {link_str}  "
-        )
+        status_text.set_text(f"  t={elapsed}  |  samples: {n_err}  |  {err_str}  ")
         artists.append(status_text)
 
         return artists
