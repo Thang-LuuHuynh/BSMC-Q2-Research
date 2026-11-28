@@ -201,6 +201,88 @@ CIRCLE_COMMISSIONING_GAINS = ABSMCGains(
     K2_init=0.01841,
 )
 
+# Versioned A/B Circle tuning candidates approved 2026-11-28 (baseline preserved untouched):
+CIRCLE_V1_CLEAN_BOUNDARY_GAINS = ABSMCGains(
+    k1=0.3500,
+    k2=12.8544,
+    k3=4.6899,
+    mu=0.057347,
+    gamma1=1.5,
+    gamma2=1.5,
+    rho1=0.05,
+    rho2=0.05,
+    phi1=0.05,
+    phi2=0.08,
+    K1_bar=0.025,
+    K2_bar=0.10,
+    K1_init=0.01164,
+    K2_init=0.01841,
+)
+
+CIRCLE_V2_DAMPED_LOAD_GAINS = ABSMCGains(
+    k1=0.3500,
+    k2=12.8544,
+    k3=4.6899,
+    mu=0.057347,
+    gamma1=1.0,
+    gamma2=1.0,
+    rho1=0.05,
+    rho2=0.05,
+    phi1=0.06,
+    phi2=0.12,
+    K1_bar=0.025,
+    K2_bar=0.08,
+    K1_init=0.01164,
+    K2_init=0.01841,
+)
+
+# Jointly recommended by Antigravity + Claude + DeepSeek (2026-11-28):
+# Tight longitudinal boundary layer (phi1=0.025, gamma1=1.5) + V2 smooth yaw channel.
+CIRCLE_V3_TIGHT_V_SMOOTH_W_GAINS = ABSMCGains(
+    k1=0.3500,
+    k2=12.8544,
+    k3=4.6899,
+    mu=0.057347,
+    gamma1=1.5,
+    gamma2=1.0,
+    rho1=0.05,
+    rho2=0.05,
+    phi1=0.025,
+    phi2=0.12,
+    K1_bar=0.025,
+    K2_bar=0.08,
+    K1_init=0.01164,
+    K2_init=0.01841,
+)
+
+# Jointly recommended by Antigravity + Claude + DeepSeek (2026-11-28):
+# Servo-bandwidth-matched nominal yaw gains (k2=6.0, k3=2.0, mu=0.05) + tight phi1 + smooth phi2.
+CIRCLE_V4_SERVO_MATCHED_GAINS = ABSMCGains(
+    k1=0.3500,
+    k2=6.0000,
+    k3=2.0000,
+    mu=0.0500,
+    gamma1=1.5,
+    gamma2=1.0,
+    rho1=0.05,
+    rho2=0.05,
+    phi1=0.025,
+    phi2=0.12,
+    K1_bar=0.025,
+    K2_bar=0.08,
+    K1_init=0.01164,
+    K2_init=0.01841,
+)
+
+COMMISSIONING_PROFILES: Dict[str, ABSMCGains] = {
+    "circle_commissioning": CIRCLE_COMMISSIONING_GAINS,
+    "circle": CIRCLE_COMMISSIONING_GAINS,
+    "circle_v1_clean_boundary": CIRCLE_V1_CLEAN_BOUNDARY_GAINS,
+    "circle_v2_damped_load": CIRCLE_V2_DAMPED_LOAD_GAINS,
+    "circle_v3_tight_v_smooth_w": CIRCLE_V3_TIGHT_V_SMOOTH_W_GAINS,
+    "circle_v4_servo_matched": CIRCLE_V4_SERVO_MATCHED_GAINS,
+}
+
 
 def get_matlab_gains(path_name: str) -> ABSMCGains:
     """Return validated ABSMCGains matching `config_sim.m` for path_name."""
@@ -213,11 +295,13 @@ def get_matlab_gains(path_name: str) -> ABSMCGains:
 
 
 def get_commissioning_gains(profile_name: str = "circle_commissioning") -> ABSMCGains:
-    """Return separate conservative hardware commissioning gains (does not alter MATLAB presets)."""
+    """Return versioned hardware Circle profile (default 'circle_commissioning' untouched)."""
     key = profile_name.strip().lower()
-    if key in ("circle_commissioning", "circle"):
-        return CIRCLE_COMMISSIONING_GAINS
-    raise ValueError(f"Unknown commissioning profile {profile_name!r}; choose 'circle_commissioning'")
+    if key in COMMISSIONING_PROFILES:
+        return COMMISSIONING_PROFILES[key]
+    raise ValueError(
+        f"Unknown commissioning profile {profile_name!r}; choose from {sorted(COMMISSIONING_PROFILES)}"
+    )
 
 
 class ABSMCController:

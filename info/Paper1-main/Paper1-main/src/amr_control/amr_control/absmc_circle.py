@@ -16,6 +16,8 @@ from .ros2_legacy_adapter import LegacyROS2ABSMCAdapter, OdomSample
 class ABSMCCircle(Node):
     def __init__(self):
         super().__init__('absmc_circle')
+        self.declare_parameter('profile', 'circle_commissioning')
+        self.profile_name = str(self.get_parameter('profile').value).strip().lower()
         self.armed = False
         self.sample = None
         self.cmd = self.create_publisher(Twist, '/absmc/candidate_cmd', 1)
@@ -23,13 +25,14 @@ class ABSMCCircle(Node):
         self.reference = self.create_publisher(Point, '/desired_trajectory', 1)
         self.diagnostics = self.create_publisher(Float64MultiArray, '/absmc/diagnostics', 10)
         self.adapter = LegacyROS2ABSMCAdapter(
-            gains=get_commissioning_gains(),
+            gains=get_commissioning_gains(self.profile_name),
             limits=CommandLimits(v_max=0.18, w_max=0.80),
             prevent_wheel_reversal=True,
             on_cmd=self.publish_cmd,
             on_error=lambda x, y, z: self.error.publish(Point(x=x, y=y, z=z)),
             on_desired=lambda x, y, z: self.reference.publish(Point(x=x, y=y, z=z)),
         )
+        self.get_logger().info(f"ABSMCCircle initialized with profile={self.profile_name!r}")
         # The offline harness retains every sample. A long-running node needs only the latest.
         self.adapter.published_cmds = deque(maxlen=1)
         self.paused = False
