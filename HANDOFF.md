@@ -5,6 +5,16 @@
 - **Target Immediate Environment:** Ubuntu 22.04 LTS (native `ext4`) with Orca + ROS2 Humble for environment/code setup prior to hardware testing, followed by two-way Git sync back to Windows.
 - **Safety Policy:** Read `AGENTS.md` before any action. **No robot motion, no STM32/ESP32 flashing, and no gain/safety-bound edits without explicit user approval.**
 
+## Bàn giao hiện hành · 01/12/2026
+
+**Antigravity tiếp quản toàn bộ điều phối Q2**, quản lý Claude Code và DeepSeek, nhận báo cáo trực tiếp và ra quyết định trong phạm vi [AGENTS.md](AGENTS.md). [CONTEXT_CHECKPOINT.md](CONTEXT_CHECKPOINT.md#1-trạng-thái-hiện-hành-và-bàn-giao-điều-phối) là mô tả hiện trạng. Các mục setup bên dưới lưu để tham khảo lịch sử.
+
+- Mục tiêu chính là so ABSMC/BSMC-Fixed/Backstepping theo tải cố định trên cùng PID STM32. Exp-1 Circle 60 lượt là kế hoạch, chưa bắt đầu thu chính thức. Các lượt N/E1.5 và tốc độ là pilot.
+- c205 gốc E1.5 đạt 5,22 cm camera. Phiên bản chỉ đổi phi2=0,08 giảm xuống 3,38 cm trên cùng 360–685°, một lượt hoàn tất. Lượt lặp mới nhất dừng ở 54,13 s do phải −2,5 RPM và đã về 0. Chưa có profile chính thức.
+- MATLAB Circle E1.5 20 seed cho ABSMC 2,17 cm, BS 8,07 cm và BSMC-Fixed 6,44 cm. Kết quả thực nghiệm chưa tái hiện mức lợi thế này. Sai lệch ngang ra ngoài vòng, dao động yaw và bất thường RPM cần theo dõi riêng.
+- Việc tiếp theo là xác minh trạng thái xe rồi, khi có phê duyệt, lặp lại phi2=0,08 ở E1.5 và xác nhận N cùng profile. Giữ các lượt hủy trong audit. Ưu tiên định danh servo và phân tích bù Paper1 trước khi đổi luật/gain. Go Home để sau.
+- [Luật ABSMC](4gio.md), [checkpoint, gain và đường dẫn log](CONTEXT_CHECKPOINT.md), [biên bản bàn giao servo E1.5](BAN_GIAO_E1P5_ANTIGRAVITY_CLAUDE.md), [kế hoạch](KE_HOACH_THU_AGV.md).
+
 ---
 
 ## 1. Quick Start on Ubuntu 22.04 (Clone, Open in Orca, Offline Verification)
@@ -125,11 +135,3 @@ The following 7 original camera/Wi-Fi files remain **local-only on Windows** (ex
    git merge --ff-only origin/ubuntu-hw-setup   # or review diff before merging
    ```
    - Never force-push `main`.
-
-
-## Bàn giao Ubuntu → Windows, 24/11/2026
-
-- **ESP-NOW đã kiểm tra trên hai bo thật.** Base mới nối USB laptop, Rover dùng sạc dự phòng và tháo STM32. Serial Monitor 115200 cho chuỗi TX MAC OK ×2 → FAIL ×2 → OK ×2 khi bật/tắt/bật Rover. Kết quả xác nhận giao gói ở tầng MAC theo chiều Base → Rover. Chưa xác nhận STOP ra UART Rover hay DATA từ Rover về Base. Địa chỉ Base mới khác cấu hình đích trong source Rover cũ. Khi ráp xe cần đối chiếu firmware thực tế và BASE_MAC. Sketch kiểm tra độc lập ở [esp32_base_radio_test](esp32_base/esp32_base_radio_test/esp32_base_radio_test.ino). Công cụ [espnow_check.py](bench/espnow_check.py) cần hai cổng serial; đã kiểm tra qua cổng giả lập.
-- **ROS 2.** Node mới `amr_control absmc_circle` dùng Circle_Commissioning 25 Hz, service enable, dừng khi odometry cũ và xuất Kh1/Kh2. Bản Ubuntu trong Code_moi_nhat đã build trên Humble, chạy thử ROS domain cô lập với odometry tổng hợp, bộ offline đạt 12/12. Trong repo, các thay đổi được áp vào [package amr_control](info/Paper1-main/Paper1-main/src/amr_control/). Lệnh mặc định ở /absmc/candidate_cmd. Chưa nghiệm thu đường lệnh xuống STM32, STOP, mất link hay ABSMC vòng kín trên xe. GUI bấm chọn/chạy/lưu ca chưa hoàn tất.
-- **Số liệu và kết luận.** V6 chỉ có một lượt ba vòng cho mỗi tổ hợp. Ở C1.0, RMSE BS/BSMC cũ là 2,57/3,54 cm; ở E1.5 là 4,14/3,23 cm. Đây là căn cứ giữ cả trường hợp bất lợi lẫn tải nặng. Trong mô phỏng Circle E1.5, MatchedCap và ABSMC đạt 2,163/2,169 cm. Vì thế cần thu cả sai số, hoạt động lệnh quay và gain thích nghi khi thử trên xe. Chưa có lần chạy MATLAB mới với tham số xe mới trong đợt này.
-- **Tiếp tục ở lab.** Cân m0 mới; sau nghiệm thu dừng và khi đã duyệt ca, đo Tv/Tω có log RPM và gyro, pilot N rồi E1.5. Ba gói chính thức theo [kế hoạch thực nghiệm](KE_HOACH_THU_AGV.md) gồm 60 lượt tải tĩnh, 10 lượt đổi tải, 6 lượt ablation. Năm cặp ở gói đổi tải là lựa chọn của nhóm. Pilot và nhận dạng servo được lưu riêng. Chưa thu bộ 76 lượt.

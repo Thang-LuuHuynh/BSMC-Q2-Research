@@ -1,0 +1,15 @@
+# Circle start pose measured stationary on 2026-12-01.
+# This is a reference for placement checks in the calibrated camera frame.
+frame_id: odom
+source: /odom_camera
+x_m: 1.08505197
+y_m: -0.02075369
+yaw_rad: 1.57066244
+position_tolerance_m: 0.02
+yaw_tolerance_deg: 2.0
+measurement:
+  duration_s: 4
+  camera_samples: 81
+  ekf_samples: 80
+  camera_max_position_deviation_m: 0.00024329
+  camera_max_yaw_deviation_deg: 0.17971
