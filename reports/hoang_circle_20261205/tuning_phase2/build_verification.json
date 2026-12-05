@@ -1,0 +1,24 @@
+{
+  "build": "PASS",
+  "installed_profile": "circle_hoang_nominal_v2",
+  "exact_gain_changes": {
+    "k1": [
+      0.35,
+      0.32
+    ],
+    "k2": [
+      6.0,
+      10.0
+    ],
+    "k3": [
+      2.0,
+      2.8
+    ]
+  },
+  "other_modules_match_baseline": true,
+  "installed_files_match_staged": true,
+  "controller_sha256": "cda3cdf9d659ea88c97bdb5f20cd383bcdf7deb761f8748d5e15d244efcc42aa",
+  "offline_tests_passed": 12,
+  "physically_run": false,
+  "baseline_controller_sha256": "aa0fe77cbc48aaa669b1c2770d9afd88c888e6c5240e2e9ef2ca854a9a5cc82c"
+}

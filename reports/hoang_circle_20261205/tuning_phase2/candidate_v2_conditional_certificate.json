@@ -1,0 +1,40 @@
+{
+  "name": "circle_hoang_nominal_v2",
+  "inputs": {
+    "v_min": 0.108,
+    "v_max": 0.108,
+    "w_max_d": 0.108,
+    "Dv": 0.014,
+    "Dw": 0.054,
+    "theta_bar_deg": 45.0
+  },
+  "h_max": 0.012499999999999997,
+  "h": 0.010485757168893432,
+  "ex_max_m": 0.14481544923725115,
+  "ey_max_m": 0.20479997235247305,
+  "eth_max_deg": 40.363480606572395,
+  "vc_range_mps": [
+    0.010949791659927502,
+    0.17934094375592036
+  ],
+  "wc_max_rads": 0.605028605858365,
+  "w_bar_rads": 0.6590286058583651,
+  "mu": 0.05,
+  "mu_lim1": 0.15811388300841897,
+  "r5_lhs": 0.08530886513815178,
+  "r5_rhs": 0.13999999999999999,
+  "alpha": 0.02545584412271571,
+  "Delta": 0.00026169,
+  "Delta_over_alpha": 0.010280154087150424,
+  "checks": {
+    "A2_D_le_Kbar": true,
+    "A3_v_in_0_0p18": true,
+    "A3_w_lt_0p85": true,
+    "R5_mu_valid": true,
+    "R9_invariant": true,
+    "ALL_PASS": true,
+    "A3_w_lt_0p80": true
+  },
+  "conditional_all_pass": true,
+  "limitations": "Assumed historical disturbance bounds, nominal fixed-speed domain only. Does not cover zero-speed startup, prove actual run-state inclusion or certify payload behavior/safety."
+}

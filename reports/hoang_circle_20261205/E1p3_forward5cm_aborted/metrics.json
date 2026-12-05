@@ -1,0 +1,72 @@
+{
+  "run_dir": "/home/hoang/exp_logs/20261205_120346_circle_E1p3_v4_gui_1lap",
+  "profile": "circle_v4_servo_matched",
+  "status": "circle_aborted",
+  "final_stop_check": {
+    "samples": 90,
+    "last_rpm_x10": [
+      0.0,
+      0.0
+    ],
+    "zero_confirmed": true
+  },
+  "sha256_all_valid": true,
+  "steady_360_700_complete": false,
+  "steady_360_700": {
+    "samples": 0
+  },
+  "first_lap_0_360": {
+    "samples": 136,
+    "reference_angle_range_deg": [
+      0.038113780773763005,
+      28.018862136917452
+    ],
+    "camera_rmse_cm": 7.675643703394802,
+    "ekf_rmse_cm": 7.561546589000099,
+    "camera_max_cm": 14.798921694683134,
+    "ekf_max_cm": 14.820744594981313,
+    "mean_ex_cm": 3.594451531604179,
+    "mean_ey_cm": 3.8698104623885676,
+    "std_ey_cm": 4.551140090900956,
+    "theta_rmse_deg": 19.159471557935596,
+    "theta_std_deg": 12.50044607904958,
+    "w_peak_to_peak_rad_s": 0.41042574503973117,
+    "saturation_pct": 0.0,
+    "Kh1_at_cap_pct": 75.0,
+    "Kh2_at_cap_pct": 57.35294117647059,
+    "negative_left_samples": 0,
+    "negative_right_samples": 0,
+    "camera_age_max_s": 0.05456995964050293,
+    "robot_state_age_max_s": 0.0827643871307373
+  },
+  "active_all": {
+    "samples": 136,
+    "reference_angle_range_deg": [
+      0.038113780773763005,
+      28.018862136917452
+    ],
+    "camera_rmse_cm": 7.675643703394802,
+    "ekf_rmse_cm": 7.561546589000099,
+    "camera_max_cm": 14.798921694683134,
+    "ekf_max_cm": 14.820744594981313,
+    "mean_ex_cm": 3.594451531604179,
+    "mean_ey_cm": 3.8698104623885676,
+    "std_ey_cm": 4.551140090900956,
+    "theta_rmse_deg": 19.159471557935596,
+    "theta_std_deg": 12.50044607904958,
+    "w_peak_to_peak_rad_s": 0.41042574503973117,
+    "saturation_pct": 0.0,
+    "Kh1_at_cap_pct": 75.0,
+    "Kh2_at_cap_pct": 57.35294117647059,
+    "negative_left_samples": 0,
+    "negative_right_samples": 0,
+    "camera_age_max_s": 0.05456995964050293,
+    "robot_state_age_max_s": 0.0827643871307373
+  },
+  "notes": [
+    "Camera feeds EKF; it is not independent ground truth.",
+    "A few boundary samples do not constitute the full 360\u2013700 degree steady window.",
+    "Camera error pairs cached camera and reference samples at logger times.",
+    "Cap percentages here refer to the unchanged V4 profile."
+  ]
+}

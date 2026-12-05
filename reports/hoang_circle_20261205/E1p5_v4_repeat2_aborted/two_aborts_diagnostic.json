@@ -1,0 +1,32 @@
+{
+  "common_transient_window_s": 6.1201581954956055,
+  "not_a_steady_performance_comparison": true,
+  "runs": {
+    "N": {
+      "duration_s": 6.120126247406006,
+      "camera_delta_yaw_deg": 33.50680522956319,
+      "ekf_delta_yaw_deg": 32.61548578266347,
+      "rpm_integral_proxy_deg": 34.302663223112326,
+      "gyro_integral_proxy_deg": 34.9267694501484
+    },
+    "E1p5_first": {
+      "duration_s": 6.119668006896973,
+      "camera_delta_yaw_deg": 14.50298536382955,
+      "ekf_delta_yaw_deg": 15.141360776971936,
+      "rpm_integral_proxy_deg": 71.28532049038832,
+      "gyro_integral_proxy_deg": 15.120463480257303
+    },
+    "E1p5_repeat2": {
+      "duration_s": 6.1201581954956055,
+      "camera_delta_yaw_deg": 3.988000271148799,
+      "ekf_delta_yaw_deg": 5.854660929702337,
+      "rpm_integral_proxy_deg": 78.69838273981037,
+      "gyro_integral_proxy_deg": -1.7703245515422048
+    }
+  },
+  "limitations": [
+    "Common short diagnostic window determined by the shorter aborted run; not the predeclared 360\u2013700 degree performance window.",
+    "RPM and gyro proxies use cached samples and configured geometry/sign; these are not new calibrations.",
+    "Physical cause is unresolved; do not infer that changing gain or wheel factor fixes the discrepancy."
+  ]
+}

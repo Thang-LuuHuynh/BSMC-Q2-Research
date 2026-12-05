@@ -1,0 +1,93 @@
+{
+  "run_dir": "/home/hoang/exp_logs/20261205_115641_circle_C1p3_v4_gui_1lap",
+  "profile": "circle_v4_servo_matched",
+  "status": "finished",
+  "final_stop_check": {
+    "samples": 83,
+    "last_rpm_x10": [
+      0.0,
+      0.0
+    ],
+    "zero_confirmed": true
+  },
+  "sha256_all_valid": true,
+  "steady_360_700_complete": false,
+  "steady_360_700": {
+    "samples": 1,
+    "reference_angle_range_deg": [
+      360.00016168434416,
+      360.00016168434416
+    ],
+    "camera_rmse_cm": 2.6791966395432643,
+    "ekf_rmse_cm": 2.492096288452857,
+    "camera_max_cm": 2.6791966395432643,
+    "ekf_max_cm": 2.492096288452857,
+    "mean_ex_cm": -0.912938406118383,
+    "mean_ey_cm": 2.318854755596937,
+    "std_ey_cm": 0.0,
+    "theta_rmse_deg": 2.7071156734728747,
+    "theta_std_deg": 0.0,
+    "w_peak_to_peak_rad_s": 0.0,
+    "saturation_pct": 0.0,
+    "Kh1_at_cap_pct": 100.0,
+    "Kh2_at_cap_pct": 0.0,
+    "negative_left_samples": 0,
+    "negative_right_samples": 0,
+    "camera_age_max_s": 0.02352142333984375,
+    "robot_state_age_max_s": 0.03799724578857422
+  },
+  "first_lap_0_360": {
+    "samples": 1477,
+    "reference_angle_range_deg": [
+      0.01783992332388218,
+      359.7547863187887
+    ],
+    "camera_rmse_cm": 2.6592752219490667,
+    "ekf_rmse_cm": 2.3435990402693294,
+    "camera_max_cm": 10.524538443501417,
+    "ekf_max_cm": 9.477374394496954,
+    "mean_ex_cm": -0.5547178524444265,
+    "mean_ey_cm": 1.5253023739645055,
+    "std_ey_cm": 0.8172964964411488,
+    "theta_rmse_deg": 1.8355067997200158,
+    "theta_std_deg": 1.515139595177559,
+    "w_peak_to_peak_rad_s": 0.18758859150832816,
+    "saturation_pct": 0.0,
+    "Kh1_at_cap_pct": 83.20920785375762,
+    "Kh2_at_cap_pct": 14.556533513879485,
+    "negative_left_samples": 0,
+    "negative_right_samples": 0,
+    "camera_age_max_s": 0.05454254150390625,
+    "robot_state_age_max_s": 0.10454630851745605
+  },
+  "active_all": {
+    "samples": 1478,
+    "reference_angle_range_deg": [
+      0.01783992332388218,
+      360.00016168434416
+    ],
+    "camera_rmse_cm": 2.659288751032522,
+    "ekf_rmse_cm": 2.3437026928194147,
+    "camera_max_cm": 10.524538443501417,
+    "ekf_max_cm": 9.477374394496954,
+    "mean_ex_cm": -0.5549602208839894,
+    "mean_ey_cm": 1.525839283559656,
+    "std_ey_cm": 0.8172804882578568,
+    "theta_rmse_deg": 1.836236394227063,
+    "theta_std_deg": 1.5152500822948094,
+    "w_peak_to_peak_rad_s": 0.18758859150832816,
+    "saturation_pct": 0.0,
+    "Kh1_at_cap_pct": 83.22056833558862,
+    "Kh2_at_cap_pct": 14.546684709066307,
+    "negative_left_samples": 0,
+    "negative_right_samples": 0,
+    "camera_age_max_s": 0.05454254150390625,
+    "robot_state_age_max_s": 0.10454630851745605
+  },
+  "notes": [
+    "Camera feeds EKF; it is not independent ground truth.",
+    "A few boundary samples do not constitute the full 360\u2013700 degree steady window.",
+    "Camera error pairs cached camera and reference samples at logger times.",
+    "Cap percentages here refer to the unchanged V4 profile."
+  ]
+}

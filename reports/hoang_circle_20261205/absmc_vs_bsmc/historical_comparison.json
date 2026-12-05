@@ -1,0 +1,730 @@
+{
+  "method": "Same cached-pose Euclidean errors, positive cmd_v > .005, camera publication age 0\u2013.3 s, finite pose/command samples; reference angle unwrapped from first finite desired yaw.",
+  "selection": "All seven BSMC runs in Oct10 payload manifest, three current ABSMC N repeats, and latest 1.3kg center/forward/rear tests.",
+  "historical_manifest_sha256": "3b486385f9c699fb09dabaec461782d5234f11ad902af47895de75125aa81964",
+  "runs": [
+    {
+      "controller": "BSMC",
+      "condition": {
+        "case_id": "nominal",
+        "placement": "none",
+        "payload_mass_kg": 0.0,
+        "payload_offset_m": 0.0,
+        "payload_offset_direction": "none",
+        "payload_offset_x_m": 0.0,
+        "payload_offset_y_m": 0.0,
+        "base_mass_kg": 1.55,
+        "total_mass_kg": 1.55,
+        "base_jz_kg_m2": null,
+        "payload_jz_com_kg_m2": 0.0,
+        "payload_jz_model": "point_mass_approximation",
+        "payload_delta_jz_kg_m2": 0.0,
+        "total_jz_kg_m2": null
+      },
+      "status": "finished",
+      "csv": "/home/hoang/Paper1/Paper1-main/paper_runs/payload_circle/set01/nominal/20261010_091705_circle_BSMC_set01_nominal_bsmc_r01.csv",
+      "csv_sha256": "9241dd20ae32cfb60d762b0e765a29e954717199b4c22a5ca6d5b2ea8a078cab",
+      "historical_parameters": {
+        "k1": 1.163,
+        "k2": 4.499,
+        "k3": 3.3,
+        "ks1": 0.024,
+        "ks2": 0.05,
+        "phi1": 1.0,
+        "phi2": 1.5,
+        "sliding_c": 1.0,
+        "radius_m": 1.0,
+        "angular_speed_rad_s": 0.108,
+        "desired_speed_m_s": 0.108,
+        "max_v_m_s": 0.18,
+        "max_w_rad_s": 0.85
+      },
+      "first_lap_0_360": {
+        "samples": 1467,
+        "window_complete": true,
+        "angle_range_deg": [
+          0.015385674312420597,
+          359.8339614322402
+        ],
+        "camera_rmse_cm": 2.4741410154763033,
+        "ekf_rmse_cm": 2.05793506667259,
+        "camera_max_cm": 9.447174336460572,
+        "ekf_max_cm": 6.81169463287193,
+        "camera_heading_rmse_deg": 1.4456201605068493,
+        "cmd_w_peak_to_peak_rad_s": 0.1997910398145947
+      },
+      "steady_360_700": {
+        "samples": 1374,
+        "window_complete": true,
+        "angle_range_deg": [
+          360.0804462390829,
+          699.9173711279218
+        ],
+        "camera_rmse_cm": 2.561168911753491,
+        "ekf_rmse_cm": 2.238544416599507,
+        "camera_max_cm": 3.078430274897575,
+        "ekf_max_cm": 2.702729754944096,
+        "camera_heading_rmse_deg": 1.2967093392125737,
+        "cmd_w_peak_to_peak_rad_s": 0.032299807531644825
+      },
+      "max_reference_angle_deg": 1080.1044764662183,
+      "historical_summary_camera_rmse_cm": 2.483609253391679
+    },
+    {
+      "controller": "BSMC",
+      "condition": {
+        "case_id": "m1p0_center",
+        "placement": "center",
+        "payload_mass_kg": 1.0,
+        "payload_offset_m": 0.0,
+        "payload_offset_direction": "none",
+        "payload_offset_x_m": 0.0,
+        "payload_offset_y_m": 0.0,
+        "base_mass_kg": 1.55,
+        "total_mass_kg": 2.55,
+        "base_jz_kg_m2": null,
+        "payload_jz_com_kg_m2": 0.0,
+        "payload_jz_model": "point_mass_approximation",
+        "payload_delta_jz_kg_m2": 0.0,
+        "total_jz_kg_m2": null
+      },
+      "status": "finished",
+      "csv": "/home/hoang/Paper1/Paper1-main/paper_runs/payload_circle/set01/m1p0_center/20261010_094558_circle_BSMC_set01_m1p0_center_bsmc_r01.csv",
+      "csv_sha256": "8c29ea5e9c3d97c570175fc25d5149348b6c3a427544f2d5a78034999e43c56e",
+      "historical_parameters": {
+        "k1": 1.163,
+        "k2": 4.499,
+        "k3": 3.3,
+        "ks1": 0.024,
+        "ks2": 0.05,
+        "phi1": 1.0,
+        "phi2": 1.5,
+        "sliding_c": 1.0,
+        "radius_m": 1.0,
+        "angular_speed_rad_s": 0.108,
+        "desired_speed_m_s": 0.108,
+        "max_v_m_s": 0.18,
+        "max_w_rad_s": 0.85
+      },
+      "first_lap_0_360": {
+        "samples": 1477,
+        "window_complete": true,
+        "angle_range_deg": [
+          0.006785251040338095,
+          359.78140486733605
+        ],
+        "camera_rmse_cm": 5.70518237536486,
+        "ekf_rmse_cm": 5.554674894224895,
+        "camera_max_cm": 21.19594672707799,
+        "ekf_max_cm": 21.561426975472187,
+        "camera_heading_rmse_deg": 8.74731213634244,
+        "cmd_w_peak_to_peak_rad_s": 0.5969313141681887
+      },
+      "steady_360_700": {
+        "samples": 1374,
+        "window_complete": true,
+        "angle_range_deg": [
+          360.0224486908443,
+          699.8672768735341
+        ],
+        "camera_rmse_cm": 3.1120495830415926,
+        "ekf_rmse_cm": 2.836829987211494,
+        "camera_max_cm": 3.8002154899110927,
+        "ekf_max_cm": 3.3431626200383686,
+        "camera_heading_rmse_deg": 1.827288135842647,
+        "cmd_w_peak_to_peak_rad_s": 0.07141284968806498
+      },
+      "max_reference_angle_deg": 1080.3010337299306,
+      "historical_summary_camera_rmse_cm": 3.5419567357606776
+    },
+    {
+      "controller": "BSMC",
+      "condition": {
+        "case_id": "m0p5_center",
+        "placement": "center",
+        "payload_mass_kg": 0.5,
+        "payload_offset_m": 0.0,
+        "payload_offset_direction": "none",
+        "payload_offset_x_m": 0.0,
+        "payload_offset_y_m": 0.0,
+        "base_mass_kg": 1.55,
+        "total_mass_kg": 2.05,
+        "base_jz_kg_m2": null,
+        "payload_jz_com_kg_m2": 0.0,
+        "payload_jz_model": "point_mass_approximation",
+        "payload_delta_jz_kg_m2": 0.0,
+        "total_jz_kg_m2": null
+      },
+      "status": "finished",
+      "csv": "/home/hoang/Paper1/Paper1-main/paper_runs/payload_circle/set01/m0p5_center/20261010_103259_circle_BSMC_set01_m0p5_center_bsmc_r01.csv",
+      "csv_sha256": "03445b3c396f77c82a2d20290d2defc2c45874b26947a73050408cb761add731",
+      "historical_parameters": {
+        "k1": 1.163,
+        "k2": 4.499,
+        "k3": 3.3,
+        "ks1": 0.024,
+        "ks2": 0.05,
+        "phi1": 1.0,
+        "phi2": 1.5,
+        "sliding_c": 1.0,
+        "radius_m": 1.0,
+        "angular_speed_rad_s": 0.108,
+        "desired_speed_m_s": 0.108,
+        "max_v_m_s": 0.18,
+        "max_w_rad_s": 0.85
+      },
+      "first_lap_0_360": {
+        "samples": 1477,
+        "window_complete": true,
+        "angle_range_deg": [
+          0.005696687531094726,
+          359.8112771467945
+        ],
+        "camera_rmse_cm": 2.4789125038102813,
+        "ekf_rmse_cm": 2.0637775764806054,
+        "camera_max_cm": 9.46135327953778,
+        "ekf_max_cm": 6.675019733763589,
+        "camera_heading_rmse_deg": 1.6015659863100222,
+        "cmd_w_peak_to_peak_rad_s": 0.20625517773723404
+      },
+      "steady_360_700": {
+        "samples": 1374,
+        "window_complete": true,
+        "angle_range_deg": [
+          360.05753475422466,
+          699.9020221377955
+        ],
+        "camera_rmse_cm": 2.5535880171528564,
+        "ekf_rmse_cm": 2.238010201749479,
+        "camera_max_cm": 3.1696389114720898,
+        "ekf_max_cm": 2.684786860867609,
+        "camera_heading_rmse_deg": 1.3380582402693326,
+        "cmd_w_peak_to_peak_rad_s": 0.03050677014870136
+      },
+      "max_reference_angle_deg": 1080.336406005558,
+      "historical_summary_camera_rmse_cm": 2.4640208780250346
+    },
+    {
+      "controller": "BSMC",
+      "condition": {
+        "case_id": "m1p5_center",
+        "placement": "center",
+        "payload_mass_kg": 1.5,
+        "payload_offset_m": 0.0,
+        "payload_offset_direction": "none",
+        "payload_offset_x_m": 0.0,
+        "payload_offset_y_m": 0.0,
+        "base_mass_kg": 1.55,
+        "total_mass_kg": 3.05,
+        "base_jz_kg_m2": null,
+        "payload_jz_com_kg_m2": 0.0,
+        "payload_jz_model": "point_mass_approximation",
+        "payload_delta_jz_kg_m2": 0.0,
+        "total_jz_kg_m2": null
+      },
+      "status": "finished",
+      "csv": "/home/hoang/Paper1/Paper1-main/paper_runs/payload_circle/set01/m1p5_center/20261010_110402_circle_BSMC_set01_m1p5_center_bsmc_r01.csv",
+      "csv_sha256": "ff3b5d88d6dcd05fafc7edae84c37d864ef5630dcb24099e6fdd0cbbab7ca61b",
+      "historical_parameters": {
+        "k1": 1.163,
+        "k2": 4.499,
+        "k3": 3.3,
+        "ks1": 0.024,
+        "ks2": 0.05,
+        "phi1": 1.0,
+        "phi2": 1.5,
+        "sliding_c": 1.0,
+        "radius_m": 1.0,
+        "angular_speed_rad_s": 0.108,
+        "desired_speed_m_s": 0.108,
+        "max_v_m_s": 0.18,
+        "max_w_rad_s": 0.85
+      },
+      "first_lap_0_360": {
+        "samples": 1475,
+        "window_complete": true,
+        "angle_range_deg": [
+          0.02210433491112066,
+          359.890781246841
+        ],
+        "camera_rmse_cm": 2.619129583869368,
+        "ekf_rmse_cm": 2.266524900699028,
+        "camera_max_cm": 4.059582299874809,
+        "ekf_max_cm": 2.865253018749047,
+        "camera_heading_rmse_deg": 1.7414963604474936,
+        "cmd_w_peak_to_peak_rad_s": 0.1793589473357335
+      },
+      "steady_360_700": {
+        "samples": 1374,
+        "window_complete": true,
+        "angle_range_deg": [
+          360.13618759413447,
+          699.9780607091402
+        ],
+        "camera_rmse_cm": 2.8278477904503663,
+        "ekf_rmse_cm": 2.5090249060813545,
+        "camera_max_cm": 3.3999162343108393,
+        "ekf_max_cm": 2.955563038201785,
+        "camera_heading_rmse_deg": 1.7808317533107898,
+        "cmd_w_peak_to_peak_rad_s": 0.04326923828680529
+      },
+      "max_reference_angle_deg": 1080.1645478879962,
+      "historical_summary_camera_rmse_cm": 2.7717745482674325
+    },
+    {
+      "controller": "BSMC",
+      "condition": {
+        "case_id": "m0p5_offset_5cm",
+        "placement": "offset",
+        "payload_mass_kg": 0.5,
+        "payload_offset_m": 0.05,
+        "payload_offset_direction": "forward",
+        "payload_offset_x_m": 0.05,
+        "payload_offset_y_m": 0.0,
+        "base_mass_kg": 1.55,
+        "total_mass_kg": 2.05,
+        "base_jz_kg_m2": null,
+        "payload_jz_com_kg_m2": 0.0,
+        "payload_jz_model": "point_mass_approximation",
+        "payload_delta_jz_kg_m2": 0.0012500000000000002,
+        "total_jz_kg_m2": null
+      },
+      "status": "finished",
+      "csv": "/home/hoang/Paper1/Paper1-main/paper_runs/payload_circle/set01/m0p5_offset_5cm/20261010_111830_circle_BSMC_set01_m0p5_offset_5cm_bsmc_r01.csv",
+      "csv_sha256": "24cdce90d76466ba3c3a7a91a5fdd4726bd37324d8fd6ea4137c523135be0588",
+      "historical_parameters": {
+        "k1": 1.163,
+        "k2": 4.499,
+        "k3": 3.3,
+        "ks1": 0.024,
+        "ks2": 0.05,
+        "phi1": 1.0,
+        "phi2": 1.5,
+        "sliding_c": 1.0,
+        "radius_m": 1.0,
+        "angular_speed_rad_s": 0.108,
+        "desired_speed_m_s": 0.108,
+        "max_v_m_s": 0.18,
+        "max_w_rad_s": 0.85
+      },
+      "first_lap_0_360": {
+        "samples": 1477,
+        "window_complete": true,
+        "angle_range_deg": [
+          0.029970610928926784,
+          359.8524342140817
+        ],
+        "camera_rmse_cm": 2.344931014443885,
+        "ekf_rmse_cm": 1.9652724032956166,
+        "camera_max_cm": 3.8645882235996716,
+        "ekf_max_cm": 2.792407130088782,
+        "camera_heading_rmse_deg": 1.401021509374597,
+        "cmd_w_peak_to_peak_rad_s": 0.1761632166347018
+      },
+      "steady_360_700": {
+        "samples": 1374,
+        "window_complete": true,
+        "angle_range_deg": [
+          360.10001223368226,
+          699.9471684726901
+        ],
+        "camera_rmse_cm": 2.6072529454677635,
+        "ekf_rmse_cm": 2.2824529632736903,
+        "camera_max_cm": 3.337482828761049,
+        "ekf_max_cm": 2.7767298748206573,
+        "camera_heading_rmse_deg": 1.4585187517048506,
+        "cmd_w_peak_to_peak_rad_s": 0.0424695588845678
+      },
+      "max_reference_angle_deg": 1080.3765554286972,
+      "historical_summary_camera_rmse_cm": 2.5231017069051718
+    },
+    {
+      "controller": "BSMC",
+      "condition": {
+        "case_id": "m1p0_offset_5cm",
+        "placement": "offset",
+        "payload_mass_kg": 1.0,
+        "payload_offset_m": 0.05,
+        "payload_offset_direction": "forward",
+        "payload_offset_x_m": 0.05,
+        "payload_offset_y_m": 0.0,
+        "base_mass_kg": 1.55,
+        "total_mass_kg": 2.55,
+        "base_jz_kg_m2": null,
+        "payload_jz_com_kg_m2": 0.0,
+        "payload_jz_model": "point_mass_approximation",
+        "payload_delta_jz_kg_m2": 0.0025000000000000005,
+        "total_jz_kg_m2": null
+      },
+      "status": "finished",
+      "csv": "/home/hoang/Paper1/Paper1-main/paper_runs/payload_circle/set01/m1p0_offset_5cm/20261010_113127_circle_BSMC_set01_m1p0_offset_5cm_bsmc_r01.csv",
+      "csv_sha256": "a602e2eb9ded29d900bac8b272f3ccc0861dd6a5fc53f6f4fa3ded45f965e675",
+      "historical_parameters": {
+        "k1": 1.163,
+        "k2": 4.499,
+        "k3": 3.3,
+        "ks1": 0.024,
+        "ks2": 0.05,
+        "phi1": 1.0,
+        "phi2": 1.5,
+        "sliding_c": 1.0,
+        "radius_m": 1.0,
+        "angular_speed_rad_s": 0.108,
+        "desired_speed_m_s": 0.108,
+        "max_v_m_s": 0.18,
+        "max_w_rad_s": 0.85
+      },
+      "first_lap_0_360": {
+        "samples": 1474,
+        "window_complete": true,
+        "angle_range_deg": [
+          0.015130646890247419,
+          359.94483410782476
+        ],
+        "camera_rmse_cm": 2.6936370107417393,
+        "ekf_rmse_cm": 2.358119286024286,
+        "camera_max_cm": 3.5569149021278883,
+        "ekf_max_cm": 3.0174121212067506,
+        "camera_heading_rmse_deg": 2.1003043541668904,
+        "cmd_w_peak_to_peak_rad_s": 0.18807750303328144
+      },
+      "steady_360_700": {
+        "samples": 1373,
+        "window_complete": true,
+        "angle_range_deg": [
+          360.190030959556,
+          699.7890810140952
+        ],
+        "camera_rmse_cm": 2.9478413046151752,
+        "ekf_rmse_cm": 2.6456969702071196,
+        "camera_max_cm": 3.778126003109002,
+        "ekf_max_cm": 3.361579516235444,
+        "camera_heading_rmse_deg": 1.825716323155247,
+        "cmd_w_peak_to_peak_rad_s": 0.04696667199578283
+      },
+      "max_reference_angle_deg": 1080.220422770243,
+      "historical_summary_camera_rmse_cm": 2.8742068359641695
+    },
+    {
+      "controller": "BSMC",
+      "condition": {
+        "case_id": "m1p5_offset_5cm",
+        "placement": "offset",
+        "payload_mass_kg": 1.5,
+        "payload_offset_m": 0.05,
+        "payload_offset_direction": "forward",
+        "payload_offset_x_m": 0.05,
+        "payload_offset_y_m": 0.0,
+        "base_mass_kg": 1.55,
+        "total_mass_kg": 3.05,
+        "base_jz_kg_m2": null,
+        "payload_jz_com_kg_m2": 0.0,
+        "payload_jz_model": "point_mass_approximation",
+        "payload_delta_jz_kg_m2": 0.0037500000000000007,
+        "total_jz_kg_m2": null
+      },
+      "status": "finished",
+      "csv": "/home/hoang/Paper1/Paper1-main/paper_runs/payload_circle/set01/m1p5_offset_5cm/20261010_114825_circle_BSMC_set01_m1p5_offset_5cm_bsmc_r01.csv",
+      "csv_sha256": "a97a36040bb8c8b783dd39c1e8e0cb3d550243015a2ef498cb0fe62f6ea3e64f",
+      "historical_parameters": {
+        "k1": 1.163,
+        "k2": 4.499,
+        "k3": 3.3,
+        "ks1": 0.024,
+        "ks2": 0.05,
+        "phi1": 1.0,
+        "phi2": 1.5,
+        "sliding_c": 1.0,
+        "radius_m": 1.0,
+        "angular_speed_rad_s": 0.108,
+        "desired_speed_m_s": 0.108,
+        "max_v_m_s": 0.18,
+        "max_w_rad_s": 0.85
+      },
+      "first_lap_0_360": {
+        "samples": 1477,
+        "window_complete": true,
+        "angle_range_deg": [
+          0.02904548066336235,
+          359.837796242643
+        ],
+        "camera_rmse_cm": 2.9268572037021987,
+        "ekf_rmse_cm": 2.600198981492001,
+        "camera_max_cm": 4.004167938446116,
+        "ekf_max_cm": 3.7192107656422504,
+        "camera_heading_rmse_deg": 2.0955005242237132,
+        "cmd_w_peak_to_peak_rad_s": 0.1958380098602606
+      },
+      "steady_360_700": {
+        "samples": 1374,
+        "window_complete": true,
+        "angle_range_deg": [
+          360.08896961918106,
+          699.928657783992
+        ],
+        "camera_rmse_cm": 3.2264218259638646,
+        "ekf_rmse_cm": 2.927088920417863,
+        "camera_max_cm": 3.9972767244861096,
+        "ekf_max_cm": 3.5323887591128567,
+        "camera_heading_rmse_deg": 2.0074142087219338,
+        "cmd_w_peak_to_peak_rad_s": 0.06360846307644114
+      },
+      "max_reference_angle_deg": 1080.3626698708974,
+      "historical_summary_camera_rmse_cm": 3.233046282894869
+    },
+    {
+      "controller": "ABSMC",
+      "condition": {
+        "case_id": "N",
+        "payload_mass_kg": 0,
+        "payload_offset_x_m": 0,
+        "base_mass_kg": null,
+        "independently_weighed": false
+      },
+      "status": "finished",
+      "csv": "/home/hoang/exp_logs/20261205_104702_circle_N_absmc_v4_2lap/circle/20261205_104709_circle_N_v4_2lap/20261205_104711_circle_ABSMC_circle_v4_servo_matched_circle_N_v4_2lap.csv",
+      "csv_sha256": "a5c3d0c8899ad51d7fb0de7e7cf7b7c840ddc79a227f8f35618c05b23a936a10",
+      "historical_parameters": null,
+      "first_lap_0_360": {
+        "samples": 1473,
+        "window_complete": true,
+        "angle_range_deg": [
+          0.011250873787190469,
+          359.8637791475943
+        ],
+        "camera_rmse_cm": 2.155451151221094,
+        "ekf_rmse_cm": 1.9576546179129375,
+        "camera_max_cm": 10.03180151841681,
+        "ekf_max_cm": 8.849829029841176,
+        "camera_heading_rmse_deg": 1.6193546364021887,
+        "cmd_w_peak_to_peak_rad_s": 0.2106702902768633
+      },
+      "steady_360_700": {
+        "samples": 1374,
+        "window_complete": true,
+        "angle_range_deg": [
+          360.1108924411236,
+          699.9565851618378
+        ],
+        "camera_rmse_cm": 1.6867988497322037,
+        "ekf_rmse_cm": 1.463292241437417,
+        "camera_max_cm": 2.9417251429236084,
+        "ekf_max_cm": 2.0200857808414088,
+        "camera_heading_rmse_deg": 1.2366502779444257,
+        "cmd_w_peak_to_peak_rad_s": 0.031342442530245776
+      },
+      "max_reference_angle_deg": 720.9915196776317,
+      "run_dir": "/home/hoang/exp_logs/20261205_104702_circle_N_absmc_v4_2lap"
+    },
+    {
+      "controller": "ABSMC",
+      "condition": {
+        "case_id": "N",
+        "payload_mass_kg": 0,
+        "payload_offset_x_m": 0,
+        "base_mass_kg": null,
+        "independently_weighed": false
+      },
+      "status": "finished",
+      "csv": "/home/hoang/exp_logs/20261205_105844_circle_N_v4_repeat_gui_2lap/circle/20261205_105853_circle_N_v4_repeat_gui_2lap/20261205_105854_circle_ABSMC_circle_v4_servo_matched_circle_N_v4_repeat_gui_2lap.csv",
+      "csv_sha256": "1e691bc48d0e509d3c7237a9b0bf5c224cd5993ca8178b9039c554ac8920c090",
+      "historical_parameters": null,
+      "first_lap_0_360": {
+        "samples": 1477,
+        "window_complete": true,
+        "angle_range_deg": [
+          0.04114850701014293,
+          359.93502099184286
+        ],
+        "camera_rmse_cm": 2.3722426788534072,
+        "ekf_rmse_cm": 2.1307304961604907,
+        "camera_max_cm": 9.73733531800515,
+        "ekf_max_cm": 8.434247820583158,
+        "camera_heading_rmse_deg": 1.6867562808983516,
+        "cmd_w_peak_to_peak_rad_s": 0.15985042914353997
+      },
+      "steady_360_700": {
+        "samples": 1373,
+        "window_complete": true,
+        "angle_range_deg": [
+          360.1807755148595,
+          699.775617954304
+        ],
+        "camera_rmse_cm": 2.013845113792101,
+        "ekf_rmse_cm": 1.766317654482515,
+        "camera_max_cm": 2.768779005586452,
+        "ekf_max_cm": 2.510471909515727,
+        "camera_heading_rmse_deg": 1.4591762245993616,
+        "cmd_w_peak_to_peak_rad_s": 0.04274911833488433
+      },
+      "max_reference_angle_deg": 720.8161188557056,
+      "run_dir": "/home/hoang/exp_logs/20261205_105844_circle_N_v4_repeat_gui_2lap"
+    },
+    {
+      "controller": "ABSMC",
+      "condition": {
+        "case_id": "N",
+        "payload_mass_kg": 0,
+        "payload_offset_x_m": 0,
+        "base_mass_kg": null,
+        "independently_weighed": false
+      },
+      "status": "finished",
+      "csv": "/home/hoang/exp_logs/20261205_110409_circle_N_v4_repeat3_gui_2lap/circle/20261205_110417_circle_N_v4_repeat3_gui_2lap/20261205_110419_circle_ABSMC_circle_v4_servo_matched_circle_N_v4_repeat3_gui_2lap.csv",
+      "csv_sha256": "5e2e3ebb7e50ff10133ecdd070faac731ab5878f7c70ed5c5d79483f2a959906",
+      "historical_parameters": null,
+      "first_lap_0_360": {
+        "samples": 1476,
+        "window_complete": true,
+        "angle_range_deg": [
+          0.0046125200165224554,
+          359.78486883136515
+        ],
+        "camera_rmse_cm": 2.2139030120922722,
+        "ekf_rmse_cm": 1.9485085265692685,
+        "camera_max_cm": 9.8746687297922,
+        "ekf_max_cm": 8.642475191763515,
+        "camera_heading_rmse_deg": 1.401121931319583,
+        "cmd_w_peak_to_peak_rad_s": 0.16226658361617086
+      },
+      "steady_360_700": {
+        "samples": 1374,
+        "window_complete": true,
+        "angle_range_deg": [
+          360.0278497511636,
+          699.8699043306353
+        ],
+        "camera_rmse_cm": 1.8269712470009871,
+        "ekf_rmse_cm": 1.5432161368735133,
+        "camera_max_cm": 2.5714396326082243,
+        "ekf_max_cm": 2.3114964993280975,
+        "camera_heading_rmse_deg": 1.3103334236685893,
+        "cmd_w_peak_to_peak_rad_s": 0.025798567756367546
+      },
+      "max_reference_angle_deg": 720.9089889240105,
+      "run_dir": "/home/hoang/exp_logs/20261205_110409_circle_N_v4_repeat3_gui_2lap"
+    },
+    {
+      "controller": "ABSMC",
+      "condition": {
+        "case_id": "C1p3_center_user_reported",
+        "payload_mass_kg": 1.3,
+        "payload_offset_x_m": null,
+        "base_mass_kg": null,
+        "independently_weighed": false
+      },
+      "status": "finished",
+      "csv": "/home/hoang/exp_logs/20261205_115641_circle_C1p3_v4_gui_1lap/circle/20261205_115649_circle_C1p3_v4_gui_1lap/20261205_115650_circle_ABSMC_circle_v4_servo_matched_circle_C1p3_v4_gui_1lap.csv",
+      "csv_sha256": "f589e3d86f61cb2b21b78c17a791789d5d382e6e79b882b5d43bbfb12ae7ff9a",
+      "historical_parameters": null,
+      "first_lap_0_360": {
+        "samples": 1477,
+        "window_complete": true,
+        "angle_range_deg": [
+          0.01783992332388218,
+          359.7547863187887
+        ],
+        "camera_rmse_cm": 2.6592752219490667,
+        "ekf_rmse_cm": 2.4504325711574233,
+        "camera_max_cm": 10.524538443501417,
+        "ekf_max_cm": 9.085067479554795,
+        "camera_heading_rmse_deg": 1.9383169442120474,
+        "cmd_w_peak_to_peak_rad_s": 0.18758859150832816
+      },
+      "steady_360_700": {
+        "samples": 1,
+        "window_complete": false,
+        "angle_range_deg": [
+          360.00016168434416,
+          360.00016168434416
+        ],
+        "camera_rmse_cm": 2.6791966395432643,
+        "ekf_rmse_cm": 2.7023581385320634,
+        "camera_max_cm": 2.6791966395432643,
+        "ekf_max_cm": 2.7023581385320634,
+        "camera_heading_rmse_deg": 2.7755302051005133,
+        "cmd_w_peak_to_peak_rad_s": 0.0
+      },
+      "max_reference_angle_deg": 360.249673849593,
+      "run_dir": "/home/hoang/exp_logs/20261205_115641_circle_C1p3_v4_gui_1lap"
+    },
+    {
+      "controller": "ABSMC",
+      "condition": {
+        "case_id": "E1p3_forward5cm_user_reported",
+        "payload_mass_kg": 1.3,
+        "payload_offset_x_m": 0.05,
+        "base_mass_kg": null,
+        "independently_weighed": false
+      },
+      "status": "circle_aborted",
+      "csv": "/home/hoang/exp_logs/20261205_120346_circle_E1p3_v4_gui_1lap/circle/20261205_120354_circle_E1p3_v4_gui_1lap/20261205_120355_circle_ABSMC_circle_v4_servo_matched_circle_E1p3_v4_gui_1lap.csv",
+      "csv_sha256": "ccc50f84126663f2c55382cadbce0d935b7b4872783d9ea2c6ff2e27d1e53f18",
+      "historical_parameters": null,
+      "first_lap_0_360": {
+        "samples": 136,
+        "window_complete": false,
+        "angle_range_deg": [
+          0.038113780773763005,
+          28.018862136917452
+        ],
+        "camera_rmse_cm": 7.675643703394802,
+        "ekf_rmse_cm": 7.471647528489483,
+        "camera_max_cm": 14.798921694683134,
+        "ekf_max_cm": 14.820744594981317,
+        "camera_heading_rmse_deg": 19.548124810565294,
+        "cmd_w_peak_to_peak_rad_s": 0.41042574503973117
+      },
+      "steady_360_700": {
+        "samples": 0,
+        "window_complete": false
+      },
+      "max_reference_angle_deg": 28.262567439258515,
+      "run_dir": "/home/hoang/exp_logs/20261205_120346_circle_E1p3_v4_gui_1lap"
+    },
+    {
+      "controller": "ABSMC",
+      "condition": {
+        "case_id": "R1p3_rear5cm_user_reported",
+        "payload_mass_kg": 1.3,
+        "payload_offset_x_m": -0.05,
+        "base_mass_kg": null,
+        "independently_weighed": false
+      },
+      "status": "finished",
+      "csv": "/home/hoang/exp_logs/20261205_120640_circle_R1p3_v4_gui_1lap/circle/20261205_120648_circle_R1p3_v4_gui_1lap/20261205_120649_circle_ABSMC_circle_v4_servo_matched_circle_R1p3_v4_gui_1lap.csv",
+      "csv_sha256": "65ba18f92e8ce0df72a91433220d39358a40159a665794a63fdb003dc97adcc6",
+      "historical_parameters": null,
+      "first_lap_0_360": {
+        "samples": 1477,
+        "window_complete": true,
+        "angle_range_deg": [
+          0.05544143243109979,
+          359.95497994371647
+        ],
+        "camera_rmse_cm": 2.5314545284707153,
+        "ekf_rmse_cm": 2.3273373717250494,
+        "camera_max_cm": 10.38085408539757,
+        "ekf_max_cm": 9.028409277778335,
+        "camera_heading_rmse_deg": 1.6159405457419869,
+        "cmd_w_peak_to_peak_rad_s": 0.1637320802235662
+      },
+      "steady_360_700": {
+        "samples": 0,
+        "window_complete": false
+      },
+      "max_reference_angle_deg": 360.201815876924,
+      "run_dir": "/home/hoang/exp_logs/20261205_120640_circle_R1p3_v4_gui_1lap"
+    }
+  ],
+  "limitations": [
+    "Historical and current campaigns are not matched experiments.",
+    "Historical base mass metadata is 1.55kg; current base mass was not weighed.",
+    "No historical 1.3kg or rear-offset run in selected payload campaign.",
+    "BSMC historical max_w=.85 versus current ABSMC .80; gains/compensators differ.",
+    "Historical calibration/firmware identity with current session is unverified.",
+    "Camera feeds EKF; it is not independent ground truth.",
+    "Historical full-run summary metrics use different windows; do not mix them.",
+    "Aborted first-lap metrics are partial and must not be ranked against full laps."
+  ]
+}

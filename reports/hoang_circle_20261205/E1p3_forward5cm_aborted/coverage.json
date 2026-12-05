@@ -1,0 +1,10 @@
+{
+  "reference_total_deg": 28.262567439258515,
+  "positive_command_duration_s": 5.398701429367065,
+  "all_saved_active_tracking_errors_finite": true,
+  "last_active_heading_error_deg": 38.121517425997226,
+  "maximum_command_v_mps": 0.16515397160974302,
+  "maximum_command_w_rad_s": 0.41721438237011105,
+  "camera_yaw_delta_deg": -10.825231871857286,
+  "odom_yaw_delta_deg": -10.119455884053624
+}

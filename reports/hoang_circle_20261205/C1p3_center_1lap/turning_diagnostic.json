@@ -1,0 +1,57 @@
+{
+  "runs": [
+    {
+      "raw_run": "/home/hoang/exp_logs/20261205_115641_circle_C1p3_v4_gui_1lap",
+      "raw_checksums_valid": true,
+      "window_s": 6.0,
+      "start_bag_time_s": 1796446614.4455218,
+      "integrated_yaw_deg": {
+        "command": 35.713986495646296,
+        "encoder_proxy": 32.866813238508556,
+        "raw_gyro_proxy": 32.36172971244716,
+        "published_imu": 32.322487161099176,
+        "camera": 32.002114063941036
+      },
+      "forward_encoder_distance_m": 0.5294455106287996,
+      "camera_displacement_m": 0.5542743577615593,
+      "camera_endpoint_bag_times_s": [
+        1796446614.4269757,
+        1796446620.4268532
+      ],
+      "command_mapping_samples": 150,
+      "command_mapping_max_abs_residual_v_w": [
+        0.005792140408099389,
+        0.007164887938329867
+      ],
+      "bridge_topic_nearby_mapping": {
+        "max_abs_value_residual": [
+          0.0,
+          0.0
+        ],
+        "max_abs_bag_time_offset_s": 0.0015544891357421875,
+        "matching_tolerance_s": 0.075,
+        "samples": 150
+      },
+      "imu_topic_nearby_mapping": {
+        "max_abs_value_residual": [
+          5.551115123125783e-17
+        ],
+        "max_abs_bag_time_offset_s": 0.022841215133666992,
+        "matching_tolerance_s": 0.075,
+        "samples": 119
+      },
+      "imu_mapping_max_abs_residual_rad_s": 0.0,
+      "stationary_raw_gyro_samples": 70,
+      "stationary_raw_gyro_median_rad_s": -0.001
+    }
+  ],
+  "limitations": [
+    "Offline diagnosis only; no ROS node, serial access or motion command.",
+    "Common startup window, not steady tracking performance.",
+    "Receipt timestamps do not measure camera acquisition latency.",
+    "Encoder proxy uses existing 0.063 m diameter, 0.17 m track and signs.",
+    "Camera feeds EKF and is not independent ground truth.",
+    "No physical cause is proven; firmware source is not a device readback.",
+    "Mapping residuals can include asynchronous topic delivery."
+  ]
+}

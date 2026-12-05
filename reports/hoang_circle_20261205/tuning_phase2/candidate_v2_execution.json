@@ -1,0 +1,23 @@
+{
+  "physically_run": true,
+  "tracking_run": "/home/hoang/exp_logs/20261205_124059_circle_N_candidate_v2_gui_1lap_localhost",
+  "status": "finished_first_N_pilot_not_promoted",
+  "no_arm_attempt": "20261205_123829_circle_N_candidate_v2_gui_1lap",
+  "controller_gains": {
+    "k1": 0.32,
+    "k2": 10,
+    "k3": 2.8
+  },
+  "baseline_V4_unchanged": true,
+  "all_guards_retained": true,
+  "final_stop_check": {
+    "samples": 83,
+    "last_rpm_x10": [
+      0.0,
+      0.0
+    ],
+    "zero_confirmed": true
+  },
+  "candidate_has_complete_steady_window": false,
+  "comparison": "N_v2_run1/comparison.json"
+}

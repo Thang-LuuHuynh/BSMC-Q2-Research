@@ -1,0 +1,21 @@
+{
+  "candidate_build": "PASS",
+  "profile_import": "PASS",
+  "gain_delta_exact_match": {
+    "k1": [
+      0.35,
+      0.3
+    ],
+    "k2": [
+      6.0,
+      10.0
+    ],
+    "k3": [
+      2.0,
+      2.8
+    ]
+  },
+  "all_other_modules_match_baseline": true,
+  "controller_sha256": "487a1289838f3d0af1627b209fc6953a1f1f2154292d85bd4a5e91c7228f0e34",
+  "physically_run": false
+}

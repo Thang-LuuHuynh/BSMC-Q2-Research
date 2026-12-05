@@ -1,0 +1,57 @@
+{
+  "runs": [
+    {
+      "raw_run": "/home/hoang/exp_logs/20261205_114825_circle_v4_guarded_retry_gui_1lap",
+      "raw_checksums_valid": true,
+      "window_s": 6.0,
+      "start_bag_time_s": 1796446117.5715666,
+      "integrated_yaw_deg": {
+        "command": 35.44769020517917,
+        "encoder_proxy": 32.69167991554036,
+        "raw_gyro_proxy": 32.57886794216233,
+        "published_imu": 32.57288666354388,
+        "camera": 32.153485124219195
+      },
+      "forward_encoder_distance_m": 0.5260583025834414,
+      "camera_displacement_m": 0.5533854661951503,
+      "camera_endpoint_bag_times_s": [
+        1796446117.5481672,
+        1796446123.5513315
+      ],
+      "command_mapping_samples": 150,
+      "command_mapping_max_abs_residual_v_w": [
+        0.005852082422489149,
+        0.006290335737240416
+      ],
+      "bridge_topic_nearby_mapping": {
+        "max_abs_value_residual": [
+          0.0,
+          0.0
+        ],
+        "max_abs_bag_time_offset_s": 0.003428936004638672,
+        "matching_tolerance_s": 0.075,
+        "samples": 150
+      },
+      "imu_topic_nearby_mapping": {
+        "max_abs_value_residual": [
+          2.7755575615628914e-17
+        ],
+        "max_abs_bag_time_offset_s": 0.06372356414794922,
+        "matching_tolerance_s": 0.075,
+        "samples": 120
+      },
+      "imu_mapping_max_abs_residual_rad_s": 0.0,
+      "stationary_raw_gyro_samples": 61,
+      "stationary_raw_gyro_median_rad_s": -0.001
+    }
+  ],
+  "limitations": [
+    "Offline diagnosis only; no ROS node, serial access or motion command.",
+    "Common startup window, not steady tracking performance.",
+    "Receipt timestamps do not measure camera acquisition latency.",
+    "Encoder proxy uses existing 0.063 m diameter, 0.17 m track and signs.",
+    "Camera feeds EKF and is not independent ground truth.",
+    "No physical cause is proven; firmware source is not a device readback.",
+    "Mapping residuals can include asynchronous topic delivery."
+  ]
+}

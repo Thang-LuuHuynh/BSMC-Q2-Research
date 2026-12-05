@@ -100,6 +100,8 @@ info/camera.py
 info/Paper1-main/src/amr_control/amr_control/camera.py
 info/Paper1-main/src/camera_test/camera_test/test_camera.py
 info/Paper1-main/Paper1-main/src/amr_control/amr_control/camera.py
+# Restored 2026-12-05: credentials are now read only from the environment.
+!info/Paper1-main/Paper1-main/src/amr_control/amr_control/camera.py
 info/Paper1-main/Paper1-main/src/camera_test/camera_test/test_camera.py
 info/Paper1-main/Paper1-cu/src/camera_test/camera_test/test_camera.py
 info/huhu/huhu/esp32_wifi_bridge/esp32_wifi_bridge.ino

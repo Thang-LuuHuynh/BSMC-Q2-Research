@@ -1,0 +1,57 @@
+{
+  "runs": [
+    {
+      "raw_run": "/home/hoang/exp_logs/20261205_124059_circle_N_candidate_v2_gui_1lap_localhost",
+      "raw_checksums_valid": true,
+      "window_s": 6.0,
+      "start_bag_time_s": 1796449272.312327,
+      "integrated_yaw_deg": {
+        "command": 37.02676902131795,
+        "encoder_proxy": 35.16690317504546,
+        "raw_gyro_proxy": 36.6110765253968,
+        "published_imu": 36.61554826390678,
+        "camera": 30.21972413404677
+      },
+      "forward_encoder_distance_m": 0.5225263078701582,
+      "camera_displacement_m": 0.551982416868946,
+      "camera_endpoint_bag_times_s": [
+        1796449272.273051,
+        1796449278.2738836
+      ],
+      "command_mapping_samples": 150,
+      "command_mapping_max_abs_residual_v_w": [
+        0.005738233660184999,
+        0.01916163415984881
+      ],
+      "bridge_topic_nearby_mapping": {
+        "max_abs_value_residual": [
+          0.0,
+          0.0
+        ],
+        "max_abs_bag_time_offset_s": 0.0017087459564208984,
+        "matching_tolerance_s": 0.075,
+        "samples": 150
+      },
+      "imu_topic_nearby_mapping": {
+        "max_abs_value_residual": [
+          5.551115123125783e-17
+        ],
+        "max_abs_bag_time_offset_s": 0.05661916732788086,
+        "matching_tolerance_s": 0.075,
+        "samples": 119
+      },
+      "imu_mapping_max_abs_residual_rad_s": 0.07100000000000001,
+      "stationary_raw_gyro_samples": 72,
+      "stationary_raw_gyro_median_rad_s": -0.0015
+    }
+  ],
+  "limitations": [
+    "Offline diagnosis only; no ROS node, serial access or motion command.",
+    "Common startup window, not steady tracking performance.",
+    "Receipt timestamps do not measure camera acquisition latency.",
+    "Encoder proxy uses existing 0.063 m diameter, 0.17 m track and signs.",
+    "Camera feeds EKF and is not independent ground truth.",
+    "No physical cause is proven; firmware source is not a device readback.",
+    "Mapping residuals can include asynchronous topic delivery."
+  ]
+}

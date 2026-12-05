@@ -1,0 +1,32 @@
+{
+  "N_reference": {
+    "tracking_duration_s": 7.160710096359253,
+    "camera_delta_yaw_deg": 40.84921226651284,
+    "ekf_delta_yaw_deg": 40.854620110020896,
+    "integrated_encoder_yaw_proxy_deg": 40.00721025193439,
+    "command_w_end_rad_s": 0.07613867603770073,
+    "initial_camera_pose": {
+      "x": 0.9900343079605289,
+      "y": 0.05368313044234903
+    },
+    "integrated_gyro_yaw_proxy_deg": 41.19489941637945
+  },
+  "E1p5": {
+    "tracking_duration_s": 7.159786224365234,
+    "camera_delta_yaw_deg": 14.7742658057036,
+    "ekf_delta_yaw_deg": 15.073415502021902,
+    "integrated_encoder_yaw_proxy_deg": 89.26334328574293,
+    "command_w_end_rad_s": 0.3723185794672391,
+    "initial_camera_pose": {
+      "x": 0.9860850753962501,
+      "y": 0.016951056911732362
+    },
+    "integrated_gyro_yaw_proxy_deg": 17.35604419390866
+  },
+  "limitations": [
+    "Encoder proxy reconstructed from cached RPM using configured geometry; does not prove physical slip or sensor fault.",
+    "Camera frame acquisition latency is not measured; fresh publication timestamps alone do not eliminate latency.",
+    "Short transient windows only, no E1.5 steady-state data.",
+    "Gyro integration uses configured ROS sign -1 and cached raw samples; no bias/scale calibration inferred from this short test."
+  ]
+}

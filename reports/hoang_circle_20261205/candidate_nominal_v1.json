@@ -1,0 +1,110 @@
+{
+  "name": "circle_hoang_nominal_v1",
+  "status": "offline_candidate_not_deployed",
+  "baseline_profile": "circle_v4_servo_matched",
+  "changes": {
+    "k1": {
+      "old": 0.35,
+      "new": 0.3
+    },
+    "k2": {
+      "old": 6.0,
+      "new": 10.0
+    },
+    "k3": {
+      "old": 2.0,
+      "new": 2.8
+    }
+  },
+  "gains": {
+    "k1": 0.3,
+    "k2": 10.0,
+    "k3": 2.8,
+    "mu": 0.05,
+    "gamma1": 1.5,
+    "gamma2": 1.0,
+    "rho1": 0.05,
+    "rho2": 0.05,
+    "phi1": 0.025,
+    "phi2": 0.12,
+    "K1_bar": 0.025,
+    "K2_bar": 0.08,
+    "K1_init": 0.01164,
+    "K2_init": 0.01841
+  },
+  "hypothesis": "Increase nominal lateral feedback and heading damping while slightly reducing longitudinal nominal gain; keep switching/adaptation gains and all limits unchanged.",
+  "conditional_certificate_N": {
+    "assumptions": {
+      "vd_range_mps": [
+        0.108,
+        0.108
+      ],
+      "wd_abs_max_rad_s": 0.108,
+      "Dv_assumed": 0.014,
+      "Dw_assumed": 0.054,
+      "theta_bar_deg": 45
+    },
+    "h": 0.010794161791507946,
+    "enclosure": {
+      "vc_lo_enclosure": 0.0389998752378752,
+      "vc_hi_enclosure": 0.17699833161577186,
+      "wc_hi_enclosure": 0.3852560554268251,
+      "vc_lo_loose": 0.012332870854703547,
+      "vc_hi_loose": 0.17707889656594672,
+      "wc_hi_loose": 0.6111169367516018,
+      "witness_vc_max": {
+        "ex": 0.1466548905297952,
+        "ey": -0.0,
+        "eth": 0.0,
+        "Kh1": 0.025,
+        "Kh2": 0.054,
+        "W": 0.010794161791486439,
+        "h": 0.010794161791507946,
+        "vc": 0.17699646715893855
+      },
+      "grid_cells": {
+        "n_th_cells": 400,
+        "n_k_cells": 200
+      }
+    },
+    "checks": {
+      "A2": true,
+      "A3_v": true,
+      "A3_w_strict_080": true,
+      "R5": true,
+      "R9": true
+    },
+    "r5_lhs": 0.07704389977735857,
+    "r5_rhs": 0.13999999999999999,
+    "all_pass": true,
+    "limitations": "Historical disturbance bounds are assumptions, not verified global bounds on this run. Certificate excludes zero-speed startup and does not guarantee actual RMSE or safety."
+  },
+  "measured_state_open_loop_replay": {
+    "unique_samples": 2917,
+    "v_raw_range": [
+      3.0358114799102648e-05,
+      0.15947820790436304
+    ],
+    "w_raw_range": [
+      0.0001481191662111914,
+      0.23357556211670255
+    ],
+    "clipping_samples": 0,
+    "wheel_reversal_requests_before_runtime_guard": 0,
+    "limitations": "Replays recorded errors; not a closed-loop hardware prediction."
+  },
+  "next_test": {
+    "configuration": "N",
+    "radius_m": 1,
+    "v_ref_mps": 0.108,
+    "omega_ref_rad_s": 0.108,
+    "laps": 2,
+    "maximum_armed_s": 120.5,
+    "limits": {
+      "controller_v_max": 0.18,
+      "bridge_v_max": 0.22,
+      "w_max": 0.8
+    },
+    "requires_specific_run_and_gain_approval": true
+  }
+}

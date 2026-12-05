@@ -1,0 +1,61 @@
+{
+  "status": "historical_comparison_completed_no_new_motion",
+  "absmc_reference_run": "20261205_120640_circle_R1p3_v4_gui_1lap",
+  "proposed_test": {
+    "controller": "BSMC",
+    "entrypoint": "amr_control.bsmc_paper_runner:circle_main",
+    "payload_mass_kg_approximate": 1.3,
+    "payload_offset_x_m_user_reported": -0.05,
+    "radius_m": 1.0,
+    "reference_v_mps": 0.108,
+    "reference_w_rad_s": 0.108,
+    "laps": 1,
+    "control_frequency_hz": 25,
+    "startup_delay_s": 1,
+    "settle_time_s": 2,
+    "trajectory_ramp_s": 2,
+    "controller_v_max_mps": 0.18,
+    "controller_w_max_rad_s": 0.8,
+    "bridge_v_max_mps": 0.22,
+    "bridge_w_max_rad_s": 0.8,
+    "tracking_abort_m": 0.15,
+    "visible_camera": true,
+    "visible_dashboard": true,
+    "record_csv_and_rosbag": true
+  },
+  "bsmc_existing_validated_gains": {
+    "k1": 1.163,
+    "k2": 4.499,
+    "k3": 3.3,
+    "ks1": 0.024,
+    "ks2": 0.05,
+    "phi1": 1.0,
+    "phi2": 1.5,
+    "sliding_c": 1.0,
+    "yaw_bias_gain": 0.02,
+    "radius_feedback_gain": 0.6,
+    "radius_position_gain": 0.4
+  },
+  "runtime_requirements": [
+    "BSMC default max_w is 0.85; explicitly request 0.80 to honor repository cap and match ABSMC.",
+    "BSMC starts automatically with odometry; do not reuse ABSMC enable-service arming path without adaptation.",
+    "Retain prearm STOP and fresh zero-RPM verification, Home, freshness watchdog, exactly one command publisher, wheel reversal handling, finite run and final independent STOP."
+  ],
+  "comparison": [
+    "Same camera calibration/EKF/reference settings and payload placement.",
+    "Same first-lap 0\u2013360-degree window including startup; report abort without comparing partial RMSE against a full lap.",
+    "Compare camera/EKF position RMSE, max error, heading error, command variation, saturation and completion.",
+    "BSMC has yaw/radius compensation and different baseline gains; this compares deployed controllers, not an isolated adaptive-term ablation.",
+    "One run each is descriptive; do not claim statistical superiority."
+  ],
+  "source_sha256": {
+    "bsmc_circle.py": "9c2c1b8e9f2a2affcb9af4052dbb8c4a8609d9f5a15cad0f4eeb224de433349b",
+    "bsmc_paper_runner.py": "395f81395cdbd8f6232f8c3a8a0d4f76487a7a1292907e0e1603371cd6ea73ca",
+    "circle_profiles.py": "ad1d58540fd8b1180f8d959d2b7fd32ab80a9843e68d574202c4bbccea960189",
+    "absmc_circle.py": "ed24b7366d449ae8a7fd53a3d200425c791bd6b4512e7f000b00981a35914a1c",
+    "absmc_controller.py": "aa0fe77cbc48aaa669b1c2770d9afd88c888e6c5240e2e9ef2ca854a9a5cc82c"
+  },
+  "no_motion_performed_for_this_comparison": true,
+  "historical_results": "historical_comparison.json",
+  "proposed_test_is_optional_not_authorized_by_log_lookup": true
+}

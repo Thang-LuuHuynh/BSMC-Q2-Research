@@ -1,0 +1,145 @@
+{
+  "runs": [
+    {
+      "raw_run": "/home/hoang/exp_logs/20261205_110409_circle_N_v4_repeat3_gui_2lap",
+      "raw_checksums_valid": true,
+      "window_s": 6.0,
+      "start_bag_time_s": 1796443462.144389,
+      "integrated_yaw_deg": {
+        "command": 35.55897489137787,
+        "encoder_proxy": 33.654085777086365,
+        "raw_gyro_proxy": 34.38330656336328,
+        "published_imu": 34.355294905727916,
+        "camera": 31.55314795483582
+      },
+      "forward_encoder_distance_m": 0.5217122739031888,
+      "camera_displacement_m": 0.5511787816219614,
+      "camera_endpoint_bag_times_s": [
+        1796443462.1163037,
+        1796443468.1163797
+      ],
+      "command_mapping_samples": 150,
+      "command_mapping_max_abs_residual_v_w": [
+        0.0058405925727977315,
+        0.003537127252210309
+      ],
+      "bridge_topic_nearby_mapping": {
+        "max_abs_value_residual": [
+          0.0,
+          0.0
+        ],
+        "max_abs_bag_time_offset_s": 0.00238037109375,
+        "matching_tolerance_s": 0.075,
+        "samples": 150
+      },
+      "imu_topic_nearby_mapping": {
+        "max_abs_value_residual": [
+          5.551115123125783e-17
+        ],
+        "max_abs_bag_time_offset_s": 0.049938201904296875,
+        "matching_tolerance_s": 0.075,
+        "samples": 120
+      },
+      "imu_mapping_max_abs_residual_rad_s": 0.004,
+      "stationary_raw_gyro_samples": 63,
+      "stationary_raw_gyro_median_rad_s": -0.002
+    },
+    {
+      "raw_run": "/home/hoang/exp_logs/20261205_111914_circle_E1p5_v4_gui_2lap",
+      "raw_checksums_valid": true,
+      "window_s": 6.0,
+      "start_bag_time_s": 1796444367.5486658,
+      "integrated_yaw_deg": {
+        "command": 70.89458328463537,
+        "encoder_proxy": 66.44282173381133,
+        "raw_gyro_proxy": 14.299388326468392,
+        "published_imu": 14.326227869000654,
+        "camera": 14.983542781216181
+      },
+      "forward_encoder_distance_m": 0.5769854728331647,
+      "camera_displacement_m": 0.5475447212715431,
+      "camera_endpoint_bag_times_s": [
+        1796444367.5155756,
+        1796444373.5120618
+      ],
+      "command_mapping_samples": 150,
+      "command_mapping_max_abs_residual_v_w": [
+        0.005677316379611719,
+        0.009875235925692144
+      ],
+      "bridge_topic_nearby_mapping": {
+        "max_abs_value_residual": [
+          0.0,
+          0.0
+        ],
+        "max_abs_bag_time_offset_s": 0.0033190250396728516,
+        "matching_tolerance_s": 0.075,
+        "samples": 150
+      },
+      "imu_topic_nearby_mapping": {
+        "max_abs_value_residual": [
+          5.551115123125783e-17
+        ],
+        "max_abs_bag_time_offset_s": 0.05100584030151367,
+        "matching_tolerance_s": 0.075,
+        "samples": 120
+      },
+      "imu_mapping_max_abs_residual_rad_s": 0.0,
+      "stationary_raw_gyro_samples": 73,
+      "stationary_raw_gyro_median_rad_s": -0.001
+    },
+    {
+      "raw_run": "/home/hoang/exp_logs/20261205_112601_circle_E1p5_v4_repeat2_gui_2lap",
+      "raw_checksums_valid": true,
+      "window_s": 6.0,
+      "start_bag_time_s": 1796444774.3248875,
+      "integrated_yaw_deg": {
+        "command": 76.8177660156296,
+        "encoder_proxy": 77.07152591354706,
+        "raw_gyro_proxy": -0.8487184183411925,
+        "published_imu": -0.8468201585066839,
+        "camera": 4.753708356168375
+      },
+      "forward_encoder_distance_m": 0.5796630962738473,
+      "camera_displacement_m": 0.5177352226403775,
+      "camera_endpoint_bag_times_s": [
+        1796444774.2797523,
+        1796444780.2799013
+      ],
+      "command_mapping_samples": 150,
+      "command_mapping_max_abs_residual_v_w": [
+        0.005093659976664666,
+        0.005850905698668446
+      ],
+      "bridge_topic_nearby_mapping": {
+        "max_abs_value_residual": [
+          0.0,
+          0.0
+        ],
+        "max_abs_bag_time_offset_s": 0.002033233642578125,
+        "matching_tolerance_s": 0.075,
+        "samples": 150
+      },
+      "imu_topic_nearby_mapping": {
+        "max_abs_value_residual": [
+          1.3877787807814457e-17
+        ],
+        "max_abs_bag_time_offset_s": 0.0642247200012207,
+        "matching_tolerance_s": 0.075,
+        "samples": 120
+      },
+      "imu_mapping_max_abs_residual_rad_s": 0.0,
+      "stationary_raw_gyro_samples": 60,
+      "stationary_raw_gyro_median_rad_s": -0.001
+    }
+  ],
+  "limitations": [
+    "Offline diagnosis only; no ROS node, serial access or motion command.",
+    "Common startup window, not steady tracking performance.",
+    "Receipt timestamps do not measure camera acquisition latency.",
+    "Encoder proxy uses existing 0.063 m diameter, 0.17 m track and signs.",
+    "Camera feeds EKF and is not independent ground truth.",
+    "No physical cause is proven; firmware source is not a device readback.",
+    "Mapping residuals can include asynchronous topic delivery."
+  ]
+}

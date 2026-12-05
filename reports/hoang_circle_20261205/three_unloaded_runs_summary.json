@@ -1,0 +1,147 @@
+{
+  "count": 3,
+  "window_deg": [
+    360,
+    700
+  ],
+  "profile": "circle_v4_servo_matched",
+  "runs": [
+    {
+      "repeat": 1,
+      "run_dir": "/home/hoang/exp_logs/20261205_104702_circle_N_absmc_v4_2lap",
+      "status": "finished",
+      "stop_confirmed": true,
+      "initial_camera_pose": {
+        "x": 1.0113564012192175,
+        "y": -0.015916001084228137,
+        "yaw": 92.17360035001128
+      },
+      "samples": 1374,
+      "reference_angle_range_deg": [
+        360.1108924411236,
+        699.9565851618378
+      ],
+      "camera_rmse_cm": 1.6867988497322037,
+      "ekf_rmse_cm": 1.4196507179388702,
+      "camera_max_cm": 2.9417251429236084,
+      "ekf_max_cm": 2.0200857808414088,
+      "mean_ex_cm": -0.9399803857042736,
+      "mean_ey_cm": 0.9938732048271741,
+      "std_ey_cm": 0.277324808831022,
+      "theta_rmse_deg": 1.18791473392939,
+      "theta_std_deg": 0.4955572415837461,
+      "w_peak_to_peak_rad_s": 0.031342442530245776,
+      "w_std_rad_s": 0.005957978484157366,
+      "saturation_pct": 0.0,
+      "Kh1_at_cap_pct": 92.13973799126637,
+      "Kh2_at_cap_pct": 0.0,
+      "camera_age_max_s": 0.2686038017272949,
+      "robot_state_age_max_s": 0.09741020202636719,
+      "negative_left_samples": 0,
+      "negative_right_samples": 0
+    },
+    {
+      "repeat": 2,
+      "run_dir": "/home/hoang/exp_logs/20261205_105844_circle_N_v4_repeat_gui_2lap",
+      "status": "finished",
+      "stop_confirmed": true,
+      "initial_camera_pose": {
+        "x": 0.99546245949484,
+        "y": 0.026147248051480575,
+        "yaw": 90.90989441701105
+      },
+      "samples": 1373,
+      "reference_angle_range_deg": [
+        360.1807755148595,
+        699.775617954304
+      ],
+      "camera_rmse_cm": 2.013845113792101,
+      "ekf_rmse_cm": 1.4537153054274927,
+      "camera_max_cm": 2.768779005586452,
+      "ekf_max_cm": 2.1946781604845196,
+      "mean_ex_cm": -0.9423597281460451,
+      "mean_ey_cm": 1.009993367970323,
+      "std_ey_cm": 0.4009617027162199,
+      "theta_rmse_deg": 1.2392802594882455,
+      "theta_std_deg": 0.6663744131146311,
+      "w_peak_to_peak_rad_s": 0.04274911833488433,
+      "saturation_pct": 0.0,
+      "Kh1_at_cap_pct": 96.72250546249089,
+      "Kh2_at_cap_pct": 0.0,
+      "negative_left_samples": 0,
+      "negative_right_samples": 0,
+      "camera_age_max_s": 0.07119917869567871,
+      "robot_state_age_max_s": 0.147233247756958
+    },
+    {
+      "repeat": 3,
+      "run_dir": "/home/hoang/exp_logs/20261205_110409_circle_N_v4_repeat3_gui_2lap",
+      "status": "finished",
+      "stop_confirmed": true,
+      "initial_camera_pose": {
+        "x": 0.9900100368991499,
+        "y": 0.05367187182350576,
+        "yaw": 91.53196166126675
+      },
+      "samples": 1374,
+      "reference_angle_range_deg": [
+        360.0278497511636,
+        699.8699043306353
+      ],
+      "camera_rmse_cm": 1.8269712470009871,
+      "ekf_rmse_cm": 1.3829253085314566,
+      "camera_max_cm": 2.5714396326082243,
+      "ekf_max_cm": 2.1661343112487255,
+      "mean_ex_cm": -0.9577996876125162,
+      "mean_ey_cm": 0.8900495439169813,
+      "std_ey_cm": 0.39949200128124396,
+      "theta_rmse_deg": 1.1574143373482582,
+      "theta_std_deg": 0.4552865895864671,
+      "w_peak_to_peak_rad_s": 0.025798567756367546,
+      "saturation_pct": 0.0,
+      "Kh1_at_cap_pct": 96.14264919941776,
+      "Kh2_at_cap_pct": 0.0,
+      "negative_left_samples": 0,
+      "negative_right_samples": 0,
+      "camera_age_max_s": 0.05257296562194824,
+      "robot_state_age_max_s": 0.08855748176574707
+    }
+  ],
+  "camera_rmse_cm": {
+    "mean": 1.8425384035084307,
+    "sample_std": 0.16407792959499287,
+    "min": 1.6867988497322037,
+    "max": 2.013845113792101
+  },
+  "ekf_rmse_cm": {
+    "mean": 1.4187637772992732,
+    "sample_std": 0.03540333194642602,
+    "min": 1.3829253085314566,
+    "max": 1.4537153054274927
+  },
+  "mean_ex_cm": {
+    "mean": -0.9467132671542783,
+    "sample_std": 0.009674546839332127,
+    "min": -0.9577996876125162,
+    "max": -0.9399803857042736
+  },
+  "mean_ey_cm": {
+    "mean": 0.9646387055714928,
+    "sample_std": 0.06509702137719182,
+    "min": 0.8900495439169813,
+    "max": 1.009993367970323
+  },
+  "theta_std_deg": {
+    "mean": 0.5390727480949481,
+    "sample_std": 0.11207014227999879,
+    "min": 0.4552865895864671,
+    "max": 0.6663744131146311
+  },
+  "limitations": [
+    "Three tuning pilots, not a formal experimental campaign.",
+    "Absolute starting Home differs slightly between runs; do not claim identical initial conditions.",
+    "Startup error remains near 9 cm EKF.",
+    "Camera feeds EKF, not independent ground truth.",
+    "Gate 1 prior FAIL retained; no offline backup yet."
+  ]
+}

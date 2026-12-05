@@ -1,0 +1,45 @@
+{
+  "name": "circle_hoang_nominal_v1",
+  "Dv": 0.014,
+  "Dw": 0.054,
+  "h_max": 0.012499999999999997,
+  "Delta_over_alpha": 0.010280154087150424,
+  "alpha": 0.02545584412271571,
+  "Delta": 0.00026169,
+  "a2_ok": true,
+  "verified_pass": true,
+  "best_verified": {
+    "h": 0.012302897046130579,
+    "enclosure": {
+      "vc_lo_enclosure": 0.03601486180800319,
+      "vc_hi_enclosure": 0.17998324734204207,
+      "wc_hi_enclosure": 0.3984488060575512,
+      "vc_lo_loose": 0.004908565704712861,
+      "vc_hi_loose": 0.18005870236527463,
+      "wc_hi_loose": 0.6397203365676561,
+      "witness_vc_max": {
+        "ex": 0.1566050044715859,
+        "ey": -0.0,
+        "eth": 0.0,
+        "Kh1": 0.025,
+        "Kh2": 0.054,
+        "W": 0.012302897046106053,
+        "h": 0.012302897046130579,
+        "vc": 0.17998150134147575
+      },
+      "grid_cells": {
+        "n_th_cells": 400,
+        "n_k_cells": 200
+      }
+    },
+    "w_bar": 0.45244880605755117,
+    "r5_lhs": 0.0774977593403898,
+    "r5_rhs": 0.13999999999999999,
+    "r5_ok": true,
+    "a3v_ok": true,
+    "a3w_ok": true,
+    "a3_margin": 1.6752657957919137e-05,
+    "safety_ratio_h_over_res": 1.1967619300092458
+  },
+  "closest_fail_with_witness": null
+}

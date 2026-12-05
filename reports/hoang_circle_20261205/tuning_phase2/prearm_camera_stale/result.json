@@ -1,0 +1,18 @@
+{
+  "raw_root": "/home/hoang/exp_logs/20261205_123829_circle_N_candidate_v2_gui_1lap",
+  "status": "circle_aborted",
+  "abort_reason": "pre_arm_camera_stale",
+  "duration_armed_s": 0,
+  "nonzero_recorded_commands": 0,
+  "stop_check": {
+    "samples": 125,
+    "last_rpm_x10": [
+      0.0,
+      0.0
+    ],
+    "zero_confirmed": true
+  },
+  "sha256_all_valid": true,
+  "udp_multicast_errors_observed": true,
+  "no_candidate_tracking_result": true
+}

@@ -1,0 +1,10 @@
+{
+  "unique_logged_diagnostics": 11738,
+  "raw_clip_requests": 0,
+  "raw_wheel_reversal_requests": 0,
+  "v_min": 0.005469117414897887,
+  "v_max": 0.1626763774154028,
+  "w_min": 0.005369739683283149,
+  "w_max": 0.23357556211670252,
+  "scope": "Instantaneous frozen-state replay only, not candidate future adaptation/closed-loop tracking."
+}
